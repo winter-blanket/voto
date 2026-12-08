@@ -1,0 +1,6 @@
+{
+  "description": "voto-guard: Voto 웹 개발 서버를 사용자가 끄라고 할 때까지 살려 두고, 다른 프로젝트가 그 포트를 쓰지 못하게 한다.",
+  "modules": [
+    "./voto-guard.mjs"
+  ]
+}

@@ -1,0 +1,5 @@
+# Xcode 빌드 산출물 (Voto.app, dSYM, 중간 산출물 등)
+build/
+
+# 개인 Xcode 상태 (창 배치·스킴 관리 등)
+xcuserdata/

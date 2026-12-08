@@ -1,0 +1,31 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "voto",
+  "version": "0.1.0",
+  "description": "Voto 할 일·데일리 노트 체계 — 기록 규격(voto-notes), 하루 시작 루틴(start-today), Voto 웹 개발 서버 보호(voto-guard).",
+  "author": {
+    "name": "winter-blanket"
+  },
+  "homepage": "https://github.com/winter-blanket/voto",
+  "keywords": ["todo", "daily-note", "markdown", "mods"],
+  "userConfig": {
+    "port": {
+      "type": "string",
+      "title": "Voto 웹 포트",
+      "description": "비워 두면 ~/.config/voto/config.json 의 web.port (없으면 5001). 다른 프로젝트는 이 포트를 쓰지 못한다.",
+      "default": ""
+    },
+    "votoDir": {
+      "type": "string",
+      "title": "Voto 웹 폴더",
+      "description": "이 포트로 서버를 띄워도 되는 유일한 폴더. 비워 두면 이 플러그인이 놓인 voto 저장소의 web/.",
+      "default": ""
+    },
+    "turnBudget": {
+      "type": "string",
+      "title": "끄기 허용 유지 턴 수",
+      "description": "사용자가 Voto 서버를 끄라고 한 뒤 몇 턴 동안 끄기를 허용할지.",
+      "default": "2"
+    }
+  }
+}

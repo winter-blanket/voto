@@ -1,0 +1,224 @@
+@import "tailwindcss";
+
+/*
+ * 디자인 토큰 = 색·타이포·간격·모서리의 SSOT.
+ * 원본은 docs/design-system/design.md (공용 제품 개발 키트에서 복제) 이며,
+ * 아래 @theme 블록은 `npm run sync:design` 이 design.md 에서 자동 생성한다.
+ * 손으로 값을 고치지 말고 design.md 를 고친 뒤 재생성한다.
+ * 코드에서 hex/px 직접 지정 금지 — 토큰이 만든 유틸리티(bg-primary, text-h1, p-md, rounded-md ...)를 쓴다.
+ */
+/* @design-tokens:start — design.md 에서 자동 생성. 직접 수정 금지 (npm run sync:design) */
+@theme static {
+  /* 색 */
+  --color-primary: #F54871;
+  --color-primary-light: #F87795;
+  --color-primary-dark: #D32B54;
+  --color-secondary: #FFC94A;
+  --color-secondary-light: #FFF0C7;
+  --color-background: #F7F7F9;
+  --color-surface: #FFFFFF;
+  --color-disabled: #F2F3F5;
+  --color-foreground: #262626;
+  --color-muted: #6B7280;
+  --color-success: #16A34A;
+  --color-danger: #DC2626;
+  --color-label-000: #000000;
+  --color-label-100: #171719;
+  --color-label-200: #46474B;
+  --color-label-300: #818184;
+  --color-label-400: #C0C1C2;
+  --color-label-500: #D7D7D8;
+  --color-label-600: #E4E4E4;
+
+  /* 타이포 (Pretendard, 굵기 변형 포함) */
+  --text-title-1: 3rem;
+  --text-title-1--line-height: 1.2;
+  --text-title-1--font-weight: 800;
+  --text-title-1--letter-spacing: -0.03em;
+  --text-title-2: 2.5rem;
+  --text-title-2--line-height: 1.25;
+  --text-title-2--font-weight: 800;
+  --text-title-2--letter-spacing: -0.03em;
+  --text-title-3: 2rem;
+  --text-title-3--line-height: 1.3;
+  --text-title-3--font-weight: 800;
+  --text-title-3--letter-spacing: -0.03em;
+  --text-h1: 1.75rem;
+  --text-h1--line-height: 1.35;
+  --text-h1--font-weight: 800;
+  --text-h1--letter-spacing: -0.03em;
+  --text-h2: 1.375rem;
+  --text-h2--line-height: 1.4;
+  --text-h2--font-weight: 800;
+  --text-h2--letter-spacing: -0.03em;
+  --text-h3: 1.1875rem;
+  --text-h3--line-height: 1.45;
+  --text-h3--font-weight: 700;
+  --text-h3--letter-spacing: -0.03em;
+  --text-body-lg: 1.0625rem;
+  --text-body-lg--line-height: 1.65;
+  --text-body-lg--font-weight: 400;
+  --text-body-md: 0.9375rem;
+  --text-body-md--line-height: 1.6;
+  --text-body-md--font-weight: 400;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.4;
+  --text-label--font-weight: 500;
+  --text-body-lg-light: 1.0625rem;
+  --text-body-lg-light--line-height: 1.65;
+  --text-body-lg-light--font-weight: 300;
+  --text-body-lg-regular: 1.0625rem;
+  --text-body-lg-regular--line-height: 1.65;
+  --text-body-lg-regular--font-weight: 400;
+  --text-body-lg-medium: 1.0625rem;
+  --text-body-lg-medium--line-height: 1.65;
+  --text-body-lg-medium--font-weight: 500;
+  --text-body-lg-bold: 1.0625rem;
+  --text-body-lg-bold--line-height: 1.65;
+  --text-body-lg-bold--font-weight: 700;
+  --text-body-md-light: 0.9375rem;
+  --text-body-md-light--line-height: 1.6;
+  --text-body-md-light--font-weight: 300;
+  --text-body-md-regular: 0.9375rem;
+  --text-body-md-regular--line-height: 1.6;
+  --text-body-md-regular--font-weight: 400;
+  --text-body-md-medium: 0.9375rem;
+  --text-body-md-medium--line-height: 1.6;
+  --text-body-md-medium--font-weight: 500;
+  --text-body-md-bold: 0.9375rem;
+  --text-body-md-bold--line-height: 1.6;
+  --text-body-md-bold--font-weight: 700;
+  --text-label-light: 0.8125rem;
+  --text-label-light--line-height: 1.4;
+  --text-label-light--font-weight: 300;
+  --text-label-regular: 0.8125rem;
+  --text-label-regular--line-height: 1.4;
+  --text-label-regular--font-weight: 400;
+  --text-label-medium: 0.8125rem;
+  --text-label-medium--line-height: 1.4;
+  --text-label-medium--font-weight: 500;
+  --text-label-bold: 0.8125rem;
+  --text-label-bold--line-height: 1.4;
+  --text-label-bold--font-weight: 700;
+
+  /* 간격 (8px 그리드) */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-compact: 12px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+  --spacing-3xl: 64px;
+
+  /* 모서리 */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  /* 모서리 곡률 — 스퀘어클(초타원). globals.css 가 라운드 요소 전체에 적용 */
+  --corner-shape: superellipse(2);
+}
+@source inline("text-title-1 text-title-2 text-title-3 text-h1 text-h2 text-h3 text-body-lg text-body-md text-label text-body-lg-light text-body-lg-regular text-body-lg-medium text-body-lg-bold text-body-md-light text-body-md-regular text-body-md-medium text-body-md-bold text-label-light text-label-regular text-label-medium text-label-bold");
+:root {
+  --squircle-clip: polygon(0.00px 24.00px, 0.06px 16.49px, 0.23px 13.40px, 0.52px 11.07px, 0.93px 9.15px, 1.46px 7.52px, 2.12px 6.11px, 2.90px 4.88px, 3.82px 3.82px, 4.88px 2.90px, 6.11px 2.12px, 7.52px 1.46px, 9.15px 0.93px, 11.07px 0.52px, 13.40px 0.23px, 16.49px 0.06px, 24.00px 0.00px, calc(100% - 24.00px) 0.00px, calc(100% - 16.49px) 0.06px, calc(100% - 13.40px) 0.23px, calc(100% - 11.07px) 0.52px, calc(100% - 9.15px) 0.93px, calc(100% - 7.52px) 1.46px, calc(100% - 6.11px) 2.12px, calc(100% - 4.88px) 2.90px, calc(100% - 3.82px) 3.82px, calc(100% - 2.90px) 4.88px, calc(100% - 2.12px) 6.11px, calc(100% - 1.46px) 7.52px, calc(100% - 0.93px) 9.15px, calc(100% - 0.52px) 11.07px, calc(100% - 0.23px) 13.40px, calc(100% - 0.06px) 16.49px, calc(100% - 0.00px) 24.00px, calc(100% - 0.00px) calc(100% - 24.00px), calc(100% - 0.06px) calc(100% - 16.49px), calc(100% - 0.23px) calc(100% - 13.40px), calc(100% - 0.52px) calc(100% - 11.07px), calc(100% - 0.93px) calc(100% - 9.15px), calc(100% - 1.46px) calc(100% - 7.52px), calc(100% - 2.12px) calc(100% - 6.11px), calc(100% - 2.90px) calc(100% - 4.88px), calc(100% - 3.82px) calc(100% - 3.82px), calc(100% - 4.88px) calc(100% - 2.90px), calc(100% - 6.11px) calc(100% - 2.12px), calc(100% - 7.52px) calc(100% - 1.46px), calc(100% - 9.15px) calc(100% - 0.93px), calc(100% - 11.07px) calc(100% - 0.52px), calc(100% - 13.40px) calc(100% - 0.23px), calc(100% - 16.49px) calc(100% - 0.06px), calc(100% - 24.00px) calc(100% - 0.00px), 24.00px calc(100% - 0.00px), 16.49px calc(100% - 0.06px), 13.40px calc(100% - 0.23px), 11.07px calc(100% - 0.52px), 9.15px calc(100% - 0.93px), 7.52px calc(100% - 1.46px), 6.11px calc(100% - 2.12px), 4.88px calc(100% - 2.90px), 3.82px calc(100% - 3.82px), 2.90px calc(100% - 4.88px), 2.12px calc(100% - 6.11px), 1.46px calc(100% - 7.52px), 0.93px calc(100% - 9.15px), 0.52px calc(100% - 11.07px), 0.23px calc(100% - 13.40px), 0.06px calc(100% - 16.49px), 0.00px calc(100% - 24.00px));
+  --squircle-clip-inner: polygon(0.00px 23.00px, 0.06px 15.80px, 0.22px 12.84px, 0.50px 10.61px, 0.89px 8.77px, 1.40px 7.21px, 2.03px 5.86px, 2.78px 4.68px, 3.66px 3.66px, 4.68px 2.78px, 5.86px 2.03px, 7.21px 1.40px, 8.77px 0.89px, 10.61px 0.50px, 12.84px 0.22px, 15.80px 0.06px, 23.00px 0.00px, calc(100% - 23.00px) 0.00px, calc(100% - 15.80px) 0.06px, calc(100% - 12.84px) 0.22px, calc(100% - 10.61px) 0.50px, calc(100% - 8.77px) 0.89px, calc(100% - 7.21px) 1.40px, calc(100% - 5.86px) 2.03px, calc(100% - 4.68px) 2.78px, calc(100% - 3.66px) 3.66px, calc(100% - 2.78px) 4.68px, calc(100% - 2.03px) 5.86px, calc(100% - 1.40px) 7.21px, calc(100% - 0.89px) 8.77px, calc(100% - 0.50px) 10.61px, calc(100% - 0.22px) 12.84px, calc(100% - 0.06px) 15.80px, calc(100% - 0.00px) 23.00px, calc(100% - 0.00px) calc(100% - 23.00px), calc(100% - 0.06px) calc(100% - 15.80px), calc(100% - 0.22px) calc(100% - 12.84px), calc(100% - 0.50px) calc(100% - 10.61px), calc(100% - 0.89px) calc(100% - 8.77px), calc(100% - 1.40px) calc(100% - 7.21px), calc(100% - 2.03px) calc(100% - 5.86px), calc(100% - 2.78px) calc(100% - 4.68px), calc(100% - 3.66px) calc(100% - 3.66px), calc(100% - 4.68px) calc(100% - 2.78px), calc(100% - 5.86px) calc(100% - 2.03px), calc(100% - 7.21px) calc(100% - 1.40px), calc(100% - 8.77px) calc(100% - 0.89px), calc(100% - 10.61px) calc(100% - 0.50px), calc(100% - 12.84px) calc(100% - 0.22px), calc(100% - 15.80px) calc(100% - 0.06px), calc(100% - 23.00px) calc(100% - 0.00px), 23.00px calc(100% - 0.00px), 15.80px calc(100% - 0.06px), 12.84px calc(100% - 0.22px), 10.61px calc(100% - 0.50px), 8.77px calc(100% - 0.89px), 7.21px calc(100% - 1.40px), 5.86px calc(100% - 2.03px), 4.68px calc(100% - 2.78px), 3.66px calc(100% - 3.66px), 2.78px calc(100% - 4.68px), 2.03px calc(100% - 5.86px), 1.40px calc(100% - 7.21px), 0.89px calc(100% - 8.77px), 0.50px calc(100% - 10.61px), 0.22px calc(100% - 12.84px), 0.06px calc(100% - 15.80px), 0.00px calc(100% - 23.00px));
+  --squircle-clip-inner-2: polygon(0.00px 22.00px, 0.05px 15.11px, 0.21px 12.28px, 0.48px 10.15px, 0.85px 8.39px, 1.34px 6.90px, 1.94px 5.60px, 2.66px 4.48px, 3.50px 3.50px, 4.48px 2.66px, 5.60px 1.94px, 6.90px 1.34px, 8.39px 0.85px, 10.15px 0.48px, 12.28px 0.21px, 15.11px 0.05px, 22.00px 0.00px, calc(100% - 22.00px) 0.00px, calc(100% - 15.11px) 0.05px, calc(100% - 12.28px) 0.21px, calc(100% - 10.15px) 0.48px, calc(100% - 8.39px) 0.85px, calc(100% - 6.90px) 1.34px, calc(100% - 5.60px) 1.94px, calc(100% - 4.48px) 2.66px, calc(100% - 3.50px) 3.50px, calc(100% - 2.66px) 4.48px, calc(100% - 1.94px) 5.60px, calc(100% - 1.34px) 6.90px, calc(100% - 0.85px) 8.39px, calc(100% - 0.48px) 10.15px, calc(100% - 0.21px) 12.28px, calc(100% - 0.05px) 15.11px, calc(100% - 0.00px) 22.00px, calc(100% - 0.00px) calc(100% - 22.00px), calc(100% - 0.05px) calc(100% - 15.11px), calc(100% - 0.21px) calc(100% - 12.28px), calc(100% - 0.48px) calc(100% - 10.15px), calc(100% - 0.85px) calc(100% - 8.39px), calc(100% - 1.34px) calc(100% - 6.90px), calc(100% - 1.94px) calc(100% - 5.60px), calc(100% - 2.66px) calc(100% - 4.48px), calc(100% - 3.50px) calc(100% - 3.50px), calc(100% - 4.48px) calc(100% - 2.66px), calc(100% - 5.60px) calc(100% - 1.94px), calc(100% - 6.90px) calc(100% - 1.34px), calc(100% - 8.39px) calc(100% - 0.85px), calc(100% - 10.15px) calc(100% - 0.48px), calc(100% - 12.28px) calc(100% - 0.21px), calc(100% - 15.11px) calc(100% - 0.05px), calc(100% - 22.00px) calc(100% - 0.00px), 22.00px calc(100% - 0.00px), 15.11px calc(100% - 0.05px), 12.28px calc(100% - 0.21px), 10.15px calc(100% - 0.48px), 8.39px calc(100% - 0.85px), 6.90px calc(100% - 1.34px), 5.60px calc(100% - 1.94px), 4.48px calc(100% - 2.66px), 3.50px calc(100% - 3.50px), 2.66px calc(100% - 4.48px), 1.94px calc(100% - 5.60px), 1.34px calc(100% - 6.90px), 0.85px calc(100% - 8.39px), 0.48px calc(100% - 10.15px), 0.21px calc(100% - 12.28px), 0.05px calc(100% - 15.11px), 0.00px calc(100% - 22.00px));
+}
+/* @design-tokens:end */
+
+/*
+ * design.md frontmatter 에 없는 보조 토큰 (직접 관리).
+ * - font-sans: 전체 서체 Pretendard (제목·본문 모두 이 서체를 쓴다)
+ * - shadow-float: design.md 'Elevation & Depth' 의 떠 있는 요소 그림자
+ */
+@theme static {
+  --font-sans: "Pretendard Variable", Pretendard, system-ui, sans-serif;
+  --shadow-float: 0 4px 16px rgba(0, 0, 0, 0.08);
+  /*
+   * 콘텐츠 최대 폭 토큰 → max-w-narrow / max-w-content / max-w-wide 유틸.
+   * Tailwind 기본 max-w-2xl·3xl 은 우리 --spacing-2xl·3xl(간격 토큰)과 키가 겹쳐 그 값(48·64px)으로
+   * 잘못 해석된다. 그래서 겹치지 않는 이름의 전용 컨테이너 토큰을 쓴다.
+   */
+  --container-mobile: 28rem; /* 화면 전체 폭 — 이 사이트는 mobile only 라 PC 에서도 이 폭으로 가둔다 */
+  --container-narrow: 20rem; /* 폼·버튼 등 좁게 가두는 폭 */
+  --container-content: 48rem; /* 상세·읽기 중심 폭 */
+  --container-wide: 72rem; /* 목록·그리드 폭 */
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/*
+ * 제목(title-1~3·h1·h2·h3)은 어절(띄어쓰기) 단위로만 줄바꿈한다.
+ * 한글은 기본적으로 글자 단위로 끊겨( "무엇인가/요" ) 어색하므로 word-break: keep-all 로
+ * 막아 띄어쓰기 지점에서만 줄바꿈되게 한다( "문제가/무엇인가요" ).
+ */
+.text-title-1,
+.text-title-2,
+.text-title-3,
+.text-h1,
+.text-h2,
+.text-h3 {
+  word-break: keep-all;
+}
+
+/*
+ * 스퀘어클 면 — .squircle(겉면) + .squircle-inner(안쪽 면).
+ * corner-shape 는 Safari·Firefox 가 지원하지 않아(2026-08 기준 iOS Safari 전 버전 미지원)
+ * 모바일에선 스퀘어클이 전혀 보이지 않는다. 그래서 카드처럼 모양이 중요한 면은 clip-path 로 직접 깎는다.
+ * - polygon() 좌표가 px 라 요소 크기가 달라져도 코너가 안 찌그러진다. 변수는 sync:design 이 생성한다.
+ * - clip-path 는 border·box-shadow 까지 잘라내므로 1px 테두리를 그릴 수 없다.
+ *   그래서 겉면을 테두리색으로 깔고 1px 안쪽에 surface 면을 얹어 테두리처럼 보이게 한다.
+ * - (SVG 를 border-image·mask-border 로 9-slice 하는 방법은 WebKit 이 이미지를 통째로 눌러 그려서 못 쓴다.)
+ */
+.squircle {
+  clip-path: var(--squircle-clip);
+  background-color: var(--color-label-500);
+  padding: 1px;
+}
+
+.squircle-inner {
+  clip-path: var(--squircle-clip-inner);
+  background-color: var(--color-surface);
+}
+
+/*
+ * 강조 면 — '진행중' 카드처럼 지금 손대고 있는 것을 드러내야 하는 면.
+ * 면 색은 다른 카드와 같은 흰색으로 두고 테두리만 두껍고 어둡게 해서 구분한다.
+ * 배경으로 칠하면 카드가 겹칠 때 색이 밀리지만, 테두리는 겹쳐도 경계가 그대로 남는다.
+ * 겉면을 2px 로 두른 만큼 안쪽 면의 코너도 2px 작게 깎아야 테두리 굵기가 모서리에서 일정하다.
+ */
+.squircle-accent {
+  background-color: var(--color-label-300);
+  padding: 2px;
+}
+
+.squircle-inner-accent {
+  clip-path: var(--squircle-clip-inner-2);
+}
+
+/*
+ * 모서리 곡률 — 라운드(반지름 > 0)를 쓰는 모든 요소에 스퀘어클(초타원) 곡률을 전역 적용한다.
+ * 원본은 design.md 의 cornerShape (--corner-shape 토큰). 반지름이 0이면 아무 효과 없음.
+ * corner-shape 미지원 브라우저(현재 Safari·Firefox)는 이 선언을 무시하고 일반 라운드로 폴백한다.
+ */
+*,
+::before,
+::after {
+  corner-shape: var(--corner-shape);
+}
+
+/*
+ * 전역 스퀘어클 곡률에서 빼내 진짜 원으로 그린다.
+ * '진행중' 카드의 자리 배지처럼 원이어야 뜻이 사는 요소가 쓴다.
+ * (Tailwind 는 corner-shape 를 아직 모르는 속성으로 보아 `[corner-shape:round]` 를 만들어 주지 않는다.)
+ */
+.corner-round {
+  corner-shape: round;
+}
