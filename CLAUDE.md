@@ -21,6 +21,7 @@ Voto 도구 저장소(`github.com/winter-blanket/voto`, public). 마크다운 �
 | `web/` | 웹 (Next.js) | `web/CLAUDE.md` |
 | `templates/` | `voto init` 이 복사하는 빈 기록 폴더, 설정 예시 | — |
 | `bin/voto` | init·install·update·config 도우미 | — |
+| `claude-notify/` | Claude Code 알림 커스텀 (Voto 와 별개, `install.sh` 로 따로 설치) | `claude-notify/README.md` |
 
 ## 설정 파일 계약
 

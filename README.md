@@ -54,7 +54,7 @@ bin/voto install             # 플러그인 연결, 웹 의존성 설치, 맥 �
 | 키 | 뜻 |
 | -- | -- |
 | `vault` | 기록 폴더. 맥 앱 설정 화면에서도 고를 수 있다 |
-| `workspaces` | 소속 정렬 순서. 없는 소속은 뒤에 가나다순 |
+| `workspaces` | 소속 정렬 순서. 없는 소속은 뒤에 가나다순. 첫 값은 할 일·프로젝트를 추가할 때의 기본 소속 |
 | `dailyRecurring` | `/voto:start-today` 가 매일 넣는 반복 할 일 |
 | `web.port` | 웹 dev 서버 포트 |
 | `web.ngrokDomain` | 폰에서 볼 ngrok 고정 도메인. 없으면 `null` |

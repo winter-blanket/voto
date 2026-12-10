@@ -25,7 +25,7 @@ python3 -c 'import json,os;p=os.environ.get("VOTO_CONFIG") or os.path.expanduser
 
 | 키 | 뜻 |
 | -- | -- |
-| `workspaces` | 소속 정렬 순서 (예: `["회사", "개인"]`). 없는 소속은 그 뒤에 가나다순 |
+| `workspaces` | 소속 정렬 순서 (예: `["회사", "개인"]`). 없는 소속은 그 뒤에 가나다순. 첫 값은 기본 소속(§2.1) |
 | `dailyRecurring` | `start-today` 가 매일 오늘 할 일에 넣는 반복 할 일 `[{ "title", "project" }]` |
 | `web.port`, `web.ngrokDomain` | 웹 dev 서버 포트(기본 5001), ngrok 고정 도메인(없으면 `null`) |
 | `claudeConfigDirs` | 터미널 현황판·토큰 집계가 읽는 Claude Code 설정 폴더들 (기본 `["~/.claude"]`) |
@@ -44,6 +44,7 @@ python3 -c 'import json,os;p=os.environ.get("VOTO_CONFIG") or os.path.expanduser
 
 - 상위 항목(프로젝트)을 명시하면 todo.md의 해당 소속 + 해당 상위 항목 문서, **양쪽 모두**에 추가한다.
 - 상위 항목이 명시되지 않으면, 각 상위 항목 문서의 `# 설명`을 참고해 가장 적합한 항목으로 자동 배정한다.
+- 소속이 명시되지 않고 상위 항목으로도 정해지지 않으면(새 프로젝트를 만들 때 등) 설정 `workspaces` 의 첫 값을 기본 소속으로 쓴다.
 - 사용자가 **"오늘 할 일에 추가"라고 명시적으로** 요청한 경우에만 데일리 노트의 `# 오늘 할 일` 섹션에도 추가한다 (§3.2 참고).
 
 ### 2.2 데일리 노트에 추가
