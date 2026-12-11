@@ -47,7 +47,11 @@ bin/voto install             # 플러그인 연결, 웹 의존성 설치, 맥 �
   "workspaces": ["회사", "개인"],
   "dailyRecurring": [{ "title": "주간 보고 쓰기", "project": "팀 운영" }],
   "web": { "port": 5001, "ngrokDomain": null },
-  "claudeConfigDirs": ["~/.claude"]
+  "claudeConfigDirs": ["~/.claude"],
+  "calendarSync": null,
+  "devServers": [],
+  "modes": null,
+  "defaultMode": null
 }
 ```
 
@@ -59,6 +63,9 @@ bin/voto install             # 플러그인 연결, 웹 의존성 설치, 맥 �
 | `web.port` | 웹 dev 서버 포트 |
 | `web.ngrokDomain` | 폰에서 볼 ngrok 고정 도메인. 없으면 `null` |
 | `claudeConfigDirs` | 터미널 현황판·토큰 집계가 읽는 Claude Code 설정 폴더 |
+| `calendarSync` | `/voto:start-today` 가 업무 캘린더의 이번 주 일정을 구글 캘린더에 맞춰 둘 때 쓰는 원본 커넥터·캘린더·대상 구글 캘린더. 없으면 `null` (형식은 `start-today` 스킬 Step 5) |
+| `devServers` | `/voto:start-today` 가 Voto 웹과 함께 띄우는 다른 개발 서버 `[{ "name", "dir", "command", "port" }]` |
+| `modes`, `defaultMode` | `/voto:start-today <모드>` 의 모드별로 건너뛸 단계(예: `{ "개인": { "skip": ["calendar", "devServers"] } }`)와 인자 없이 부를 때의 모드. 없으면 모든 단계를 한다 |
 
 ## 매일 쓰기
 

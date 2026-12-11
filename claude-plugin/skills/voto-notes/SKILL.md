@@ -29,6 +29,9 @@ python3 -c 'import json,os;p=os.environ.get("VOTO_CONFIG") or os.path.expanduser
 | `dailyRecurring` | `start-today` 가 매일 오늘 할 일에 넣는 반복 할 일 `[{ "title", "project" }]` |
 | `web.port`, `web.ngrokDomain` | 웹 dev 서버 포트(기본 5001), ngrok 고정 도메인(없으면 `null`) |
 | `claudeConfigDirs` | 터미널 현황판·토큰 집계가 읽는 Claude Code 설정 폴더들 (기본 `["~/.claude"]`) |
+| `calendarSync` | `start-today` 가 업무 캘린더의 이번 주 일정을 구글 캘린더에 맞춰 둘 때의 설정. 없으면 `null` (`start-today` Step 5) |
+| `devServers` | `start-today` 가 Voto 웹과 함께 띄우는 다른 개발 서버 `[{ "name", "dir", "command", "port" }]` (`start-today` Step 7) |
+| `modes`, `defaultMode` | `start-today` 모드별로 건너뛸 단계와 기본 모드 (`start-today` Step 0-1) |
 
 ## 1. 개념
 

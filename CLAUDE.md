@@ -28,7 +28,7 @@ Voto 도구 저장소(`github.com/winter-blanket/voto`, public). 마크다운 �
 맥 앱·웹·스킬·voto-guard 가 같은 파일을 읽는다. 키를 바꾸면 네 곳과 `README.md`·`templates/config.example.json`·`voto-notes` §0 을 함께 고친다.
 
 - 위치: 환경변수 `VOTO_CONFIG`, 없으면 `~/.config/voto/config.json`
-- 키: `vault`, `workspaces`, `dailyRecurring`, `web.port`, `web.ngrokDomain`, `claudeConfigDirs`
+- 키: `vault`, `workspaces`, `dailyRecurring`, `web.port`, `web.ngrokDomain`, `claudeConfigDirs`, `calendarSync`·`devServers`·`modes`·`defaultMode`(스킬만 읽는다)
 - 경로 값은 `~/` 로 시작할 수 있다 — 읽는 쪽에서 홈 폴더로 펼친다.
 
 ## 규격을 바꿀 때

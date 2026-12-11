@@ -6,5 +6,9 @@
     "port": 5001,
     "ngrokDomain": null
   },
-  "claudeConfigDirs": ["~/.claude"]
+  "claudeConfigDirs": ["~/.claude"],
+  "calendarSync": null,
+  "devServers": [],
+  "modes": null,
+  "defaultMode": null
 }

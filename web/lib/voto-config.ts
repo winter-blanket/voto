@@ -15,6 +15,9 @@ import { isAbsolute, join, resolve } from "node:path";
  *   dailyRecurring    매일 넣는 할 일 — 웹은 쓰지 않는다
  *   web               { port: 5001, ngrokDomain: null } — scripts/voto-config.mjs 가 읽는다
  *   claudeConfigDirs  Claude Code 설정 폴더들 (기본 ["~/.claude"])
+ *   calendarSync      업무 캘린더 → 구글 캘린더 주간 맞추기 — start-today 스킬만 읽는다
+ *   devServers        start-today 가 함께 띄우는 다른 개발 서버들 — start-today 스킬만 읽는다
+ *   modes, defaultMode  start-today 모드별로 건너뛸 단계 — start-today 스킬만 읽는다
  *
  * 매 호출마다 파일의 수정 시각만 확인하고, 바뀌었을 때만 다시 파싱한다 — 설정을 고치면 서버를
  * 다시 띄우지 않아도 다음 요청부터 따라온다.
