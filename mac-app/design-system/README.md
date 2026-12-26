@@ -27,6 +27,7 @@
 | `Icons.dc.html` | 뜻마다 정해진 이모지, 접근성 |
 | `Navigation.dc.html` | GNB, Sidebar, LNB, Breadcrumb, Tab Bar와 고르는 기준 |
 | `Controls.dc.html`, `Containers.dc.html` | 그 밖의 컴포넌트의 모양과 역할 |
+| `Compact.dc.html` | 데스크탑 전용 촘촘한 크기(`is-compact`)와 쓰는 규칙 |
 | `Responsive.dc.html` | 화면 너비에 따른 변화 |
 | `Desktop` / `Tablet` / `Mobile` / `Post*.dc.html` | 적용 예시 |
 
@@ -202,6 +203,15 @@ Surface 안에 Surface를 넣지 않는다. 안쪽 버튼은 `is-tertiary`, `is-
 <span class="wb-badge">3</span>
 <div class="wb-progress" role="progressbar" aria-label="올리는 중" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64" style="--v: 64%"></div>
 <a class="wb-link" href="/help">도움말</a>
+
+<!-- Compact: 한 화면에 항목을 많이 띄우는 데스크탑 도구용 촘촘한 크기. Button과 Card에 is-compact를 더한다.
+     데스크탑(1200px 이상, 마우스·트랙패드)에서만 줄어들고, 태블릿·모바일·터치 화면에서는 기본 크기 그대로다.
+     Card 안쪽 여백은 4px, 모서리는 12, 그 안의 버튼 모서리는 8(= 12 − 4). 줄마다 반복되는 버튼에 Primary를 쓰지 않는다 -->
+<div class="wb-card is-compact" style="display: flex; align-items: center; gap: var(--wb-space-2)">
+  <span class="wb-label" style="flex: 1; padding-inline: var(--wb-space-2)">할 일 이름</span>
+  <button class="wb-button is-tertiary is-compact">완료</button>
+  <button class="wb-button is-tertiary is-icon is-compact" aria-label="내리기"><span class="wb-icon" aria-hidden="true" style="font-size: 16px">✖</span></button>
+</div>
 ```
 
 글자: `wb-display`, `wb-heading-1`, `wb-heading-2`, `wb-heading-3`, `wb-body`, `wb-label`, `wb-caption`.
@@ -209,10 +219,11 @@ Surface 안에 Surface를 넣지 않는다. 안쪽 버튼은 `is-tertiary`, `is-
 Global Navigation은 폭이 960px보다 좁으면 메뉴를 접는다. 페이지 안의 링크가 GNB에 가리지 않도록 이동할 제목에 `scroll-margin-top: 112px`을 준다.
 `wb-navigation`은 콘텐츠 위에 뜬다. 본문에 데스크탑은 왼쪽 296px, 태블릿은 위 96px, 모바일은 아래 96px의 여백을 둔다.
 배치: `wb-grid`(열 수, 여백, 간격이 너비에 따라 바뀜), `--wb-space-1`부터 `--wb-space-8`.
+밀도: 기본 크기는 터치 대상 44px 이상(Button 44·48·56)이다. 한 화면에 항목이 많은 데스크탑 도구만 `is-compact`를 쓴다. Button은 높이 32(Icon Button은 32×32), Card는 안쪽 여백 4와 모서리 12다. 새 컴포넌트가 아니므로 Compact 줄(한 줄 카드)은 Card와 Button을 조합해 만든다. 네이티브 앱은 `tokens.json`의 `compact-control`, `radius-compact`, `radius-compact-control` 값을 쓰고, 마우스·트랙패드가 기본 입력인 데스크탑 앱에서만 쓴다.
 
 ## 4. 정해지지 않은 것
 
-Checkbox, Radio, Select, Textarea, Tooltip, Table, Pagination, Loading, Empty State는 아직 규격이 없다.
+Checkbox, Radio, Select, Textarea, Tooltip, Table, Pagination, Loading, Empty State, 드래그 앤 드롭 상태는 아직 규격이 없다.
 필요하면 임의로 만들지 말고 정본에 추가할 것을 제안한다. 새 규격은 데스크탑을 먼저 정하고 태블릿과 모바일의 모습을 함께 정한다. iOS와 Android의 컴포넌트 코드도 아직 없으며 `tokens.json`의 값까지만 공유한다.
 
 ## 5. 저작권
