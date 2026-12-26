@@ -1,6 +1,6 @@
 .DS_Store
 
-# 기록은 이 저장소에 두지 않는다 — 기록 폴더는 저장소 밖(~/.config/voto/config.json 의 vault)에 있다.
+# 기록은 이 저장소에 두지 않는다 — 기록 폴더는 저장소 밖(~/.config/argo/config.json 의 vault)에 있다.
 # 실수로 저장소 안에 만들어도 올라가지 않도록 막아 둔다.
 /daily/
 /todo.md
@@ -8,7 +8,7 @@
 /archive/
 /photos/
 /token-usage.json
-/voto-data/
+/argo-data/
 
 # 웹
 web/node_modules/
@@ -17,7 +17,7 @@ web/*.tsbuildinfo
 web/next-env.d.ts
 
 # 맥 앱
-mac-app/Voto/build/
+mac-app/Argo/build/
 xcuserdata/
 
 # 플러그인 로드 시 Claude Code 가 써 넣는 타입

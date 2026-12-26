@@ -83,7 +83,7 @@ test("placeLabel 은 지명이 없으면 정보 없음", () => {
 });
 
 test("readMonthlyPhotos 는 날짜별로 묶고 사이드카를 읽어 붙인다", async () => {
-  const root = await mkdtemp(join(tmpdir(), "voto-photos-"));
+  const root = await mkdtemp(join(tmpdir(), "argo-photos-"));
   const month = join(root, "2026-08");
   await mkdir(month);
 
@@ -109,7 +109,7 @@ test("readMonthlyPhotos 는 날짜별로 묶고 사이드카를 읽어 붙인다
 });
 
 test("readMonthlyPhotos 는 사이드카가 없으면 기본값으로 채운다", async () => {
-  const root = await mkdtemp(join(tmpdir(), "voto-photos-"));
+  const root = await mkdtemp(join(tmpdir(), "argo-photos-"));
   await mkdir(join(root, "2026-08"));
   await writeFile(join(root, "2026-08", "2026-08-30-090000.jpg"), "");
 
@@ -120,7 +120,7 @@ test("readMonthlyPhotos 는 사이드카가 없으면 기본값으로 채운다"
 });
 
 test("readMonthlyPhotos 는 폴더가 없으면 빈 결과", async () => {
-  const root = await mkdtemp(join(tmpdir(), "voto-photos-"));
+  const root = await mkdtemp(join(tmpdir(), "argo-photos-"));
   assert.equal((await readMonthlyPhotos("2026-08", root)).size, 0);
 });
 

@@ -1,19 +1,19 @@
 #!/bin/bash
-# Voto 빌드 → /Applications 설치 → 재실행 한 방에.
+# Argo 빌드 → /Applications 설치 → 재실행 한 방에.
 #
 # 사용법:
 #   ./build-and-install.sh          # 빌드·설치 후 앱 실행
 #   ./build-and-install.sh --no-run # 빌드·설치만 (실행 안 함)
 #
 # 유니버설(arm64 + x86_64) Release로 빌드해 build/UniversalRelease/ 에 두고,
-# 실행 중인 Voto를 종료한 뒤 /Applications/Voto.app 을 교체한다.
+# 실행 중인 Argo를 종료한 뒤 /Applications/Argo.app 을 교체한다.
 
 set -euo pipefail
 
 # 스크립트 위치를 기준으로 프로젝트 루트를 잡는다 (어디서 실행해도 동작)
 cd "$(dirname "$0")"
 
-APP_NAME="Voto"
+APP_NAME="Argo"
 BUILD_DIR="$PWD/build/UniversalRelease"
 BUILT_APP="$BUILD_DIR/$APP_NAME.app"
 INSTALLED_APP="/Applications/$APP_NAME.app"
@@ -36,8 +36,8 @@ xcodebuild \
   CONFIGURATION_BUILD_DIR="$BUILD_DIR" \
   CODE_SIGN_IDENTITY="-" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=YES \
   build \
-  >/tmp/voto-build.log 2>&1 \
-  || { echo "✗ 빌드 실패. 로그: /tmp/voto-build.log"; tail -20 /tmp/voto-build.log; exit 1; }
+  >/tmp/argo-build.log 2>&1 \
+  || { echo "✗ 빌드 실패. 로그: /tmp/argo-build.log"; tail -20 /tmp/argo-build.log; exit 1; }
 
 [ -d "$BUILT_APP" ] || { echo "✗ 빌드 산출물이 없음: $BUILT_APP"; exit 1; }
 echo "  ✓ 빌드 완료 ($(lipo -archs "$BUILT_APP/Contents/MacOS/$APP_NAME"))"

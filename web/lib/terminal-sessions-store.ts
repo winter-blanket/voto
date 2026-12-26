@@ -9,14 +9,14 @@ import {
   type TerminalSession,
   type TranscriptTitles,
 } from "./terminal-sessions.ts";
-import { claudeConfigDirs } from "./voto-config.ts";
+import { claudeConfigDirs } from "./argo-config.ts";
 
 /*
  * Claude Code 설정 폴더를 읽어 열린 대화창 목록을 만든다. 서버 전용.
  *
- * 설정 폴더는 Voto 설정 파일의 `claudeConfigDirs`(기본 ~/.claude)를 모두 본다. 터미널의 `claude` 를
+ * 설정 폴더는 Argo 설정 파일의 `claudeConfigDirs`(기본 ~/.claude)를 모두 본다. 터미널의 `claude` 를
  * 별칭으로 CLAUDE_CONFIG_DIR 을 붙여 띄우더라도 웹 서버는 그 환경변수 없이 돌기 때문에,
- * 환경변수에만 기대면 아무것도 못 찾는다. 환경변수가 있으면 그 폴더도 함께 본다(lib/voto-config.ts).
+ * 환경변수에만 기대면 아무것도 못 찾는다. 환경변수가 있으면 그 폴더도 함께 본다(lib/argo-config.ts).
  */
 /** 대화 기록 끝에서 제목을 찾을 만큼만 읽는다. 기록이 10MB 를 넘기도 해 통째로 읽지 않는다. */
 const TAIL_BYTES = 256 * 1024;

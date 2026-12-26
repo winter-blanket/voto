@@ -1,7 +1,7 @@
 ---
 version: alpha
-name: Voto
-description: 로컬 마크다운으로 관리하는 할 일·기록 시스템 Voto 의 웹 뷰
+name: Argo
+description: 로컬 마크다운으로 관리하는 할 일·기록 시스템 Argo 의 웹 뷰
 colors:
   primary: "#F54871"
   primary-light: "#F87795"
@@ -153,7 +153,7 @@ components:
 
 ## Overview
 
-Voto 는 로컬 마크다운(`voto/`)으로 굴러가는 개인 할 일·기록 시스템이다. 이 웹은 그 기록을 읽기 좋게 보여주는 뷰이며, 데스크톱 앱 Voto 와 같은 브랜드를 쓴다.
+Argo 는 로컬 마크다운(`argo/`)으로 굴러가는 개인 할 일·기록 시스템이다. 이 웹은 그 기록을 읽기 좋게 보여주는 뷰이며, 데스크톱 앱 Argo 와 같은 브랜드를 쓴다.
 
 - 브랜드 색은 앱 로고의 로즈 핑크(`#F54871`), 바탕은 가장 옅은 회색(`#F7F7F9`), 글자는 잉크(`#262626`).
 - 내 기록을 내가 보는 개인용 화면이다. 화려함보다 한눈에 읽히는 밀도를 우선한다.
@@ -166,14 +166,14 @@ Voto 는 로컬 마크다운(`voto/`)으로 굴러가는 개인 할 일·기록 
 
 | 토큰 | 값 | 용도 |
 | --- | --- | --- |
-| `primary` | `#F54871` | 주요 버튼·강조·헤드라인. Voto 로고의 로즈 핑크 |
+| `primary` | `#F54871` | 주요 버튼·강조·헤드라인. Argo 로고의 로즈 핑크 |
 | `primary-light` | `#F87795` | primary의 hover/press(버튼), 보조 강조 |
 | `primary-dark` | `#D32B54` | primary보다 어두운 단계. 선택지 카드 hover 등 |
 | `secondary` | `#FFC94A` | 포인트·하이라이트·배지. 채도 높은 쨍한 노랑(흰 배경에서도 또렷). 텍스트 색으로는 쓰지 않는다(명암비 부족) |
 | `secondary-light` | `#FFF0C7` | secondary의 옅은 톤. 하이라이트 배경·연한 강조 |
 | `background` | `#F7F7F9` | 기본 배경 — 가장 옅은 회색 캔버스. 흰 카드가 떠 보이게 한다 |
 | `surface` | `#FFFFFF` | 카드·입력 등 한 단 올라온 흰 면 |
-| `foreground` | `#262626` | 본문 텍스트 — Voto 앱의 잉크색 |
+| `foreground` | `#262626` | 본문 텍스트 — Argo 앱의 잉크색 |
 | `muted` | `#6B7280` | 보조 텍스트·캡션·placeholder |
 | `success` / `danger` | `#16A34A` / `#DC2626` | 성공·오류 상태 |
 | `label-000` ~ `label-600` | `#000000` `#171719` `#46474B` `#818184` `#C0C1C2` `#D7D7D8` `#E4E4E4` | 중립 회색 스케일(진함→옅음). 텍스트·구분선·테두리 등. 테두리는 `label-500`, 카드형 UI hover 배경은 `label-600` |
@@ -218,7 +218,7 @@ Voto 는 로컬 마크다운(`voto/`)으로 굴러가는 개인 할 일·기록 
 - 간격 스케일이 `xs sm md lg xl 2xl 3xl` 이름을 쓰는데, 이 이름은 Tailwind v4 의 너비 t-shirt 스케일과 겹친다. Tailwind v4 는 `max-w-*`·`w-*`·`min-w-*` 를 `--spacing-*` 로 먼저 해석하므로, `max-w-md` 가 28rem(너비)이 아니라 16px(간격)이 된다. `--container-md` 를 따로 선언해도 `--spacing-*` 가 이긴다(검증됨).
 - 증상: 컨테이너·버튼이 몇 px 폭으로 쭈그러들고, 그 안의 한글이 글자마다 줄바꿈돼 세로로 쌓인다.
 - 그래서 t-shirt 이름의 `max-w-{xs,sm,md,lg,xl,2xl,3xl}`(및 같은 이름의 `w-`·`min-w-`)은 쓰지 않는다. 대신 겹치지 않는 이름의 전용 컨테이너 폭 토큰을 쓴다. `globals.css` 의 보조 `@theme` 가 정의한다.
-  - `--container-mobile`(28rem) → `max-w-mobile` : 화면 전체를 가두는 폰 폭 (Voto 웹은 mobile only)
+  - `--container-mobile`(28rem) → `max-w-mobile` : 화면 전체를 가두는 폰 폭 (Argo 웹은 mobile only)
   - `--container-narrow`(20rem) → `max-w-narrow` : 폼·버튼 등 좁게 가두는 폭
   - `--container-content`(48rem) → `max-w-content` : 상세·읽기 중심 폭
   - `--container-wide`(72rem) → `max-w-wide` : 목록·그리드 폭

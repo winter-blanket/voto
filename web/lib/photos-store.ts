@@ -1,7 +1,7 @@
 import { readdir, readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { isPhotoFile, sortPhotos, uploadedAtFromName, type Photo, type PhotoMeta } from "./photos.ts";
-import { vaultPaths } from "./voto-config.ts";
+import { vaultPaths } from "./argo-config.ts";
 
 /*
  * 사진 폴더를 읽는 쪽. 서버 전용이라 클라이언트 컴포넌트에서 import 하지 않는다.

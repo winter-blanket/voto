@@ -288,7 +288,7 @@ function WindowSettings({
  * 손으로 고정한다. 기기마다 화면이 달라 판(서버)이 아니라 그 브라우저 `localStorage` 에만 기억한다.
  */
 type PaneLayout = "row" | "col";
-const PANE_LAYOUT_KEY = "voto:pane-layout";
+const PANE_LAYOUT_KEY = "argo:pane-layout";
 const PANE_LAYOUT_CLASS: Record<PaneLayout | "auto", string> = {
   auto: "flex-col lg:flex-row",
   row: "flex-row",
@@ -296,7 +296,7 @@ const PANE_LAYOUT_CLASS: Record<PaneLayout | "auto", string> = {
 };
 
 // 같은 탭에서 바꾼 것은 `storage` 이벤트가 오지 않아 이 이벤트로 알린다.
-const PANE_LAYOUT_EVENT = "voto:pane-layout";
+const PANE_LAYOUT_EVENT = "argo:pane-layout";
 
 function subscribePaneLayout(onChange: () => void) {
   window.addEventListener("storage", onChange);

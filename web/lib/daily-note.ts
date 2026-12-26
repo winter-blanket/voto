@@ -4,11 +4,11 @@ import { resolve } from "node:path";
 import { type PaneSlot } from "./pane-slot";
 import { rewritePaneTags, type PaneTagEdit } from "./pane-tags.ts";
 import { parseFocusSection, type FocusSession } from "./focus-log.ts";
-import { vaultPaths } from "./voto-config.ts";
+import { vaultPaths } from "./argo-config.ts";
 
 /*
  * 데일리 노트(`<vault>/daily/YYYY-MM/YYYY-MM-DD.md`)의 `# 오늘 할 일` 을 읽어온다.
- * 마크다운이 원본(SSOT)이다 — 문서 규격은 claude-plugin/skills/voto-notes/SKILL.md 참고. 웹이 노트를 고치는 일은 하나뿐이다:
+ * 마크다운이 원본(SSOT)이다 — 문서 규격은 claude-plugin/skills/argo-notes/SKILL.md 참고. 웹이 노트를 고치는 일은 하나뿐이다:
  * 터미널 진행 현황판에서 카드를 옮길 때 할 일의 window·pane 태그 `(#W paneP)` 를 바꿔 쓴다
  * (editPaneTags). 그 밖의 내용은 읽기만 한다.
  *
@@ -27,7 +27,7 @@ export type Todo = {
   state: TodoState;
   /** 데일리 노트에 unchecked 로 넘어온 누적 횟수. 0 이면 표시하지 않는다. */
   postponed: number;
-  /** Voto 앱에 올려둔 자리. 비어 있으면 어느 pane 에도 올라가 있지 않다. */
+  /** Argo 앱에 올려둔 자리. 비어 있으면 어느 pane 에도 올라가 있지 않다. */
   panes: PaneSlot[];
   children: Todo[];
   /** 데일리 노트에서의 줄 번호(0부터). 태그를 바꿔 쓸 때 어느 줄인지 짚는 데 쓴다. */
@@ -169,7 +169,7 @@ function parseGroups({ lines, offset }: { lines: string[]; offset: number }): Pr
 /**
  * `# 오늘 일기` 표에서 완료 순서를 뽑는다.
  * 표는 AM 05:00 부터 시간 순으로 늘어서 있고, 할 일을 완료하면 그 시각 행의 `할 일` 칸에 이름이 적힌다
- * (한 칸에 여러 개면 `<br>` 로 이어 붙는다 — claude-plugin/skills/voto-notes/SKILL.md §5.3).
+ * (한 칸에 여러 개면 `<br>` 로 이어 붙는다 — claude-plugin/skills/argo-notes/SKILL.md §5.3).
  * 그래서 표를 위에서부터 읽은 순서가 곧 완료한 순서다.
  */
 function finishOrder(markdown: string): Map<string, number> {
@@ -281,8 +281,8 @@ export async function readBoardTodos(date: Date): Promise<Todo[]> {
 
 /**
  * 할 일들의 window·pane 태그를 바꿔 쓴다. 각 편집은 줄 번호와 제목을 함께 들고 온다 —
- * 그사이 노트가 바뀌어(Voto 앱·옵시디언) 줄이 밀렸으면 같은 제목의 남은 할 일을 다시 찾는다.
- * 못 찾은 편집은 건너뛴다. 반쯤 쓰인 노트를 Voto 앱이 읽는 일이 없게 임시 파일에 쓰고 바꿔 끼운다.
+ * 그사이 노트가 바뀌어(Argo 앱·옵시디언) 줄이 밀렸으면 같은 제목의 남은 할 일을 다시 찾는다.
+ * 못 찾은 편집은 건너뛴다. 반쯤 쓰인 노트를 Argo 앱이 읽는 일이 없게 임시 파일에 쓰고 바꿔 끼운다.
  */
 export async function editPaneTags(date: Date, edits: PaneTagEdit[]): Promise<void> {
   if (edits.length === 0) return;

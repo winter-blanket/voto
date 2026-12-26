@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct VotoApp: App {
+struct ArgoApp: App {
     @StateObject private var vault: VaultService
     @StateObject private var pomodoro: PomodoroService
 

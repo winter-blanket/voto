@@ -3,9 +3,9 @@ import type { PaneSlot } from "./pane-slot";
 /*
  * 할 일 줄의 window·pane 태그 `(#W paneP)` 바꿔 쓰기 — 순수 로직.
  *
- * 줄 규격은 claude-plugin/skills/voto-notes/SKILL.md §3.3 이다: `- [ ] (+2) (#1 pane1)(#2 pane3) 제목`.
+ * 줄 규격은 claude-plugin/skills/argo-notes/SKILL.md §3.3 이다: `- [ ] (+2) (#1 pane1)(#2 pane3) 제목`.
  * 미룸 접두사 `(+N)` 이 태그 앞, 태그는 공백 없이 연달아 붙고, pane 뒤에도 공백이 없다.
- * 레거시 `(pane P)` 는 window #1 로 읽고, 고쳐 쓸 때 새 문법으로 정규화한다(Voto 앱과 같은 규칙).
+ * 레거시 `(pane P)` 는 window #1 로 읽고, 고쳐 쓸 때 새 문법으로 정규화한다(Argo 앱과 같은 규칙).
  */
 
 export type PaneTagEdit = {

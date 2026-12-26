@@ -21,7 +21,7 @@ iTerm 이 지원하는 알림 시퀀스(OSC 9)는 제목을 정할 수 없고(�
 macOS, Homebrew, `jq`, Claude Code 가 필요하다.
 
 ```bash
-cd voto/claude-notify
+cd argo/claude-notify
 ./install.sh                          # $CLAUDE_CONFIG_DIR, 없으면 ~/.claude
 ./install.sh ~/.claude ~/.claude-work # 설정 폴더가 여러 개면 모두 적는다
 ```

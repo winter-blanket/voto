@@ -8,7 +8,7 @@ import type { TerminalSession } from "./terminal-sessions.ts";
  * 칸에는 두 가지가 놓인다.
  *   - 할 일: 데일리 노트의 window·pane 태그 `(#W paneP)` 가 그 칸을 가리키는 남은 할 일.
  *     한 칸에 여러 개를 올릴 수 있고, 할 일 하나가 카드 하나다.
- *     태그가 원본이라 Voto 앱·옵시디언에서 태그를 고쳐도, 사용자가 "window 1 pane 2 에 올려" 라고
+ *     태그가 원본이라 Argo 앱·옵시디언에서 태그를 고쳐도, 사용자가 "window 1 pane 2 에 올려" 라고
  *     해서 Claude 가 태그를 붙여도 판이 그대로 따라온다.
  *   - 창: 그 칸에 끌어다 놓은 Claude Code 대화창(sessionId). 어느 창이 터미널의 어느 pane 인지는
  *     밖에서 읽을 길이 없어 사용자가 직접 놓는다. 이 짝은 배치 파일(terminal-layout-store.ts)에 둔다.

@@ -1,5 +1,5 @@
 /*
- * 데일리 노트의 `# 오늘 집중` 표를 읽는다. Voto 맥 앱의 뽀모도로가 적는 표다 — 규격은 claude-plugin/skills/voto-notes/SKILL.md §5.4.
+ * 데일리 노트의 `# 오늘 집중` 표를 읽는다. Argo 맥 앱의 뽀모도로가 적는 표다 — 규격은 claude-plugin/skills/argo-notes/SKILL.md §5.4.
  *
  *   # 오늘 집중
  *   | 시간 | 구분 | 길이 | 할 일 |

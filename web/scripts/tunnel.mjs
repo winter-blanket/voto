@@ -4,7 +4,7 @@
  * 폰이 공유기 무선 격리 등으로 맥에 직접 못 닿을 때 쓴다. 도메인이 없으면 안내만 하고 끝낸다.
  */
 import { spawn } from "node:child_process";
-import { readWebConfig } from "./voto-config.mjs";
+import { readWebConfig } from "./argo-config.mjs";
 
 const { path, port, ngrokDomain } = readWebConfig();
 

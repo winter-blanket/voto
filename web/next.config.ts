@@ -1,8 +1,8 @@
 import type { NextConfig } from "next";
-import { readWebConfig } from "./scripts/voto-config.mjs";
+import { readWebConfig } from "./scripts/argo-config.mjs";
 
 /*
- * ngrok 고정 도메인은 컴퓨터마다 달라 기기별 설정(~/.config/voto/config.json 의 web.ngrokDomain)에서 읽는다.
+ * ngrok 고정 도메인은 컴퓨터마다 달라 기기별 설정(~/.config/argo/config.json 의 web.ngrokDomain)에서 읽는다.
  * 설정을 바꾸면 dev 서버가 이 파일을 다시 읽을 때(재시작) 반영된다.
  */
 const { ngrokDomain } = readWebConfig();

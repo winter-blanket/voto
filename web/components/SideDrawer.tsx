@@ -16,7 +16,7 @@ import { X } from "lucide-react";
  */
 const DEFAULT_RATIO = 0.5;
 const MIN_WIDTH = 360;
-const STORAGE_KEY = "voto:drawer-ratio";
+const STORAGE_KEY = "argo:drawer-ratio";
 
 function savedRatio(): number {
   try {

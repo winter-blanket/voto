@@ -2,12 +2,12 @@ import { readFile, stat } from "node:fs/promises";
 import { resolve } from "node:path";
 
 import { parseTodoItem, type ProjectGroup, type Todo } from "./daily-note";
-import { vaultPaths } from "./voto-config.ts";
+import { vaultPaths } from "./argo-config.ts";
 
 /*
  * `<vault>/todo.md` — 데일리 노트에 올리기 전의 전체 할 일 목록을 읽어온다.
  * 데일리 노트가 "오늘 손댈 일"이라면 이 파일은 "들고 있는 일 전부"다.
- * 마크다운이 원본(SSOT)이고 이 웹은 읽기만 한다 — 문서 규격은 claude-plugin/skills/voto-notes/SKILL.md 참고.
+ * 마크다운이 원본(SSOT)이고 이 웹은 읽기만 한다 — 문서 규격은 claude-plugin/skills/argo-notes/SKILL.md 참고.
  *
  * 파일 형태:
  *   - [ ] 어느 프로젝트에도 안 붙은 할 일          ← 프로젝트 제목 앞의 할 일은 이름 없는 묶음(미분류)
@@ -19,7 +19,7 @@ import { vaultPaths } from "./voto-config.ts";
  * 할 일 줄 규격(`(+N)` 등)은 데일리 노트와 같아서 parseTodoItem 을 같이 쓴다.
  *
  * Favorite(요즘 집중하는 프로젝트)은 todo.md 가 아니라 상위 항목 문서 frontmatter 에 적혀 있어
- * 따로 읽어 붙인다 — claude-plugin/skills/voto-notes/SKILL.md §4.
+ * 따로 읽어 붙인다 — claude-plugin/skills/argo-notes/SKILL.md §4.
  */
 export type BacklogProject = ProjectGroup & {
   /** 상위 항목 문서 frontmatter 의 `favorite: true` — 요즘 집중하는 프로젝트. */
@@ -110,7 +110,7 @@ async function readProjectMeta(project: string): Promise<ProjectMeta> {
 
 /**
  * favorite 을 붙이고, 할 일이 없는 프로젝트 중 끝난 것만 덜어낸다.
- * todo.md 는 진행 중인 프로젝트를 빈 섹션으로도 남겨 두는데(claude-plugin/skills/voto-notes/SKILL.md §4), 화면에서도
+ * todo.md 는 진행 중인 프로젝트를 빈 섹션으로도 남겨 두는데(claude-plugin/skills/argo-notes/SKILL.md §4), 화면에서도
  * 그 프로젝트 이름은 남긴다 — 들고 있는 프로젝트 전부가 한눈에 보이게 한다.
  * `status: Done` 이거나 문서가 없는 프로젝트는 할 일이 없으면 보여줄 이유가 없어 뺀다.
  */
@@ -123,7 +123,7 @@ async function withFavorites(projects: ProjectGroup[]): Promise<BacklogProject[]
 
 /**
  * 이름 없는 묶음(미분류)을 맨 위에 두고, Favorite 을 먼저, 그 안에서 프로젝트 이름 가나다순으로 정렬한다
- * — 요즘 손대는 프로젝트가 목록 맨 위에 오게 하는 규칙이다(claude-plugin/skills/voto-notes/SKILL.md §4).
+ * — 요즘 손대는 프로젝트가 목록 맨 위에 오게 하는 규칙이다(claude-plugin/skills/argo-notes/SKILL.md §4).
  */
 export function sortProjects(projects: BacklogProject[]): BacklogProject[] {
   return [...projects].sort(

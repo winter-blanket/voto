@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { vaultPaths } from "./voto-config.ts";
+import { vaultPaths } from "./argo-config.ts";
 import { tokenDays, tokenScale, type TokenDay, type TokenScale, type TokenUsageFile } from "./token-usage.ts";
 
 /*

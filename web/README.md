@@ -1,21 +1,21 @@
-# Voto 웹
+# Argo 웹
 
-마크다운으로 적은 할 일·데일리 노트를 브라우저에서 보는 Voto 의 웹 화면입니다. 같은 기록 폴더를 맥 앱·Claude Code 플러그인과 함께 씁니다.
+마크다운으로 적은 할 일·데일리 노트를 브라우저에서 보는 Argo 의 웹 화면입니다. 같은 기록 폴더를 맥 앱·Claude Code 플러그인과 함께 씁니다.
 
 - 오늘 남은 할 일, 그 달의 달력(완료 수·사진·집중 시간·Claude Code 토큰), 오늘 완료한 할 일
 - 넓은 화면에서는 `todo.md` 의 전체 할 일을 프로젝트별 카드로
 - 맨 위에 Claude Code 창의 진행 상태를 window·pane 판으로 보여 주는 터미널 현황판
 - 달력 날짜에 사진 올리기(macOS 의 `sips` 로 변환하므로 macOS 전용)
 
-기록 규격은 저장소 루트의 `claude-plugin/skills/voto-notes/SKILL.md` 를 따릅니다.
+기록 규격은 저장소 루트의 `claude-plugin/skills/argo-notes/SKILL.md` 를 따릅니다.
 
 ## 설정
 
-컴퓨터마다 설정 파일 하나를 둡니다. 위치는 환경변수 `VOTO_CONFIG`, 없으면 `~/.config/voto/config.json` 입니다.
+컴퓨터마다 설정 파일 하나를 둡니다. 위치는 환경변수 `ARGO_CONFIG`, 없으면 `~/.config/argo/config.json` 입니다.
 
 ```json
 {
-  "vault": "~/Documents/voto-data",
+  "vault": "~/Documents/argo-data",
   "web": { "port": 5001, "ngrokDomain": null },
   "claudeConfigDirs": ["~/.claude"]
 }

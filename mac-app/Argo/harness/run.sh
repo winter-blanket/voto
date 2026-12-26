@@ -11,7 +11,7 @@ for dir in harness/*/; do
   [ $# -eq 0 ] || [ "$name" = "${1:-}" ] || continue
   out=$(mktemp -d)
   swiftc -enable-bare-slash-regex \
-    Voto/Models/*.swift Voto/Services/*.swift "$dir/main.swift" \
+    Argo/Models/*.swift Argo/Services/*.swift "$dir/main.swift" \
     -o "$out/run" 2>"$out/err" || { echo "✗ $name 컴파일 실패"; cat "$out/err"; status=1; continue; }
   echo -n "$name: "
   "$out/run" || status=1

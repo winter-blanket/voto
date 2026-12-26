@@ -11,7 +11,7 @@ enum FocusLength: Int, CaseIterable, Identifiable {
 }
 
 /// 뽀모도로의 순수 계산부 — 시각 포맷, 하던 일 모으기·렌더링.
-/// 상태·타이머·파일 쓰기는 `PomodoroService` 가 갖는다. 기록 규격은 `voto/claude-plugin/skills/voto-notes/SKILL.md` 의 `# 오늘 집중`.
+/// 상태·타이머·파일 쓰기는 `PomodoroService` 가 갖는다. 기록 규격은 `argo/claude-plugin/skills/argo-notes/SKILL.md` 의 `# 오늘 집중`.
 enum PomodoroLogic {
     /// 집중이 끝난 뒤 알림·메뉴에서 고르면 시작하는 휴식 길이.
     static let restMinutes = 10

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Claude Code 대화 기록(jsonl)에서 날짜별·모델별 토큰과 API 환산 비용을 계산해 voto 데이터에 쌓는다.
+"""Claude Code 대화 기록(jsonl)에서 날짜별·모델별 토큰과 API 환산 비용을 계산해 argo 데이터에 쌓는다.
 
   python3 scripts/token-usage.py            # 아직 없는 날(시작일 ~ 어제)만 계산해 <vault>/token-usage.json 에 더한다
   python3 scripts/token-usage.py --recompute 2026-10-20   # 그날을 다시 계산해 덮는다
   python3 scripts/token-usage.py --report   # 쌓인 기록을 표로 본다
 
-경로는 기기별 Voto 설정(환경변수 VOTO_CONFIG, 없으면 ~/.config/voto/config.json)에서 읽는다.
+경로는 기기별 Argo 설정(환경변수 ARGO_CONFIG, 없으면 ~/.config/argo/config.json)에서 읽는다.
   - 결과 파일: <vault>/token-usage.json
   - 대화 기록: claudeConfigDirs(기본 ["~/.claude"]) 마다 <폴더>/projects/**/*.jsonl
   - 주간 사용률 기록: claudeConfigDirs 중 <폴더>/rate-limit-log.jsonl 이 있는 것 전부
@@ -18,7 +18,7 @@
 값이 정수 % 라 하루 몫도 1% 단위로 거칠고, claude.ai 앱 사용분도 같은 한도에서 빠진다.
 
 한번 적은 날은 다시 계산하지 않는다 — Claude Code 가 오래된 대화 기록을 지우므로(기본 30일)
-나중에 다시 세면 값이 줄어든다. 날짜는 voto 의 하루 경계(새벽 5시, lib/daily-note.ts DAY_START_HOUR)를 따른다.
+나중에 다시 세면 값이 줄어든다. 날짜는 argo 의 하루 경계(새벽 5시, lib/daily-note.ts DAY_START_HOUR)를 따른다.
 """
 import argparse, collections, glob, json, os, sys
 from datetime import date, datetime, timedelta
@@ -30,21 +30,21 @@ FRESH_START_DAYS = 30
 
 
 def expand(path):
-    """`~/...` 는 홈 폴더로, 상대 경로는 홈 기준으로 펼친다 (lib/voto-config.ts 와 같은 규칙)."""
+    """`~/...` 는 홈 폴더로, 상대 경로는 홈 기준으로 펼친다 (lib/argo-config.ts 와 같은 규칙)."""
     path = os.path.expanduser(path)
     return path if os.path.isabs(path) else os.path.join(os.path.expanduser("~"), path)
 
 
 def load_config():
-    path = expand(os.environ.get("VOTO_CONFIG") or "~/.config/voto/config.json")
+    path = expand(os.environ.get("ARGO_CONFIG") or "~/.config/argo/config.json")
     try:
         with open(path) as f:
             cfg = json.load(f)
     except (OSError, json.JSONDecodeError) as e:
-        sys.exit(f"Voto 설정을 읽지 못했어요: {path} ({e})")
+        sys.exit(f"Argo 설정을 읽지 못했어요: {path} ({e})")
     vault = cfg.get("vault")
     if not isinstance(vault, str) or not vault.strip():
-        sys.exit(f"Voto 설정에 기록 폴더(vault)가 없어요: {path}")
+        sys.exit(f"Argo 설정에 기록 폴더(vault)가 없어요: {path}")
     vault = expand(vault.strip())
     if not os.path.isdir(vault):
         sys.exit(f"기록 폴더가 없어요: {vault}")

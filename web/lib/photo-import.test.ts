@@ -114,7 +114,7 @@ test("importPhoto 는 stat 오류가 ENOENT 가 아니면 이름을 그냥 넘�
   // 그대로 돌려줬을 것이다.
   // 사진 루트는 실제 기록 폴더의 photos/ 가 아니라 임시 폴더로 준다 — 테스트가
   // 사용자가 실제로 열어보는 사진 폴더에 흔적을 남기면 안 된다.
-  const dir = await mkdtemp(join(tmpdir(), "voto-photo-import-"));
+  const dir = await mkdtemp(join(tmpdir(), "argo-photo-import-"));
   const month = "1999-02";
   const date = "1999-02-01";
   const monthDir = resolve(dir, month);
@@ -137,7 +137,7 @@ test("importPhoto 는 stat 오류가 ENOENT 가 아니면 이름을 그냥 넘�
 test("importPhoto 는 변환 뒤 실패하면 목적지 jpg 를 지운다", async () => {
   // writeMeta 가 쓸 자리에 미리 디렉터리를 놔서 사이드카 쓰기가 실패하게 만든다.
   // 여기도 임시 폴더를 쓴다 — 실제 사진 폴더에는 흔적을 남기지 않는다.
-  const dir = await mkdtemp(join(tmpdir(), "voto-photo-import-"));
+  const dir = await mkdtemp(join(tmpdir(), "argo-photo-import-"));
   const month = "1999-01";
   const date = "1999-01-01";
   const monthDir = resolve(dir, month);

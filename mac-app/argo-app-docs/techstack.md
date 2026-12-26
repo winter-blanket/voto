@@ -2,7 +2,7 @@
 
 ## 개요
 기록 폴더(마크다운 파일)를 데이터 소스로 사용하는 할 일 관리 Mac 앱.
-기록 폴더 위치는 기기마다 `~/.config/voto/config.json` 의 `vault` 로 정한다.
+기록 폴더 위치는 기기마다 `~/.config/argo/config.json` 의 `vault` 로 정한다.
 
 ## 앱
 - **Swift** + **SwiftUI**
@@ -30,10 +30,10 @@
 ## 폴더 구조
 ```
 app/
-└── Voto/
-    ├── VotoApp.swift        # 앱 진입점
+└── Argo/
+    ├── ArgoApp.swift        # 앱 진입점
     ├── Models/              # 데이터 모델 (Todo, Project 등)
     ├── Views/               # SwiftUI 뷰
     ├── Services/            # 마크다운 파싱, 파일 I/O
-    └── Voto.xcodeproj
+    └── Argo.xcodeproj
 ```

@@ -33,15 +33,15 @@ enum PomodoroState: Equatable {
 /// 자리를 비운 시간은 어느 행에도 들어가지 않아 행 사이 빈 시간으로 남는다.
 ///
 /// 집중·휴식 구간은 시작하는 순간 데일리 노트 `# 오늘 집중` 에 열린 행으로 적히고, 끝날 때 채워진다
-/// (규격은 `voto/claude-plugin/skills/voto-notes/SKILL.md` 의 `# 오늘 집중` 기록). 계산은 `PomodoroLogic`·`FocusSection` 에 있고 여기는 상태 전이,
+/// (규격은 `argo/claude-plugin/skills/argo-notes/SKILL.md` 의 `# 오늘 집중` 기록). 계산은 `PomodoroLogic`·`FocusSection` 에 있고 여기는 상태 전이,
 /// 1초 틱, 파일 쓰기, 알림만 맡는다.
 final class PomodoroService: ObservableObject {
     static let activeSessionKey = "pomodoro.active"
-    static let focusDoneCategoryId = "VOTO_POMODORO_FOCUS_DONE"
-    static let startRestActionId = "VOTO_POMODORO_START_REST"
-    static let keepFocusActionId = "VOTO_POMODORO_KEEP_FOCUS"
+    static let focusDoneCategoryId = "ARGO_POMODORO_FOCUS_DONE"
+    static let startRestActionId = "ARGO_POMODORO_START_REST"
+    static let keepFocusActionId = "ARGO_POMODORO_KEEP_FOCUS"
     /// 집중 끝 알림은 하나만 둔다. 메뉴로 휴식을 시작하면 이 알림을 알림 센터에서 걷는다.
-    static let focusDoneNotificationId = "voto.pomodoro.focus-done"
+    static let focusDoneNotificationId = "argo.pomodoro.focus-done"
 
     @Published private(set) var state: PomodoroState = .idle
     /// 1초마다 갱신되는 남은 시간. 메뉴바가 이 값을 본다. `overtime` 에서는 음수(넘긴 시간)다.

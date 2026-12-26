@@ -10,7 +10,7 @@ struct TodoParser {
         var currentParentType: String?
 
         let lines = content.components(separatedBy: "\n")
-        // 현행: "### [[이름]]" (voto/claude-plugin/skills/voto-notes/SKILL.md — 소속·유형 letter 접두사 없음)
+        // 현행: "### [[이름]]" (argo/claude-plugin/skills/argo-notes/SKILL.md — 소속·유형 letter 접두사 없음)
         // 레거시: "### P | [[이름]]", "### 상 | P | [[이름]]" — 유형 letter·우선순위 태그 포함
         let headerPattern = /^### (?:(?:[상중하] \| )?([PAR]) \| )?\[\[(.+?)\]\]$/
         // 신 토큰 (#W paneP) 또는 구 토큰 (pane P) 이 1개 이상 연달아 붙은 블록 + 제목

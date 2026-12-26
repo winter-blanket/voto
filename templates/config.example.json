@@ -1,5 +1,5 @@
 {
-  "vault": "~/voto-data",
+  "vault": "~/argo-data",
   "dailyRecurring": [],
   "web": {
     "port": 5001,

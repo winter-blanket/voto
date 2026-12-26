@@ -54,7 +54,7 @@ final class NotificationRouter: NSObject, UNUserNotificationCenterDelegate {
         }
     }
 
-    /// 앱이 포그라운드일 때도 배너로 띄운다. (Voto 는 상시 떠 있는 작은 창)
+    /// 앱이 포그라운드일 때도 배너로 띄운다. (Argo 는 상시 떠 있는 작은 창)
     func userNotificationCenter(
         _ center: UNUserNotificationCenter,
         willPresent notification: UNNotification,

@@ -4,7 +4,7 @@
  */
 import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
-import { hasPortArg, readWebConfig } from "./voto-config.mjs";
+import { hasPortArg, readWebConfig } from "./argo-config.mjs";
 
 export function runNext(command) {
   const extra = process.argv.slice(2);

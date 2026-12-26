@@ -1,18 +1,18 @@
 #!/bin/bash
-# voto — Voto 설치·갱신 도우미.
+# argo — Argo 설치·갱신 도우미.
 #
-#   voto init <폴더>   새 기록 폴더를 만들고 설정 파일(~/.config/voto/config.json)에 연결한다
-#   voto install       Claude Code 플러그인 연결 + 웹 의존성 설치 + 맥 앱 빌드·설치
-#   voto update        저장소를 받아 오고(git pull) install 을 다시 돈다
-#   voto config        설정 파일 위치와 내용을 보여 준다
-#   voto migrate [폴더] [--dry-run]  옛 구조(para/…, 소속 폴더)의 기록 폴더를 새 구조(todo.md·projects/·archive/)로 바꾼다
+#   argo init <폴더>   새 기록 폴더를 만들고 설정 파일(~/.config/argo/config.json)에 연결한다
+#   argo install       Claude Code 플러그인 연결 + 웹 의존성 설치 + 맥 앱 빌드·설치
+#   argo update        저장소를 받아 오고(git pull) install 을 다시 돈다
+#   argo config        설정 파일 위치와 내용을 보여 준다
+#   argo migrate [폴더] [--dry-run]  옛 구조(para/…, 소속 폴더)의 기록 폴더를 새 구조(todo.md·projects/·archive/)로 바꾼다
 #
-# 설정 파일 위치는 환경변수 VOTO_CONFIG 로 바꿀 수 있다.
+# 설정 파일 위치는 환경변수 ARGO_CONFIG 로 바꿀 수 있다.
 
 set -euo pipefail
 
-VOTO_ROOT="$(cd "$(dirname "$(realpath "$0")")/.." && pwd)"
-CONFIG="${VOTO_CONFIG:-$HOME/.config/voto/config.json}"
+ARGO_ROOT="$(cd "$(dirname "$(realpath "$0")")/.." && pwd)"
+CONFIG="${ARGO_CONFIG:-$HOME/.config/argo/config.json}"
 CLAUDE_DIR="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
 
 usage() {
@@ -21,20 +21,20 @@ usage() {
 
 cmd_init() {
   local target="${1:-}"
-  [ -n "$target" ] || { echo "사용법: voto init <폴더>" >&2; exit 1; }
+  [ -n "$target" ] || { echo "사용법: argo init <폴더>" >&2; exit 1; }
   mkdir -p "$target"
   target="$(cd "$target" && pwd)"
 
   if [ -e "$target/todo.md" ] || [ -e "$target/para/todo.md" ] || [ -d "$target/daily" ]; then
     echo "이미 기록 폴더로 보입니다: $target (덮어쓰지 않고 설정만 연결합니다)"
   else
-    rsync -a --exclude .gitkeep "$VOTO_ROOT/templates/vault/" "$target/"
+    rsync -a --exclude .gitkeep "$ARGO_ROOT/templates/vault/" "$target/"
     mkdir -p "$target/daily" "$target/projects" "$target/archive" "$target/photos"
     echo "✓ 기록 폴더를 만들었습니다: $target"
   fi
 
   mkdir -p "$(dirname "$CONFIG")"
-  python3 - "$CONFIG" "$target" "$VOTO_ROOT/templates/config.example.json" <<'PY'
+  python3 - "$CONFIG" "$target" "$ARGO_ROOT/templates/config.example.json" <<'PY'
 import json, os, sys
 config_path, vault, example = sys.argv[1:4]
 if os.path.exists(config_path):
@@ -58,30 +58,30 @@ PY
 cmd_install() {
   echo "▶ Claude Code 플러그인 연결"
   mkdir -p "$CLAUDE_DIR/skills"
-  local link="$CLAUDE_DIR/skills/voto"
+  local link="$CLAUDE_DIR/skills/argo"
   if [ -L "$link" ] || [ ! -e "$link" ]; then
-    ln -sfn "$VOTO_ROOT/claude-plugin" "$link"
-    echo "  ✓ $link → $VOTO_ROOT/claude-plugin"
+    ln -sfn "$ARGO_ROOT/claude-plugin" "$link"
+    echo "  ✓ $link → $ARGO_ROOT/claude-plugin"
     echo "    열려 있는 Claude Code 세션에서는 /reload-plugins 로 반영합니다."
   else
     echo "  ✗ $link 가 링크가 아닌 실제 폴더라 건드리지 않았습니다." >&2
   fi
 
   echo "▶ 웹 의존성 설치"
-  (cd "$VOTO_ROOT/web" && npm install --no-fund --no-audit --loglevel=error)
+  (cd "$ARGO_ROOT/web" && npm install --no-fund --no-audit --loglevel=error)
   echo "  ✓ 완료. 이미 떠 있는 웹 dev 서버는 의존성이 바뀌었으면 다시 띄워야 합니다."
 
   echo "▶ 맥 앱 빌드·설치"
   if command -v xcodebuild >/dev/null 2>&1; then
-    "$VOTO_ROOT/mac-app/Voto/build-and-install.sh"
+    "$ARGO_ROOT/mac-app/Argo/build-and-install.sh"
   else
-    echo "  ✗ Xcode 가 없어 건너뜁니다. Xcode 를 설치한 뒤 voto install 을 다시 돌리세요." >&2
+    echo "  ✗ Xcode 가 없어 건너뜁니다. Xcode 를 설치한 뒤 argo install 을 다시 돌리세요." >&2
   fi
 }
 
 cmd_update() {
   echo "▶ 저장소 받아 오기"
-  git -C "$VOTO_ROOT" pull --ff-only
+  git -C "$ARGO_ROOT" pull --ff-only
   cmd_install
 }
 
@@ -90,7 +90,7 @@ cmd_config() {
   if [ -f "$CONFIG" ]; then
     cat "$CONFIG"
   else
-    echo "(아직 없음 — voto init <폴더> 로 만듭니다)"
+    echo "(아직 없음 — argo init <폴더> 로 만듭니다)"
   fi
 }
 

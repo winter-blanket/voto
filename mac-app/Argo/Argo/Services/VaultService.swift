@@ -3,12 +3,12 @@ import Combine
 
 /// 오늘 데일리 노트를 2초마다 다시 읽어 pane 할 일을 내놓는다.
 ///
-/// 기록 폴더(vault)는 `VotoConfig` 설정 파일에서 온다. 다시 읽을 때마다 설정도 함께 읽어,
+/// 기록 폴더(vault)는 `ArgoConfig` 설정 파일에서 온다. 다시 읽을 때마다 설정도 함께 읽어,
 /// 설정 화면에서 폴더를 바꾸거나 설정 파일을 손으로 고쳐도 앱을 다시 켜지 않고 다음 갱신에 반영된다.
 class VaultService: ObservableObject {
     @Published var paneItems: [PaneItem] = []
     /// 마지막으로 읽은 설정.
-    @Published private(set) var config: VotoConfig = .empty
+    @Published private(set) var config: ArgoConfig = .empty
     /// 설정에 기록 폴더가 없거나 그 폴더가 없을 때 true. 화면이 폴더 고르기를 띄운다.
     @Published private(set) var needsVaultSetup = false
 
@@ -17,10 +17,10 @@ class VaultService: ObservableObject {
 
     /// 쓸 수 있는 기록 폴더 경로. 설정이 비었거나 폴더가 없으면 nil.
     var vaultPath: String? {
-        VotoConfig.isUsableVault(config.vault) ? config.vault : nil
+        ArgoConfig.isUsableVault(config.vault) ? config.vault : nil
     }
 
-    init(configURL: URL = VotoConfig.fileURL()) {
+    init(configURL: URL = ArgoConfig.fileURL()) {
         self.configURL = configURL
         loadItems()
         startWatching()
@@ -32,14 +32,14 @@ class VaultService: ObservableObject {
 
     /// 기록 폴더를 바꿔 설정 파일에 쓰고 바로 다시 읽는다.
     func setVault(_ path: String) throws {
-        try VotoConfig.saveVault(path, to: configURL)
+        try ArgoConfig.saveVault(path, to: configURL)
         loadItems()
     }
 
     private func reloadConfig() {
-        let latest = VotoConfig.load(from: configURL)
+        let latest = ArgoConfig.load(from: configURL)
         if latest != config { config = latest }
-        let missing = !VotoConfig.isUsableVault(latest.vault)
+        let missing = !ArgoConfig.isUsableVault(latest.vault)
         if missing != needsVaultSetup { needsVaultSetup = missing }
     }
 

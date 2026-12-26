@@ -17,7 +17,7 @@ const run = promisify(execFile);
 /** 긴 변이 이 값을 넘으면 줄인다. 넘지 않으면 건드리지 않는다(작은 사진을 늘리지 않으려고). */
 const MAX_EDGE = 2000;
 
-const USER_AGENT = "voto-web/0.1 (personal journal)";
+const USER_AGENT = "argo-web/0.1 (personal journal)";
 
 /** `강원특별자치도` → `강원`. 화면이 좁아 시·도 이름은 짧게 쓴다. */
 const PROVINCE_SUFFIX = /(특별자치도|특별자치시|특별시|광역시|도)$/;
@@ -176,7 +176,7 @@ export async function importPhoto({
   await mkdir(monthDir, { recursive: true });
 
   const file = await freeName(monthDir, date, uploadedAt);
-  const temp = join(tmpdir(), `voto-upload-${process.pid}-${file}`);
+  const temp = join(tmpdir(), `argo-upload-${process.pid}-${file}`);
   const dest = resolve(monthDir, file);
 
   try {

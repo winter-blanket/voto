@@ -1,7 +1,7 @@
 import Foundation
 
 struct CompletionService {
-    /// 기록 폴더 루트(`VotoConfig.vault`). 아래에 `daily/`·`todo.md`·`projects/`·`archive/` 가 있다.
+    /// 기록 폴더 루트(`ArgoConfig.vault`). 아래에 `daily/`·`todo.md`·`projects/`·`archive/` 가 있다.
     let vaultPath: String
 
     /// 오늘(논리적 날짜) 데일리 노트 경로.

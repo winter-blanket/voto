@@ -3,7 +3,7 @@ import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Voto",
+  title: "Argo",
   description: "로컬 마크다운으로 관리하는 할 일·데일리 노트·기록을 웹에서 봅니다.",
 };
 

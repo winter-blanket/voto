@@ -21,7 +21,7 @@ struct SettingsView: View {
                     }
                 }
 
-                Text("daily·para 폴더가 들어 있는 곳입니다. 설정 파일(~/.config/voto/config.json)에 저장됩니다.")
+                Text("daily·para 폴더가 들어 있는 곳입니다. 설정 파일(~/.config/argo/config.json)에 저장됩니다.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

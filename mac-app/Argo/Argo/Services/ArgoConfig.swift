@@ -1,40 +1,40 @@
 import Foundation
 
-/// 기기마다 하나씩 두는 voto 설정 파일(`~/.config/voto/config.json`)을 읽고 쓴다.
+/// 기기마다 하나씩 두는 argo 설정 파일(`~/.config/argo/config.json`)을 읽고 쓴다.
 ///
 /// 웹 앱·Claude 스킬과 같은 파일을 함께 본다. 앱이 쓰는 키는 `vault`(기록 폴더) 하나뿐이고,
 /// 쓸 때는 앱이 모르는 키(`dailyRecurring`·`web` 등)를 그대로 둔다.
-/// 환경 변수 `VOTO_CONFIG` 가 있으면 그 경로를 먼저 본다.
+/// 환경 변수 `ARGO_CONFIG` 가 있으면 그 경로를 먼저 본다.
 ///
 /// 기록 폴더 안 구조:
 ///   daily/YYYY-MM/YYYY-MM-DD.md, todo.md,
 ///   projects/<프로젝트>.md, archive/archived-todo.md
-struct VotoConfig: Equatable {
+struct ArgoConfig: Equatable {
     /// `~` 를 펼친 기록 폴더 절대 경로. 설정 파일이 없거나 키가 비어 있으면 nil.
     var vault: String?
 
-    static let empty = VotoConfig(vault: nil)
+    static let empty = ArgoConfig(vault: nil)
 
-    /// 설정 파일 경로. `VOTO_CONFIG` 환경 변수가 우선이다.
+    /// 설정 파일 경로. `ARGO_CONFIG` 환경 변수가 우선이다.
     static func fileURL(environment: [String: String] = ProcessInfo.processInfo.environment) -> URL {
-        if let custom = environment["VOTO_CONFIG"], !custom.isEmpty {
+        if let custom = environment["ARGO_CONFIG"], !custom.isEmpty {
             return URL(fileURLWithPath: expandTilde(custom))
         }
-        return URL(fileURLWithPath: expandTilde("~/.config/voto/config.json"))
+        return URL(fileURLWithPath: expandTilde("~/.config/argo/config.json"))
     }
 
     /// 설정 파일을 읽는다. 파일이 없거나 JSON 이 깨졌으면 `.empty`.
-    static func load(from url: URL = fileURL()) -> VotoConfig {
+    static func load(from url: URL = fileURL()) -> ArgoConfig {
         guard let data = try? Data(contentsOf: url) else { return .empty }
         return parse(data) ?? .empty
     }
 
     /// JSON 바이트를 해석한다. 최상위가 객체가 아니면 nil.
-    static func parse(_ data: Data) -> VotoConfig? {
+    static func parse(_ data: Data) -> ArgoConfig? {
         guard let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return nil }
         let rawVault = (object["vault"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines)
         let vault = rawVault.flatMap { $0.isEmpty ? nil : expandTilde($0) }
-        return VotoConfig(vault: vault)
+        return ArgoConfig(vault: vault)
     }
 
     /// `vault` 만 바꿔 쓴다. 나머지 키는 그대로 두고, 파일·폴더가 없으면 만든다.

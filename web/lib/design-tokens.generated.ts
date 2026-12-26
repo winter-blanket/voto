@@ -2,9 +2,9 @@
 // 원본: docs/design-system/design.md
 export const designTokens = {
   "meta": {
-    "name": "Voto",
+    "name": "Argo",
     "version": "alpha",
-    "description": "로컬 마크다운으로 관리하는 할 일·기록 시스템 Voto 의 웹 뷰"
+    "description": "로컬 마크다운으로 관리하는 할 일·기록 시스템 Argo 의 웹 뷰"
   },
   "colors": {
     "primary": "#F54871",

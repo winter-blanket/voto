@@ -15,7 +15,7 @@ import { readBoard } from "@/lib/terminal-board-store";
 import { readTodoFile } from "@/lib/todo-file";
 import { readMonthlyTokens } from "@/lib/token-usage-store";
 import { SetupNotice } from "@/components/SetupNotice";
-import { votoConfigState } from "@/lib/voto-config";
+import { argoConfigState } from "@/lib/argo-config";
 
 /*
  * 화면은 이것 하나다. 폰에서는 위에서부터 오늘 남은 할 일 → 그 달의 달력 → 오늘 완료한 할 일 순이다.
@@ -28,7 +28,7 @@ import { votoConfigState } from "@/lib/voto-config";
  * 폰·태블릿에서는 오른쪽 칸을 아예 그리지 않아 보이던 화면이 그대로다.
  *
  * 오늘 데일리 노트와 todo.md 를 매 요청마다 읽는다. DailyNoteWatcher 가 두 파일의 변경을 감지해
- * 스스로 새로고침하므로, 옵시디언·Voto 앱에서 고치면 손대지 않아도 화면이 따라온다.
+ * 스스로 새로고침하므로, 옵시디언·Argo 앱에서 고치면 손대지 않아도 화면이 따라온다.
  *
  * 프로젝트 이름은 카드 위 제목으로 두고, 그 아래에 할 일 하나당 카드 하나를 쌓는다.
  * 화면의 주인공은 할 일이라 할 일(body-lg-medium)을 그룹 제목(body-md-light)보다 크고 굵게 둔다.
@@ -45,7 +45,7 @@ import { votoConfigState } from "@/lib/voto-config";
  * 달력은 두 가지로 본다 — ?view=tokens 면 '토큰으로 보기'(TokenCalendar), 없으면 '할일로 보기'.
  * 탭을 주소에 실어 두어 달을 넘겨도 보던 쪽이 그대로다.
  *
- * 데이터는 기기별 설정 파일(~/.config/voto/config.json)의 vault 폴더에서 읽는다. 설정이 없거나
+ * 데이터는 기기별 설정 파일(~/.config/argo/config.json)의 vault 폴더에서 읽는다. 설정이 없거나
  * 기록 폴더를 못 찾으면 화면 대신 설정 안내(SetupNotice)를 그린다.
  */
 export const dynamic = "force-dynamic";
@@ -72,7 +72,7 @@ export default async function Home({
 }: {
   searchParams: Promise<{ month?: string; view?: string }>;
 }) {
-  const config = votoConfigState();
+  const config = argoConfigState();
   if (!config.ok) return <SetupNotice state={config} />;
 
   const now = new Date();

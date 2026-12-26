@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		A1000001 /* VotoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000001 /* VotoApp.swift */; };
+		A1000001 /* ArgoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000001 /* ArgoApp.swift */; };
 		A1000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000002 /* ContentView.swift */; };
 		A1000003 /* PaneItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000003 /* PaneItem.swift */; };
 		A1000004 /* TodoParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000004 /* TodoParser.swift */; };
@@ -27,11 +27,11 @@
 		A1000020 /* PomodoroService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000022 /* PomodoroService.swift */; };
 		A1000022 /* StatusBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000024 /* StatusBarController.swift */; };
 		A1000021 /* NotificationRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000023 /* NotificationRouter.swift */; };
-		A1000023 /* VotoConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000025 /* VotoConfig.swift */; };
+		A1000023 /* ArgoConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000025 /* ArgoConfig.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		A2000001 /* VotoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VotoApp.swift; sourceTree = "<group>"; };
+		A2000001 /* ArgoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArgoApp.swift; sourceTree = "<group>"; };
 		A2000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		A2000003 /* PaneItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaneItem.swift; sourceTree = "<group>"; };
 		A2000004 /* TodoParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodoParser.swift; sourceTree = "<group>"; };
@@ -50,24 +50,24 @@
 		A2000022 /* PomodoroService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PomodoroService.swift; sourceTree = "<group>"; };
 		A2000024 /* StatusBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBarController.swift; sourceTree = "<group>"; };
 		A2000023 /* NotificationRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationRouter.swift; sourceTree = "<group>"; };
-		A2000025 /* VotoConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VotoConfig.swift; sourceTree = "<group>"; };
+		A2000025 /* ArgoConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArgoConfig.swift; sourceTree = "<group>"; };
 		A2000017 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		A2000010 /* Voto.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Voto.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A2000010 /* Argo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Argo.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
 		A3000001 = {
 			isa = PBXGroup;
 			children = (
-				A3000002 /* Voto */,
+				A3000002 /* Argo */,
 				A3000003 /* Products */,
 			);
 			sourceTree = "<group>";
 		};
-		A3000002 /* Voto */ = {
+		A3000002 /* Argo */ = {
 			isa = PBXGroup;
 			children = (
-				A2000001 /* VotoApp.swift */,
+				A2000001 /* ArgoApp.swift */,
 				A2000002 /* ContentView.swift */,
 				A2000012 /* WindowRegistry.swift */,
 				A2000013 /* WindowAccessor.swift */,
@@ -76,13 +76,13 @@
 				A3000005 /* Views */,
 				A3000006 /* Services */,
 			);
-			path = Voto;
+			path = Argo;
 			sourceTree = "<group>";
 		};
 		A3000003 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				A2000010 /* Voto.app */,
+				A2000010 /* Argo.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -119,7 +119,7 @@
 				A2000021 /* FocusSection.swift */,
 				A2000022 /* PomodoroService.swift */,
 				A2000023 /* NotificationRouter.swift */,
-				A2000025 /* VotoConfig.swift */,
+				A2000025 /* ArgoConfig.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -127,9 +127,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		A4000001 /* Voto */ = {
+		A4000001 /* Argo */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = A6000003 /* Build configuration list for PBXNativeTarget "Voto" */;
+			buildConfigurationList = A6000003 /* Build configuration list for PBXNativeTarget "Argo" */;
 			buildPhases = (
 				A5000001 /* Sources */,
 				A5000002 /* Resources */,
@@ -138,9 +138,9 @@
 			);
 			dependencies = (
 			);
-			name = Voto;
-			productName = Voto;
-			productReference = A2000010 /* Voto.app */;
+			name = Argo;
+			productName = Argo;
+			productReference = A2000010 /* Argo.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -153,7 +153,7 @@
 				LastSwiftUpdateCheck = 1600;
 				LastUpgradeCheck = 1600;
 			};
-			buildConfigurationList = A6000001 /* Build configuration list for PBXProject "Voto" */;
+			buildConfigurationList = A6000001 /* Build configuration list for PBXProject "Argo" */;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = ko;
 			hasScannedForEncodings = 0;
@@ -166,7 +166,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				A4000001 /* Voto */,
+				A4000001 /* Argo */,
 			);
 		};
 /* End PBXProject section */
@@ -176,7 +176,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A1000001 /* VotoApp.swift in Sources */,
+				A1000001 /* ArgoApp.swift in Sources */,
 				A1000002 /* ContentView.swift in Sources */,
 				A1000003 /* PaneItem.swift in Sources */,
 				A1000004 /* TodoParser.swift in Sources */,
@@ -195,7 +195,7 @@
 				A1000020 /* PomodoroService.swift in Sources */,
 				A1000022 /* StatusBarController.swift in Sources */,
 				A1000021 /* NotificationRouter.swift in Sources */,
-				A1000023 /* VotoConfig.swift in Sources */,
+				A1000023 /* ArgoConfig.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -271,7 +271,7 @@
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = me.winterblanket.voto;
+				PRODUCT_BUNDLE_IDENTIFIER = me.winterblanket.argo;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -291,7 +291,7 @@
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = me.winterblanket.voto;
+				PRODUCT_BUNDLE_IDENTIFIER = me.winterblanket.argo;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -301,7 +301,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		A6000001 /* Build configuration list for PBXProject "Voto" */ = {
+		A6000001 /* Build configuration list for PBXProject "Argo" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A6000011 /* Debug */,
@@ -310,7 +310,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		A6000003 /* Build configuration list for PBXNativeTarget "Voto" */ = {
+		A6000003 /* Build configuration list for PBXNativeTarget "Argo" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A6000021 /* Debug */,

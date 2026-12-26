@@ -1,12 +1,12 @@
 {
   "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
-  "name": "voto",
+  "name": "argo",
   "version": "0.1.0",
-  "description": "Voto 할 일·데일리 노트 체계 — 기록 규격(voto-notes), 하루 시작 루틴(start-today).",
+  "description": "Argo 할 일·데일리 노트 체계 — 기록 규격(argo-notes), 하루 시작 루틴(start-today).",
   "author": {
     "name": "winter-blanket"
   },
-  "homepage": "https://github.com/winter-blanket/voto",
+  "homepage": "https://github.com/winter-blanket/argo",
   "keywords": [
     "todo",
     "daily-note",

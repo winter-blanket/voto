@@ -6,7 +6,7 @@ import type { BoardAction, CardSource } from "./terminal-layout";
  * React 상태가 아니라 브라우저의 dataTransfer 로 주고받는다. 전용 형식 이름을 써서
  * 다른 것(파일·글자)을 끌어 올 때는 놓을 자리가 반응하지 않게 한다.
  */
-export const CARD_DRAG_TYPE = "application/x-voto-card";
+export const CARD_DRAG_TYPE = "application/x-argo-card";
 
 /*
  * 끄는 동안(dragover)에는 보안상 짐의 내용은 못 읽고 형식 이름만 보인다. 그래서 출처 종류를
@@ -33,7 +33,7 @@ export function readCardSource(e: React.DragEvent): CardSource | null {
  * 판 조작은 현황판(TerminalStatus)이 보낸다 — 막 고친 판을 옛 응답으로 되돌리지 않는 장치가
  * 거기 있어서다. 판 바깥의 놓을 자리(오늘 할 일 목록)는 이 이벤트로 조작을 넘긴다.
  */
-export const BOARD_ACTION_EVENT = "voto:board-action";
+export const BOARD_ACTION_EVENT = "argo:board-action";
 
 export function requestBoardAction(action: BoardAction): void {
   window.dispatchEvent(new CustomEvent<BoardAction>(BOARD_ACTION_EVENT, { detail: action }));

@@ -7,7 +7,7 @@
  * 설정: Claude Code settings.json 의 statusLine.command 를
  *   node <이 파일> [원래 상태 줄 명령]
  * 으로 바꾼다. 원래 명령을 적지 않으면 $CLAUDE_CONFIG_DIR/hud/omc-hud.mjs 가 있을 때 그것을 부르고,
- * 없으면 아무것도 그리지 않는다. Voto 설정 파일은 읽지 않는다 — 기록은 이 상태 줄을 띄운
+ * 없으면 아무것도 그리지 않는다. Argo 설정 파일은 읽지 않는다 — 기록은 이 상태 줄을 띄운
  * Claude Code 설정 폴더에 쌓이고, scripts/token-usage.py 가 설정의 claudeConfigDirs 를 돌며 모아 읽는다.
  *
  * 기록: $CLAUDE_CONFIG_DIR/rate-limit-log.jsonl — 한 줄 {"t": epoch ms, "pct": 41.2, "resets": epoch s}.

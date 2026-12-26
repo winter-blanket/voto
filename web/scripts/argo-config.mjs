@@ -1,9 +1,9 @@
 /*
  * npm 스크립트(dev·start·tunnel)와 next.config.ts 가 기기별 설정에서 웹 설정만 꺼내 쓰는 작은 읽기 도구.
- * 앱 코드는 lib/voto-config.ts 를 쓴다 — 이 파일은 Node 가 TypeScript 를 바로 못 읽는 버전에서도
+ * 앱 코드는 lib/argo-config.ts 를 쓴다 — 이 파일은 Node 가 TypeScript 를 바로 못 읽는 버전에서도
  * 돌아야 하는 자리(스크립트)용으로 같은 약속을 순수 JS 로 다시 읽는다.
  *
- * 설정 경로: 환경변수 VOTO_CONFIG, 없으면 ~/.config/voto/config.json.
+ * 설정 경로: 환경변수 ARGO_CONFIG, 없으면 ~/.config/argo/config.json.
  * web: { port: 5001, ngrokDomain: null } 이 기본값이다. 설정 파일이 없어도 기본값으로 돈다.
  */
 import { readFileSync } from "node:fs";
@@ -19,8 +19,8 @@ export function expandHome(path) {
   return isAbsolute(path) ? path : resolve(homedir(), path);
 }
 
-export function votoConfigPath() {
-  return expandHome(process.env.VOTO_CONFIG || "~/.config/voto/config.json");
+export function argoConfigPath() {
+  return expandHome(process.env.ARGO_CONFIG || "~/.config/argo/config.json");
 }
 
 /**
@@ -28,7 +28,7 @@ export function votoConfigPath() {
  * @returns {{ path: string, found: boolean, port: number, ngrokDomain: string | null }}
  */
 export function readWebConfig() {
-  const path = votoConfigPath();
+  const path = argoConfigPath();
   let raw;
   try {
     raw = JSON.parse(readFileSync(path, "utf8"));
