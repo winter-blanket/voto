@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -11,10 +12,18 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-/* 기기의 밝은·어두운 설정을 따른다 — 정본(design-system/README.md 2절)의 방식. 첫 화면이 깜빡이지 않도록 head 에서 먼저 정한다. */
+/*
+ * 밝은·어두운 테마 — 사용자가 버튼(ThemeToggle)으로 고른 값이 있으면 그것을, 없으면 기기 설정을 따른다
+ * (정본 design-system/README.md 2절 방식 + 저장된 선택). 첫 화면이 깜빡이지 않도록 head 에서 먼저 정한다.
+ * 저장 키(argo-theme)는 ThemeToggle 과 같아야 한다.
+ */
 const THEME_SCRIPT = `
   const dark = matchMedia('(prefers-color-scheme: dark)');
-  const apply = () => { document.documentElement.dataset.theme = dark.matches ? 'dark' : 'light'; };
+  const stored = () => { try { return localStorage.getItem('argo-theme'); } catch { return null; } };
+  const apply = () => {
+    const saved = stored();
+    document.documentElement.dataset.theme = saved === 'dark' || saved === 'light' ? saved : dark.matches ? 'dark' : 'light';
+  };
   apply(); dark.addEventListener('change', apply);
 `;
 
@@ -34,6 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="wb-page min-h-dvh sm:bg-gutter">
         <div className="mx-auto min-h-dvh w-full max-w-mobile bg-background lg:max-w-wide">{children}</div>
+        <ThemeToggle />
       </body>
     </html>
   );

@@ -53,7 +53,7 @@ Next.js 16(App Router) + TypeScript + Tailwind v4 + 공용 디자인 시스템(W
 - 반투명한 면(서랍·메뉴·버튼)은 `wb-surface` + 단계(`wb-level-2`·`wb-level-3`·`wb-level-primary`). Surface 안에 Surface 를 넣지 않는다. 카드는 `wb-card`(`components/Card.tsx`), 버튼은 `wb-button`(`components/Button.tsx`).
 - `wb-` 의 CSS 는 `components` 층에 불러온다(`@import ... layer(components)`). 그래야 Tailwind 유틸리티(`p-compact` 등)가 이긴다.
 - Primary 는 노랑이라 그 위의 글자는 반드시 `text-on-primary`, 노랑 바탕이 아닌 곳의 강조 글자는 `text-link`. 흰 글자(`text-surface`)를 노랑 위에 쓰지 않는다.
-- 어두운 모드는 기기 설정을 따른다(`app/layout.tsx` head 의 스크립트가 `data-theme` 을 정한다). 사진 위 글자처럼 늘 흰색이어야 하는 곳만 `text-white`.
+- 밝은·어두운 테마는 화면 오른쪽 아래 버튼(`components/ThemeToggle.tsx`)으로 바꾼다. 고른 값은 `localStorage`(`argo-theme`)에 남고, 한 번도 안 골랐으면 기기 설정을 따른다(`app/layout.tsx` head 의 스크립트가 `data-theme` 을 정한다). 사진 위 글자처럼 늘 흰색이어야 하는 곳만 `text-white`.
 - 글꼴(Hahmlet·Freesentation·Tossface)은 `design-system/fonts.css` 가 외부 CDN 에서 가져온다. 서비스 어딘가에 출처를 적어야 한다(`design-system/font-licenses.txt`).
 - 마지막 동기화: 2026-12-26 (정본 version 1798279739-d5bd).
 - `max-w-2xl` 같은 t-shirt 폭 유틸은 간격 토큰과 키가 겹쳐 깨진다. 전용 토큰 `max-w-narrow` / `max-w-content` / `max-w-wide` 를 쓴다.
