@@ -44,13 +44,13 @@ import { formatElapsed, type SessionState, type TerminalSession } from "@/lib/te
 const POLL_MS = 2000;
 
 const STATE_STYLE: Record<SessionState, { card: string; time: string; label: string; swatch: string }> = {
-  running: { card: "bg-primary text-surface", time: "text-surface", label: "진행 중", swatch: "bg-primary" },
-  waiting: { card: "bg-secondary text-label-100", time: "text-label-200", label: "응답 필요", swatch: "bg-secondary" },
+  running: { card: "bg-primary text-on-primary", time: "text-on-primary", label: "진행 중", swatch: "bg-primary" },
+  waiting: { card: "bg-warning text-background", time: "text-background", label: "응답 필요", swatch: "bg-warning" },
   done: {
     card: "bg-surface text-foreground",
     time: "text-muted",
     label: "완료",
-    swatch: "border border-black bg-surface",
+    swatch: "border border-foreground bg-surface",
   },
 };
 
@@ -58,7 +58,7 @@ const STATE_STYLE: Record<SessionState, { card: string; time: string; label: str
 const NO_SESSION = {
   card: "bg-surface text-foreground",
   label: "창 연결 전",
-  swatch: "border border-dotted border-black bg-surface",
+  swatch: "border border-dotted border-foreground bg-surface",
 };
 
 /**
@@ -78,7 +78,7 @@ function CardFrame({ connected }: { connected: boolean }) {
           height="100%"
           rx="15"
           fill="none"
-          className="stroke-black"
+          className="stroke-foreground"
           strokeWidth="2"
           strokeLinecap="round"
           strokeDasharray={connected ? undefined : "0 8"}
@@ -249,7 +249,7 @@ function WindowSettings({
       </IconButton>
 
       {open && (
-        <div className="absolute top-full right-0 z-10 mt-xs flex w-56 flex-col gap-sm rounded-lg bg-surface p-sm shadow-float">
+        <div className="absolute top-full right-0 z-10 mt-xs flex w-56 flex-col gap-sm wb-surface wb-level-3 rounded-lg p-sm">
           <p className="text-label-bold text-label-200">pane 개수</p>
           <div className="grid grid-cols-4 gap-xs">
             {Array.from({ length: MAX_PANES }, (_, i) => i + 1).map((n) => (
@@ -259,7 +259,7 @@ function WindowSettings({
                 onClick={() => onPanes(n)}
                 className={cn(
                   "h-9 cursor-pointer rounded-md text-body-md-bold",
-                  n === panes ? "bg-primary text-surface" : "bg-label-600 text-label-200",
+                  n === panes ? "bg-primary text-on-primary" : "bg-label-600 text-label-200",
                 )}
               >
                 {n}
@@ -449,7 +449,7 @@ export function TerminalStatus({ initial, serverNow }: { initial: Board; serverN
           <button
             type="button"
             onClick={() => void act({ type: "addWindow" })}
-            className="inline-flex h-9 cursor-pointer items-center gap-xs rounded-md bg-surface px-sm text-label-bold text-primary"
+            className="inline-flex h-9 cursor-pointer items-center gap-xs rounded-md bg-surface px-sm text-label-bold text-link"
           >
             <Plus size={16} />
             window 추가

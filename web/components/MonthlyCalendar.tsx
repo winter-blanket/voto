@@ -253,7 +253,7 @@ export function MonthlyCalendar({ month, days, byDate, today }: Props) {
               <span
                 className={cn(
                   "absolute top-xs left-xs text-label-light",
-                  cover ? "text-surface" : count > 0 || hours ? "text-foreground" : "text-label-400",
+                  cover ? "text-white" : count > 0 || hours ? "text-foreground" : "text-label-400",
                 )}
               >
                 {day}
@@ -267,7 +267,7 @@ export function MonthlyCalendar({ month, days, byDate, today }: Props) {
                 className={cn(
                   "relative text-label-bold",
                   count === 0 && "invisible",
-                  cover ? "text-surface" : "text-primary",
+                  cover ? "text-white" : "text-link",
                 )}
               >
                 {count}
@@ -285,7 +285,7 @@ export function MonthlyCalendar({ month, days, byDate, today }: Props) {
                 <span
                   className={cn(
                     "absolute inset-x-0 hidden text-center text-label lg:block",
-                    cover ? "text-surface" : "text-muted",
+                    cover ? "text-white" : "text-muted",
                   )}
                   style={{ bottom: "var(--spacing-xs)" }}
                 >
@@ -318,7 +318,7 @@ export function MonthlyCalendar({ month, days, byDate, today }: Props) {
                         aria-label="이전 사진"
                         disabled={index === 0}
                         onClick={() => setIndex((i) => i - 1)}
-                        className="absolute left-xs flex size-10 cursor-pointer items-center justify-center rounded-full bg-black/40 text-surface disabled:invisible"
+                        className="absolute left-xs flex size-10 cursor-pointer items-center justify-center rounded-full bg-black/40 text-white disabled:invisible"
                       >
                         <ChevronLeft size={20} />
                       </button>
@@ -327,7 +327,7 @@ export function MonthlyCalendar({ month, days, byDate, today }: Props) {
                         aria-label="다음 사진"
                         disabled={index >= photos.length - 1}
                         onClick={() => setIndex((i) => i + 1)}
-                        className="absolute right-xs flex size-10 cursor-pointer items-center justify-center rounded-full bg-black/40 text-surface disabled:invisible"
+                        className="absolute right-xs flex size-10 cursor-pointer items-center justify-center rounded-full bg-black/40 text-white disabled:invisible"
                       >
                         <ChevronRight size={20} />
                       </button>
@@ -364,7 +364,7 @@ export function MonthlyCalendar({ month, days, byDate, today }: Props) {
                 type="button"
                 disabled={busy !== null}
                 onClick={() => fileInput.current?.click()}
-                className="flex cursor-pointer items-center gap-xs rounded-md bg-primary px-md py-sm text-body-md-bold text-surface disabled:opacity-50"
+                className="flex cursor-pointer items-center gap-xs rounded-md bg-primary px-md py-sm text-body-md-bold text-on-primary disabled:opacity-50"
               >
                 {busy === "upload" ? (
                   <Loader2 size={18} className="animate-spin" />

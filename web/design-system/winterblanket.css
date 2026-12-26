@@ -1,0 +1,352 @@
+/* Winter Blanket Design System: 토큰과 컴포넌트
+   겨울이불(winterblanket)이 만든 독자적인 디자인 시스템입니다.
+   글꼴은 이 파일에 없습니다. fonts.css를 먼저 불러오세요.
+   제목: Hahmlet (OFL) / 본문: Freesentation (OFL)
+   아이콘: Tossface — Copyright (c) 2022, 2023 Viva Republica, with Reserved Font Name Tossface. https://toss.im/tossface/copyright */
+:root {
+  color-scheme: light;
+  /* Color */
+  --wb-text-primary: #12141a;
+  --wb-text-secondary: #363b47;
+  --wb-background: #eef1f6;
+  --wb-surface-solid: #ffffff;
+  --wb-divider: rgba(18, 20, 26, .12);
+  --wb-primary: #ffd43b;         /* 면: 주요 버튼, 배지, 켜진 스위치, 슬라이더, 진행 막대. 테두리 없이 채움. 위의 글자는 반드시 on-primary */
+  --wb-on-primary: #2a1d00;      /* primary 위의 글자와 아이콘. 흰색은 1.4:1이라 쓰지 않음 */
+  --wb-text-link: #5c4600;     /* 글자: 링크, 글자 버튼 */
+  --wb-switch-knob-on: #2a1d00;
+  --wb-focus-ring: #12141a;
+  --wb-success: #125c35;
+  --wb-warning: #823200;         /* Primary와 헷갈리지 않게 주황 쪽 */
+  --wb-danger: #9c1420;          /* 아이콘이나 문장과 함께 */
+  --wb-on-danger: #ffffff;
+
+  /* Surface Level: 숫자가 클수록 뒤가 덜 비치고 글자를 더 올릴 수 있음
+     1 사진·영상 위 / 2 떠 있는 Control과 Navigation / 3 Overlay와 입력 / primary 주요 행동 하나 */
+  --wb-level-2: rgba(255, 255, 255, .56);
+  --wb-level-3: rgba(255, 255, 255, .76);
+  --wb-level-1: rgba(255, 255, 255, .10);
+  --wb-level-primary: rgba(255, 212, 59, .92);
+  --wb-fill-subtle: rgba(18, 20, 26, .09);
+  --wb-fill-selected: rgba(255, 255, 255, .82);
+  --wb-blur-level-2: 18px;
+  --wb-blur-level-3: 36px;
+  --wb-blur-level-1: 5px;
+  --wb-blur-saturate: 180%;
+  --wb-edge-highlight: linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.30) 38%, rgba(255,255,255,.16));
+  --wb-inner-highlight: inset 0 0 14px rgba(255,255,255,.28), inset 0 1px 1px rgba(255,255,255,.55);
+  --wb-shadow: 0 1px 2px rgba(10,16,40,.10), 0 12px 32px rgba(10,16,40,.18);
+
+  /* Radius: 이름은 쓰는 곳. 안쪽 = 바깥쪽 − Padding */
+  --wb-radius-control-sm: 12px;
+  --wb-radius-control: 12px;
+  --wb-radius-control-lg: 14px;
+  --wb-radius-media: 16px;
+  --wb-radius-card: 18px;
+  --wb-radius-navigation: 22px; /* Global Navigation, Sidebar */
+  --wb-radius-panel: 24px;
+  --wb-radius-lens: 72px;
+  --wb-radius-smooth: 1;        /* 위 목록에 없는 값에 곱함 */
+
+  /* Spacing */
+  --wb-space-1: 4px; --wb-space-2: 8px; --wb-space-3: 12px; --wb-space-4: 16px;
+  --wb-space-5: 24px; --wb-space-6: 32px; --wb-space-7: 48px; --wb-space-8: 64px;
+
+  /* Typography */
+  --wb-font-heading: 'Hahmlet', 'Noto Serif KR', serif;       /* display, heading-1~3 */
+  --wb-font-body: 'Freesentation', system-ui, 'Noto Sans KR', sans-serif; /* body, label, caption */
+  --wb-font-icon: 'Tossface', 'Noto Color Emoji', sans-serif;
+  --wb-type-display: 700 40px/48px var(--wb-font-heading);
+  --wb-type-heading-1: 700 28px/36px var(--wb-font-heading);
+  --wb-type-heading-2: 650 22px/30px var(--wb-font-heading);
+  --wb-type-heading-3: 650 18px/26px var(--wb-font-heading);
+  --wb-type-body: 400 17px/26px var(--wb-font-body);
+  --wb-type-label: 600 15px/20px var(--wb-font-body);
+  --wb-type-caption: 500 13px/18px var(--wb-font-body);
+
+  /* Motion */
+  --wb-motion-press: 160ms cubic-bezier(.2, .8, .2, 1);
+  --wb-motion-toggle: 420ms cubic-bezier(.3, 1.35, .5, 1);
+
+  /* Grid: 744px과 1200px에서 바뀜 */
+  --wb-grid-margin: 16px;
+  --wb-grid-gutter: 12px;
+  --wb-grid-columns: 4;
+
+  /* Navigation */
+  --wb-navigation-height: 64px;  /* Global Navigation의 높이. 744px부터 72 */
+  --wb-sidebar-width: 248px;
+}
+@media (min-width: 744px) {
+  :root { --wb-type-display: 700 48px/58px var(--wb-font-heading); --wb-type-heading-1: 700 32px/40px var(--wb-font-heading); --wb-type-heading-2: 650 24px/32px var(--wb-font-heading);
+    --wb-grid-margin: 24px; --wb-grid-gutter: 20px; --wb-grid-columns: 8; --wb-navigation-height: 72px; }
+}
+@media (min-width: 1200px) {
+  :root { --wb-type-display: 700 60px/70px var(--wb-font-heading); --wb-type-heading-1: 700 36px/46px var(--wb-font-heading); --wb-type-heading-2: 650 26px/34px var(--wb-font-heading);
+    --wb-grid-margin: 32px; --wb-grid-gutter: 24px; --wb-grid-columns: 12; }
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --wb-text-primary: #ffffff;
+  --wb-text-secondary: #d5dae6;
+  --wb-background: #0b0d14;
+  --wb-surface-solid: #171a24;
+  --wb-divider: rgba(255, 255, 255, .16);
+  --wb-text-link: #ffe17a;
+  --wb-success: #6fdc9f;
+  --wb-warning: #ffb27a;
+  --wb-danger: #ffb0aa;
+  --wb-on-danger: #2b0508;
+  --wb-level-2: rgba(16, 19, 28, .58);
+  --wb-level-3: rgba(16, 19, 28, .76);
+  --wb-fill-subtle: rgba(255, 255, 255, .13);
+  --wb-fill-selected: rgba(255, 255, 255, .24);
+  --wb-edge-highlight: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,.14) 38%, rgba(255,255,255,.07));
+  --wb-inner-highlight: inset 0 0 14px rgba(255,255,255,.07), inset 0 1px 1px rgba(255,255,255,.18);
+  --wb-shadow: 0 1px 2px rgba(0,0,0,.3), 0 14px 36px rgba(0,0,0,.36);
+}
+
+/* Corner Smoothing: 직선에서 곡선으로 천천히 이어지는 모서리.
+   지원하지 않는 브라우저는 위의 일반 둥근 모서리로 보임. 곡선이 길어지는 만큼 값을 1.35배 */
+@supports (corner-shape: squircle) {
+  :root {
+    --wb-radius-control-sm: 16.2px; --wb-radius-control: 16.2px; --wb-radius-control-lg: 18.9px;
+    --wb-radius-media: 21.6px; --wb-radius-card: 24.3px; --wb-radius-navigation: 29.7px;
+    --wb-radius-panel: 32.4px; --wb-radius-lens: 97.2px; --wb-radius-smooth: 1.35;
+  }
+  [class*="wb-"], [class*="wb-"]::before, [class*="wb-"]::after, [class*="wb-"] :is(input, button), [class*="wb-"] input::after, [style*="border-radius"] { corner-shape: superellipse(1.5); }
+  .wb-slider::-webkit-slider-thumb { corner-shape: superellipse(1.5); }
+}
+
+/* Surface */
+.wb-surface {
+  position: relative; box-sizing: border-box; color: var(--wb-text-primary);
+  background: var(--wb-level-2);
+  -webkit-backdrop-filter: blur(var(--wb-blur-level-2)) saturate(var(--wb-blur-saturate));
+  backdrop-filter: blur(var(--wb-blur-level-2)) saturate(var(--wb-blur-saturate));
+  box-shadow: var(--wb-inner-highlight), var(--wb-shadow);
+}
+.wb-surface::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.25px;
+  background: var(--wb-edge-highlight); pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.wb-level-2 { background: var(--wb-level-2); }
+.wb-level-3 { background: var(--wb-level-3);
+  -webkit-backdrop-filter: blur(var(--wb-blur-level-3)) saturate(var(--wb-blur-saturate)); backdrop-filter: blur(var(--wb-blur-level-3)) saturate(var(--wb-blur-saturate)); }
+.wb-level-1 { background: var(--wb-level-1); color: #fff;
+  -webkit-backdrop-filter: blur(var(--wb-blur-level-1)) saturate(140%) brightness(.78); backdrop-filter: blur(var(--wb-blur-level-1)) saturate(140%) brightness(.78); }
+.wb-level-primary { background: var(--wb-level-primary); color: var(--wb-on-primary); }
+
+/* Icon: Tossface 이모지. 글자색을 따르지 않으므로 상태는 배경과 글자로 나타냄 */
+.wb-icon { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 1.2em; height: 1.2em;
+  font-family: var(--wb-font-icon); font-size: 20px; font-weight: 400; font-style: normal; line-height: 1; letter-spacing: 0; }
+.wb-icon.has-backing { width: 1.5em; height: 1.5em; border-radius: calc(7px * var(--wb-radius-smooth)); background: rgba(18, 20, 26, .5); } /* 🤍처럼 옅은 이모지 뒤의 받침. 이모지 자체는 바꾸지 않음 */
+
+/* Button: Primary = level-primary, Secondary = level-2, Tertiary = is-tertiary, Link = is-link, Danger = is-danger */
+.wb-button {
+  appearance: none; border: 0; margin: 0; cursor: pointer; text-decoration: none; white-space: nowrap;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 22px; border-radius: var(--wb-radius-control); font: var(--wb-type-label);
+  transition: transform var(--wb-motion-press), filter var(--wb-motion-press);
+}
+a.wb-button, a.wb-button:hover { color: inherit; }
+a.wb-level-primary, a.wb-level-primary:hover, .wb-button.wb-level-primary { color: var(--wb-on-primary); }
+.wb-button:hover, .wb-button.is-hover { filter: brightness(1.07); }
+.wb-button:active, .wb-button.is-press { transform: scale(.96); filter: brightness(1.14); }
+.wb-button:disabled { opacity: .45; cursor: default; transform: none; filter: none; }
+.wb-button.is-lg { min-height: 56px; border-radius: var(--wb-radius-control-lg); padding: 0 28px; font-size: 17px; }
+.wb-button.is-sm { min-height: 44px; border-radius: var(--wb-radius-control-sm); padding: 0 16px; }
+.wb-button.is-icon { width: 48px; padding: 0; flex: none; }
+.wb-button.is-icon.is-sm { width: 44px; }
+.wb-button.is-grouped { background: transparent; color: var(--wb-text-primary); }
+.wb-button.is-link { background: transparent; color: var(--wb-text-link); }
+.wb-button.is-danger { background: var(--wb-danger); color: var(--wb-on-danger); }
+.wb-button.is-tertiary { background: var(--wb-fill-subtle); color: var(--wb-text-primary); }
+:where(.wb-button, .wb-segmented-control button, .wb-list-item, .wb-navigation-link, .wb-global-navigation-brand, .wb-local-navigation a, .wb-breadcrumb a, .wb-switch input, .wb-slider, .wb-text-field input):focus-visible,
+.is-focus { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 7px var(--wb-focus-ring); }
+
+/* Segmented Control */
+.wb-segmented-control { display: flex; padding: 4px; gap: 2px; border-radius: var(--wb-radius-control-lg); }
+.wb-segmented-control button { appearance: none; border: 0; background: transparent; cursor: pointer; flex: 1; min-height: 44px; padding: 0 18px;
+  border-radius: calc(var(--wb-radius-control-lg) - 4px); font: var(--wb-type-label); color: var(--wb-text-primary); white-space: nowrap; transition: background var(--wb-motion-press); }
+.wb-segmented-control button[aria-pressed="true"] { background: var(--wb-fill-selected); box-shadow: 0 1px 4px rgba(10,16,40,.18); }
+
+/* Switch */
+.wb-switch { position: relative; display: inline-flex; width: 58px; height: 44px; align-items: center; flex: none; }
+.wb-switch input { appearance: none; margin: 0; width: 58px; height: 32px; border-radius: calc(9px * var(--wb-radius-smooth)); cursor: pointer; background: rgba(110,118,136,.55); transition: background var(--wb-motion-press); }
+.wb-switch input::after { content: ""; position: absolute; left: 4px; top: 10px; width: 24px; height: 24px; border-radius: 6px; background: #fff;
+  box-shadow: 0 1px 5px rgba(10,16,40,.3); transition: transform var(--wb-motion-toggle); }
+.wb-switch input:checked { background: var(--wb-primary); }
+.wb-switch input:checked::after { transform: translateX(26px); background: var(--wb-switch-knob-on); }
+
+/* Slider */
+.wb-slider { appearance: none; -webkit-appearance: none; width: 100%; height: 44px; margin: 0; background: transparent; cursor: pointer; border-radius: var(--wb-radius-media); }
+.wb-slider::-webkit-slider-runnable-track { height: 10px; border-radius: 3px; background: linear-gradient(var(--wb-primary), var(--wb-primary)) 0/var(--v, 50%) 100% no-repeat, rgba(110,118,136,.4); }
+.wb-slider::-moz-range-track { height: 10px; border-radius: 3px; background: rgba(110,118,136,.4); }
+.wb-slider::-moz-range-progress { height: 10px; border-radius: 3px; background: var(--wb-primary); }
+.wb-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -8px; border-radius: calc(7px * var(--wb-radius-smooth)); background: #fff; box-shadow: 0 2px 8px rgba(10,16,40,.32); }
+.wb-slider::-moz-range-thumb { border: 0; width: 26px; height: 26px; border-radius: calc(7px * var(--wb-radius-smooth)); background: #fff; box-shadow: 0 2px 8px rgba(10,16,40,.32); }
+
+/* Text Field */
+.wb-text-field { display: flex; flex-direction: column; gap: 6px; font: var(--wb-type-label); color: var(--wb-text-primary); }
+.wb-text-field input { box-sizing: border-box; width: 100%; height: 50px; padding: 0 16px; border: 1px solid transparent; border-radius: var(--wb-radius-control-sm);
+  background: var(--wb-fill-subtle); color: var(--wb-text-primary); font: var(--wb-type-body); }
+.wb-text-field input::placeholder { color: var(--wb-text-secondary); opacity: 1; }
+.wb-text-field.is-error input { border-color: var(--wb-danger); }
+.wb-text-field small { font: var(--wb-type-caption); color: var(--wb-text-secondary); }
+.wb-text-field.is-error small { color: var(--wb-danger); }
+
+/* List Item (GNB 패널, Sidebar, Menu, Tab Bar 공용), Tab Bar */
+.wb-list-item { appearance: none; border: 0; background: transparent; box-sizing: border-box; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px;
+  padding: 0 14px; border-radius: var(--wb-radius-control-sm); font: var(--wb-type-label); color: var(--wb-text-primary); text-decoration: none; text-align: left; cursor: pointer; }
+a.wb-list-item:hover { color: var(--wb-text-primary); }
+.wb-list-item:hover { background: var(--wb-fill-subtle); }
+.wb-list-item[aria-current="page"] { background: var(--wb-fill-selected); color: var(--wb-text-primary); }
+.wb-list-item[aria-current="page"] { font-weight: 700; }
+.wb-tab-bar { display: flex; gap: 2px; padding: 5px; border-radius: calc(18px * var(--wb-radius-smooth)); }
+.wb-tab-bar .wb-list-item { flex: 1; flex-direction: column; justify-content: center; gap: 3px; min-height: 54px; padding: 0 6px; border-radius: calc(13px * var(--wb-radius-smooth)); font: 600 13px/15px var(--wb-font-body); }
+
+/* Global Navigation (GNB): 사이트 맨 위의 주 메뉴. 데스크탑이 기본이고, 자기 폭이 960px보다 좁으면 메뉴를 "메뉴" 버튼 안으로 접음.
+   header(바깥 틀) > bar(Level 2) + panel(Level 3). panel은 bar 안에 넣지 않고 나란히 둠 */
+.wb-global-navigation { --wb-navigation-inset: max(var(--wb-grid-margin), calc((100% - 1376px) / 2));
+  container-type: inline-size; position: sticky; top: 16px; z-index: 10; margin: 16px var(--wb-navigation-inset) 0; }
+.wb-global-navigation.is-overlay { margin-bottom: calc(-16px - var(--wb-navigation-height)); } /* 첫 이미지 위에 겹칠 때 */
+.wb-global-navigation-bar { display: flex; align-items: center; gap: 8px; height: var(--wb-navigation-height); padding: 0 10px 0 20px; border-radius: var(--wb-radius-navigation); }
+.wb-global-navigation-brand { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-right: auto; border-radius: var(--wb-radius-control-sm); font: 700 20px/28px var(--wb-font-heading); letter-spacing: -.02em; white-space: nowrap; text-decoration: none; }
+.wb-global-navigation-brand, .wb-global-navigation-brand:hover { color: var(--wb-text-primary); }
+.wb-global-navigation-menu { display: none; align-items: center; gap: 4px; }
+.wb-global-navigation-actions { display: flex; align-items: center; gap: 4px; }
+/* is-wide는 넓을 때만, is-narrow는 좁을 때만 보임 */
+@container (max-width: 959.98px) { .wb-global-navigation .is-wide { display: none; } }
+@container (min-width: 960px) {
+  .wb-global-navigation-bar { padding: 0 12px 0 28px; }
+  .wb-global-navigation-brand { margin-right: 28px; font-size: 22px; }
+  .wb-global-navigation-menu { display: flex; margin-right: auto; }
+  .wb-global-navigation .is-narrow { display: none; }
+}
+/* Navigation Link: GNB의 항목. 하위 메뉴가 있으면 button으로 만들고 aria-expanded를 붙임 */
+.wb-navigation-link { appearance: none; border: 0; background: transparent; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 16px;
+  border-radius: var(--wb-radius-control); font: 600 16px/22px var(--wb-font-body); text-decoration: none; white-space: nowrap; transition: background var(--wb-motion-press); }
+.wb-navigation-link, a.wb-navigation-link:hover { color: var(--wb-text-primary); }
+.wb-navigation-link:hover, .wb-navigation-link[aria-expanded="true"] { background: var(--wb-fill-subtle); }
+.wb-navigation-link[aria-current="page"] { background: var(--wb-fill-selected); font-weight: 700; }
+.wb-navigation-link[aria-expanded]::after { content: ""; width: 6px; height: 6px; margin-top: -4px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform var(--wb-motion-press); }
+.wb-navigation-link[aria-expanded="true"]::after { margin-top: 4px; transform: rotate(225deg); }
+/* 하위 메뉴 패널: GNB와 같은 폭. popover 속성을 쓰면 Esc와 바깥 클릭으로 닫힘 */
+.wb-global-navigation-panel { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; box-sizing: border-box; padding: 24px; border: 0; border-radius: var(--wb-radius-panel); }
+.wb-global-navigation-panel:not([popover]) { position: absolute; top: calc(100% + 8px); left: 0; right: 0; }
+.wb-global-navigation-panel[hidden], .wb-global-navigation-panel[popover]:not(:popover-open) { display: none; }
+.wb-global-navigation-panel[popover] { position: fixed; inset: calc(24px + var(--wb-navigation-height)) var(--wb-navigation-inset) auto; width: auto; max-height: calc(100dvh - 40px - var(--wb-navigation-height)); margin: 0; overflow-y: auto; }
+/* 묶음 제목이 있는 메뉴. GNB 패널과 Sidebar가 함께 씀 */
+.wb-navigation-group { display: flex; flex-direction: column; min-width: 0; }
+.wb-navigation-group-title { margin: 0; padding: 6px 14px; font: var(--wb-type-caption); color: var(--wb-text-secondary); }
+
+/* App Navigation: 한 마크업이 데스크탑 Sidebar → 태블릿 Tab Bar(위) → 모바일 Tab Bar(아래)로 바뀜.
+   wb-surface wb-level-2 wb-tab-bar와 함께 씀. brand와 footer는 Sidebar일 때만 보임 */
+.wb-navigation { position: fixed; z-index: 10; left: 16px; right: 16px; bottom: 16px; }
+@media (max-width: 1199px) { .wb-navigation :is(.wb-sidebar-brand, .wb-sidebar-footer) { display: none; } }
+@media (min-width: 744px) {
+  .wb-navigation { top: 20px; bottom: auto; left: 50%; right: auto; width: 440px; margin-left: -220px; }
+  .wb-navigation .wb-list-item { flex-direction: row; min-height: 46px; gap: 7px; font: var(--wb-type-label); }
+}
+@media (min-width: 1200px) {
+  .wb-navigation { top: 16px; bottom: 16px; left: 16px; right: auto; width: var(--wb-sidebar-width); margin: 0; box-sizing: border-box; flex-direction: column; gap: 4px; padding: 12px; border-radius: var(--wb-radius-navigation); }
+  .wb-navigation .wb-list-item { flex: none; justify-content: flex-start; gap: 12px; min-height: 48px; padding: 0 14px; border-radius: var(--wb-radius-control); }
+}
+.wb-navigation .wb-list-item[aria-current="page"] { font-weight: 700; }
+
+/* Sidebar: 자주 오가는 도구의 주 메뉴. is-collapsed면 아이콘만 남김(이름은 화면 읽기 프로그램에 계속 들림) */
+.wb-sidebar { display: flex; flex-direction: column; gap: 4px; box-sizing: border-box; width: var(--wb-sidebar-width); padding: 12px; border-radius: var(--wb-radius-navigation); }
+.wb-sidebar-brand { display: flex; align-items: center; min-height: 48px; padding: 0 14px; margin-bottom: 4px; font: 700 20px/28px var(--wb-font-heading); letter-spacing: -.02em; }
+.wb-sidebar .wb-navigation-group + .wb-navigation-group { margin-top: 12px; }
+.wb-sidebar-footer { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--wb-divider); }
+.wb-list-item .wb-badge { margin-left: auto; }
+.wb-sidebar.is-collapsed { width: 72px; }
+.wb-sidebar.is-collapsed .wb-list-item { justify-content: center; padding: 0; }
+.wb-sidebar.is-collapsed .wb-sidebar-brand { justify-content: center; padding: 0; }
+.wb-sidebar.is-collapsed :is(.wb-list-item-label, .wb-navigation-group-title, .wb-badge) { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Local Navigation (LNB): 고른 메뉴 안의 하위 화면. is-vertical은 본문 옆 차례 */
+.wb-local-navigation { display: flex; gap: 28px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--wb-divider); }
+.wb-local-navigation a { position: relative; display: flex; align-items: center; flex: none; min-height: 48px; font: 600 16px/22px var(--wb-font-body); text-decoration: none; }
+.wb-local-navigation a, .wb-local-navigation a:hover { color: var(--wb-text-secondary); }
+.wb-local-navigation a:hover, .wb-local-navigation a[aria-current] { color: var(--wb-text-primary); }
+.wb-local-navigation a[aria-current] { font-weight: 700; }
+.wb-local-navigation a[aria-current]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--wb-text-primary); }
+.wb-local-navigation.is-vertical { flex-direction: column; gap: 0; border: 0; }
+.wb-local-navigation.is-vertical a { min-height: 40px; padding-left: 14px; font: var(--wb-type-label); }
+.wb-local-navigation.is-vertical a[aria-current]::after { inset: 10px auto 10px 0; width: 3px; height: auto; border-radius: 3px; }
+
+/* Breadcrumb: 지금 화면이 사이트 어디에 있는지. 마지막 항목은 링크가 아님 */
+.wb-breadcrumb { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; font: 500 15px/22px var(--wb-font-body); color: var(--wb-text-secondary); }
+.wb-breadcrumb li + li::before { content: "/"; margin: 0 10px; opacity: .6; }
+.wb-breadcrumb a { color: var(--wb-text-secondary); text-decoration: none; }
+.wb-breadcrumb a:hover { color: var(--wb-text-primary); text-decoration: underline; text-underline-offset: 4px; }
+.wb-breadcrumb [aria-current="page"] { color: var(--wb-text-primary); font-weight: 600; }
+
+/* Toolbar: 현재 화면의 행동. 관련된 버튼은 group으로 묶고 Primary는 떼어 놓음 */
+.wb-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.wb-toolbar-actions { display: flex; gap: 10px; }
+.wb-toolbar-group { display: flex; padding: 2px; border-radius: var(--wb-radius-control); }
+
+/* Toast: 방금 한 일의 결과 */
+.wb-toast { display: flex; align-items: center; gap: 12px; padding: 6px 8px 6px 20px; min-height: 56px; border-radius: var(--wb-radius-media); font: var(--wb-type-label); }
+
+/* Menu: 한 대상에 할 수 있는 행동 목록 */
+.wb-menu { display: flex; flex-direction: column; width: 240px; padding: 8px; border-radius: var(--wb-radius-card); }
+.wb-menu-divider { height: 1px; margin: 6px 14px; background: var(--wb-divider); border: 0; }
+.wb-list-item.is-danger { color: var(--wb-danger); }
+
+/* Sheet: 화면을 떠나지 않는 짧은 작업 / Dialog: 되돌릴 수 없는 행동의 확인. <dialog>에 붙여 showModal()로 엶 */
+.wb-sheet, .wb-dialog { flex-direction: column; padding: 24px; border: 0; border-radius: var(--wb-radius-panel); }
+.wb-sheet:not(dialog), dialog.wb-sheet[open], .wb-dialog:not(dialog), dialog.wb-dialog[open] { display: flex; }
+.wb-sheet { gap: 18px; width: 100%; }
+.wb-dialog { gap: 20px; width: 300px; max-width: calc(100% - 32px); }
+.wb-sheet-header { display: flex; align-items: center; justify-content: space-between; }
+.wb-sheet-title { margin: 0; font: 650 22px/30px var(--wb-font-heading); }
+.wb-dialog-text { display: flex; flex-direction: column; gap: 6px; }
+.wb-dialog-title { margin: 0; font: var(--wb-type-heading-3); }
+.wb-dialog-message { margin: 0; font: 400 15px/23px var(--wb-font-body); color: var(--wb-text-secondary); }
+.wb-dialog-actions { display: flex; gap: 8px; }
+.wb-dialog-actions .wb-button { flex: 1; padding: 0; }
+dialog.wb-sheet, dialog.wb-dialog { position: fixed; margin: auto; }
+dialog.wb-sheet { width: calc(100% - 32px); max-width: 560px; }
+dialog.wb-sheet::backdrop, dialog.wb-dialog::backdrop { background: rgba(10, 13, 20, .4); }
+@media (max-width: 743px) { dialog.wb-sheet { margin-bottom: 16px; } }
+
+/* Card, Media: 콘텐츠를 담음. 불투명 */
+.wb-card { box-sizing: border-box; padding: 24px; border-radius: var(--wb-radius-card); background: var(--wb-surface-solid); color: var(--wb-text-primary); }
+.wb-media { display: block; width: 100%; object-fit: cover; border-radius: var(--wb-radius-media); }
+
+/* Badge: 새로 생긴 것의 개수나 상태 / Progress: 진행 정도. 값은 --v, 숫자를 함께 적음 */
+.wb-badge { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: 24px; height: 24px; padding: 0 8px; border-radius: calc(6px * var(--wb-radius-smooth)); background: var(--wb-primary); color: var(--wb-on-primary); font: 700 13px/18px var(--wb-font-body); }
+.wb-progress { width: 100%; height: 10px; border-radius: 3px; background: linear-gradient(var(--wb-primary), var(--wb-primary)) 0/var(--v, 0%) 100% no-repeat, rgba(110,118,136,.4); }
+
+/* Page, Grid, Typography */
+.wb-page { margin: 0; background: var(--wb-background); color: var(--wb-text-primary); font: var(--wb-type-body); word-break: keep-all; }
+.wb-grid { display: grid; grid-template-columns: repeat(var(--wb-grid-columns), minmax(0, 1fr)); column-gap: var(--wb-grid-gutter); padding-inline: var(--wb-grid-margin); }
+.wb-display { margin: 0; font: var(--wb-type-display); letter-spacing: -.03em; }
+.wb-heading-1 { margin: 0; font: var(--wb-type-heading-1); letter-spacing: -.02em; }
+.wb-heading-2 { margin: 0; font: var(--wb-type-heading-2); letter-spacing: -.015em; }
+.wb-heading-3 { margin: 0; font: var(--wb-type-heading-3); letter-spacing: -.01em; }
+.wb-body { margin: 0; font: var(--wb-type-body); }
+.wb-label { font: var(--wb-type-label); }
+.wb-caption { font: var(--wb-type-caption); color: var(--wb-text-secondary); }
+.wb-link, .wb-link:hover { color: var(--wb-text-link); font-weight: 600; text-underline-offset: 4px; }
+
+/* 접근성과 대체 표시 */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .wb-surface:not(.wb-level-primary) { background: var(--wb-surface-solid); color: var(--wb-text-primary); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .wb-surface:not(.wb-level-primary) { background: var(--wb-surface-solid); color: var(--wb-text-primary); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  .wb-surface:not(.wb-level-primary) { background: var(--wb-surface-solid); color: var(--wb-text-primary); box-shadow: 0 0 0 2px var(--wb-text-primary); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wb-button, .wb-segmented-control button, .wb-navigation-link, .wb-navigation-link::after, .wb-switch input, .wb-switch input::after { transition: none; }
+  .wb-button:active, .wb-button.is-press { transform: none; }
+}

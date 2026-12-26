@@ -1,20 +1,15 @@
 import { cn } from "@/lib/cn";
 
 /*
- * 입력칸 — docs/design-system/design.md 의 input 토큰.
- * 흰 배경 + border, 높이 52px, radius 10px(md), body-lg. placeholder 는 muted.
+ * 입력칸 — 공용 디자인 시스템의 wb-text-field. 라벨·도움말이 없으면 입력칸만 그린다.
+ * 오류일 때는 상위에서 is-error 와 aria-invalid 를 함께 건다(정본 규칙).
  */
 type InputProps = React.InputHTMLAttributes<HTMLInputElement>;
 
 export function Input({ className, ...props }: InputProps) {
   return (
-    <input
-      className={cn(
-        "h-[52px] w-full rounded-md border border-label-500 bg-surface px-md text-body-lg text-foreground",
-        "placeholder:text-muted focus:border-primary focus:outline-none",
-        className,
-      )}
-      {...props}
-    />
+    <div className={cn("wb-text-field", className)}>
+      <input {...props} />
+    </div>
   );
 }

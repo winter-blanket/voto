@@ -22,7 +22,7 @@ Argo 의 웹 화면. 공개 저장소 `argo`(루트는 이 폴더의 한 단계 
 
 ## 스택
 
-Next.js 16(App Router) + TypeScript + Tailwind v4 + Pretendard. Supabase·인증·DB는 쓰지 않는다.
+Next.js 16(App Router) + TypeScript + Tailwind v4 + 공용 디자인 시스템(Winter Blanket). Supabase·인증·DB는 쓰지 않는다.
 
 핸드폰으로 볼 때 `allowedDevOrigins` 가 없으면 dev 서버가 `/_next/*` JS 청크를 403 으로 막아, 화면은 뜨는데 하이드레이션이 안 돼 버튼이 죽는다. 사설망 대역과 설정의 `web.ngrokDomain` 을 `next.config.ts` 가 허용한다. IP 대역이 바뀌면 거기 추가한다.
 
@@ -32,13 +32,13 @@ Next.js 16(App Router) + TypeScript + Tailwind v4 + Pretendard. Supabase·인증
 
 | 명령 | 용도 |
 | --- | --- |
-| `npm run dev` | 개발 서버 — 설정의 `web.port`(기본 5001). `scripts/dev.mjs` 가 띄우고, predev 로 `sync:design` 자동 실행 |
+| `npm run dev` | 개발 서버 — 설정의 `web.port`(기본 5001). `scripts/dev.mjs` 가 띄운다 |
 | `npm run dev -- -p 3107` | 다른 포트로 띄우기 — 뒤에 붙인 포트가 설정보다 앞선다 |
 | `npm run dev:lan` | 같은 Wi-Fi 의 핸드폰에서 보려고 `0.0.0.0` 으로 띄우기 |
 | `npm run tunnel` | 설정의 `web.ngrokDomain` 으로 `web.port` 를 연다(`scripts/tunnel.mjs`). 도메인이 없으면 안내만 하고 끝낸다 |
 | `npm run build` / `npm start` | 빌드 · 빌드한 앱을 `web.port` 로 띄우기(`scripts/start.mjs`) |
 | `npm run lint` | 린트 |
-| `npm run sync:design` | design.md → 코드 토큰 재생성 |
+| `npm run sync:tokens` | `design-system/winterblanket.css` → `design-system/tokens.json` 재생성 |
 | `npm test` | Node 내장 테스트 러너(`node --test`)로 `lib/*.test.ts` 실행. `TZ=Asia/Seoul` 로 고정해 돌린다 |
 
 기본 포트를 5001 로 둔 것은 5000 을 macOS AirPlay 리시버(ControlCenter)가 이미 잡고 있어서다. 폰 즐겨찾기와 ngrok 고정 도메인이 그 포트에 걸리므로 한번 정한 포트는 되도록 바꾸지 않는다.
@@ -47,20 +47,23 @@ Next.js 16(App Router) + TypeScript + Tailwind v4 + Pretendard. Supabase·인증
 
 ## 디자인 시스템
 
-- 토큰의 원본(SSOT)은 `docs/design-system/design.md` frontmatter. 브랜드 값은 여기서 채운다.
-- `npm run sync:design` 이 design.md 를 `app/globals.css` 의 `@theme` 블록과 `lib/design-tokens.generated.ts` 로 생성한다. 생성물을 손으로 고치지 않는다.
-- 코드에서 hex/px 직접 지정 금지. 토큰 유틸(`bg-primary`, `text-h1`, `p-md`, `rounded-lg` ...)만 쓴다.
+- 정본: https://claude.ai/code/artifact/f4afd32d-94cd-42bb-b61f-39de2e99af21 (로컬 사본: `my-projects/utils/common/design-system/`). 값(색·글자·간격·모서리)의 유일한 기준은 `design-system/winterblanket.css` 다.
+- `design-system/` 은 복사본이다. 직접 수정하지 않는다. "디자인 시스템 동기화" 요청을 받으면 `winterblanket.css`·`fonts.css`·`font-licenses.txt`·`build-tokens.mjs`·`README.md` 를 다시 덮어쓰고 `npm run sync:tokens` 를 돌린다. 이름이 바뀐 클래스·변수를 쓰는 코드를 찾아 함께 고친다.
+- `app/globals.css` 는 `--wb-` 변수를 Tailwind 이름(`bg-primary`, `text-h1`, `p-md`, `rounded-lg` ...)에 이어 주는 다리다. 값은 여기서 정하지 않는다. 코드에서 hex/px 직접 지정 금지.
+- 반투명한 면(서랍·메뉴·버튼)은 `wb-surface` + 단계(`wb-level-2`·`wb-level-3`·`wb-level-primary`). Surface 안에 Surface 를 넣지 않는다. 카드는 `wb-card`(`components/Card.tsx`), 버튼은 `wb-button`(`components/Button.tsx`).
+- `wb-` 의 CSS 는 `components` 층에 불러온다(`@import ... layer(components)`). 그래야 Tailwind 유틸리티(`p-compact` 등)가 이긴다.
+- Primary 는 노랑이라 그 위의 글자는 반드시 `text-on-primary`, 노랑 바탕이 아닌 곳의 강조 글자는 `text-link`. 흰 글자(`text-surface`)를 노랑 위에 쓰지 않는다.
+- 어두운 모드는 기기 설정을 따른다(`app/layout.tsx` head 의 스크립트가 `data-theme` 을 정한다). 사진 위 글자처럼 늘 흰색이어야 하는 곳만 `text-white`.
+- 글꼴(Hahmlet·Freesentation·Tossface)은 `design-system/fonts.css` 가 외부 CDN 에서 가져온다. 서비스 어딘가에 출처를 적어야 한다(`design-system/font-licenses.txt`).
+- 마지막 동기화: 2026-12-26 (정본 version 1798279739-d5bd).
 - `max-w-2xl` 같은 t-shirt 폭 유틸은 간격 토큰과 키가 겹쳐 깨진다. 전용 토큰 `max-w-narrow` / `max-w-content` / `max-w-wide` 를 쓴다.
-- 기본은 mobile 이다. `app/layout.tsx` 가 본문을 폰 폭(`max-w-mobile`, 28rem)으로 가두고 가운데 정렬하며, 남는 좌우는 `sm`(640px)부터 한 톤 어두운 `label-600` 으로 깔아 가운데 기둥이 폰 화면처럼 읽히게 한다. `lg`(1024px)부터만 폭이 `max-w-wide`(72rem)로 풀리고, 칸을 나누는 일은 화면이 한다 — 레이아웃은 가두는 폭만 정한다. 자체 폭이 있는 화면(`/design-system` 의 `max-w-content`)은 영향을 받지 않는다. 달력 상세 서랍(`SideDrawer`)은 이 기둥과 상관없이 화면 오른쪽에 붙는다.
-- 브랜드 색은 Argo 맥 앱에서 가져왔다 — 로고 로즈 `#F54871`, 잉크 `#262626`. 배경은 가장 옅은 회색(`#F7F7F9`), 카드는 흰 `surface`.
-- 스퀘어클 모서리는 Safari 가 `corner-shape` 를 지원하지 않아, 카드 같은 면은 `clip-path`(`.squircle` + `.squircle-inner`)로 깎는다. 변수는 `sync:design` 이 만든다 — 자세한 이유는 design.md 의 Shapes 참고.
-- `/design-system` 페이지가 design.md ↔ 코드 일치를 실시간 대조해 보여준다 (Figma 대체 점검용).
+- 기본은 mobile 이다. `app/layout.tsx` 가 본문을 폰 폭(`max-w-mobile`, 28rem)으로 가두고 가운데 정렬하며, 남는 좌우는 `sm`(640px)부터 한 톤 어두운 `gutter` 로 깔아 가운데 기둥이 폰 화면처럼 읽히게 한다. `lg`(1024px)부터만 폭이 `max-w-wide`(72rem)로 풀리고, 칸을 나누는 일은 화면이 한다 — 레이아웃은 가두는 폭만 정한다. 달력 상세 서랍(`SideDrawer`)은 이 기둥과 상관없이 화면 오른쪽에 붙는다.
 - 화면(`/`)은 위에서부터 오늘 남은 할 일 → 달력 → 오늘 완료한 할 일 순 — 시선 순서가 곧 시간 순서다. 화면 안에 최상위 타이틀은 두지 않는다. 옛 주소 `/monthly` 는 보던 달만 들고 `/?month=` 로 넘긴다.
 - `lg`(1024px)부터는 두 칸으로 갈라진다(`lg:grid-cols-2`). 왼쪽은 폰에서 보던 그 기둥 그대로(오늘 할 일·달력·완료 할 일), 오른쪽은 `todo.md` 의 전체 할 일이다. 두 칸 폭은 똑같다 — 한때 왼쪽을 좁게(`4fr_6fr`) 뒀는데 할 일 이름이 두 줄로 꺾여 읽기 힘들었다. 기둥이 `max-w-wide`(1152px)로 묶여 있어 칸을 똑같이 두면 각 536px 다. 두 칸 머리에 `오늘 할 일`·`전체 할 일` 제목(`text-h2`)을 같은 높이로 달아 어느 칸이 무엇인지 밝히되, 제목은 `lg` 부터만 보인다 — 폰에서는 최상위 타이틀을 두지 않는다는 규칙 그대로다. 칸 사이는 `gap-2xl`(48px)로 떼어 두 목록이 섞여 보이지 않게 한다. 오른쪽 칸은 `lg` 미만에서 아예 그리지 않아 폰 화면은 이전과 똑같다.
 - 화면 맨 위에는 한 줄을 통째로 쓰는 터미널 진행 현황판(`components/TerminalStatus.tsx`)이 선다 — 두 칸 그리드 바깥 줄에 따로 둬서(`main` 은 세로 flex, 두 칸은 그 안의 그리드) `col-span` 에 기대지 않는다. 터미널(Warp)과 같은 모양의 window·pane 판이고, 창을 여러 Desktop 에 흩어 두면 알림만으로는 어느 창이 끝났는지 모르는 문제를 보조 모니터·폰에 늘 띄워 두는 이 화면에서 풀려는 것이다.
 - 칸에는 그 칸에 올린 **할 일**과 그 칸에 놓은 **Claude Code 창**이 놓인다. 할 일 하나가 카드 하나라 한 칸에 할 일을 여러 개 올리면 카드가 세로로 쌓이고(이때만 카드가 제 높이, 하나면 칸 높이를 채운다), 카드 색은 모두 그 칸 창의 진행 상태다. 할 일 없이 창만 놓인 칸은 창 이름 카드 하나다. 한때 칸 하나를 카드 하나로 묶어 둘째 할 일부터 제목 아래 작은 줄로 넣었는데, 할 일이 합쳐진 한 장으로 읽혀 걷어냈다. 할 일은 데일리 노트의 window·pane 태그 `(#W paneP)`(`argo-notes` 규격 §3.3)가 원본이라, "window 1 pane 2 에 올려" 라는 말에 Claude 가 태그를 붙이면 판에 곧바로 뜬다. 창은 사용자가 끌어다 놓은 짝이라 배치 파일에 둔다. 창 이름(`/rename`)을 할 일 이름과 똑같이 지어 두면 끌지 않아도 그 칸에 저절로 놓인다(`autoPair` — 판을 읽을 때 비었거나 닫힌 창이 남은 칸에만, 아직 어느 칸에도 없는 창을 붙이고 배치 파일에도 적는다). 창은 다시 열 때마다 sessionId 가 바뀌어 끌어 놓은 짝이 금방 끊기지만 이름은 남기 때문이다. 이름이 같은 창을 그 칸에서 `숨기기` 로 빼도 할 일이 칸에 남아 있으면 곧바로 다시 붙는다. 할 일 카드에 마우스를 올리면 그 칸에 붙은 창 이름이 나온다. 완료된 창의 경과 시간은 칸의 맨 위 카드에만 단다. 엮는 규칙은 `lib/terminal-layout.ts`(순수, 테스트 `lib/terminal-layout.test.ts`).
 - 창 상태의 출처는 Claude Code 가 창마다 직접 쓰는 `<Claude 설정 폴더>/sessions/<pid>.json`(`status`: `busy`·`waiting`·`idle`)이라 훅을 걸지 않는다. Claude 설정 폴더는 설정의 `claudeConfigDirs` 전부와, 웹 서버에 `CLAUDE_CONFIG_DIR` 이 걸려 있으면 그 폴더다(`lib/terminal-sessions-store.ts`). 문서화되지 않은 내부 파일이라 모르는 값은 완료로 읽는다. 창 이름은 대화 기록 jsonl 끝 256KB 에서 찾은 제목(`/rename` 이름 → `custom-title` → `ai-title` → 기본 이름 순)이다. 죽은 pid 의 파일은 거른다.
-- 색: 진행 중 `primary`(흰 글씨), 응답 필요 `secondary`, 완료 흰 카드(`surface`), 창을 아직 놓지 않은 할 일도 흰 카드. 창이 붙었는지는 테두리가 가른다 — 붙어 있으면 검은 실선, 없으면 검은 점선, 둘 다 2px(`CardFrame`). 옛 1px 회색 테두리는 잘 안 보여 바꿨다. CSS `dotted` 는 점 간격을 못 넓혀 SVG 선(길이 0 대시 + 둥근 끝)으로 그리고, 실선도 같은 SVG 라 두 카드의 안쪽 여백이 같다. 카드에는 제목과, 완료면 끝난 지 얼마나 됐는지만 둔다(작업 폴더·번호 없음 — 자리가 번호다). 색의 뜻은 `터미널` 제목 옆 범례가 밝힌다. 카드 면은 스퀘어클(`Card`)이 아니라 `rounded-lg` 다 — `.squircle-inner` 의 흰 배경이 레이어 밖 CSS 라 `bg-*` 유틸이 이기지 못한다.
+- 색: 진행 중 `primary`(`on-primary` 글씨), 응답 필요 `warning`, 완료 흰 카드(`surface`), 창을 아직 놓지 않은 할 일도 흰 카드. 창이 붙었는지는 테두리가 가른다 — 붙어 있으면 실선(글자색), 없으면 점선, 둘 다 2px(`CardFrame`). 옛 1px 회색 테두리는 잘 안 보여 바꿨다. CSS `dotted` 는 점 간격을 못 넓혀 SVG 선(길이 0 대시 + 둥근 끝)으로 그리고, 실선도 같은 SVG 라 두 카드의 안쪽 여백이 같다. 카드에는 제목과, 완료면 끝난 지 얼마나 됐는지만 둔다(작업 폴더·번호 없음 — 자리가 번호다). 색의 뜻은 `터미널` 제목 옆 범례가 밝힌다. 카드 면은 스퀘어클(`Card`)이 아니라 `rounded-lg` 다 — `.squircle-inner` 의 흰 배경이 레이어 밖 CSS 라 `bg-*` 유틸이 이기지 못한다.
 - window 는 번호로 부르고 태그의 `#W` 와 같은 번호다. 태그가 가리키는 window 가 판에 없으면 저절로 만들고, pane 개수는 태그가 가리키는 가장 큰 pane 번호까지만 늘린다(판은 되도록 작게). `window 추가` 는 끝 번호 다음 번호로 pane 1개짜리를 만들고, window 칸 오른쪽 위 톱니에서 pane 개수(1~4)를 고르거나 window 를 지운다. pane 은 window 안에서 `lg` 부터 가로 한 줄(`flex-row`, 칸마다 `flex-1`)이고, 폰(`lg` 미만)에서는 세로로 쌓는다(`flex-col`) — 폰 폭(28rem) 기둥에 칸을 가로로 늘어세우면 pane 이 셋만 돼도 카드 제목이 몇 글자 안 남는다. `숨기기` 왼쪽 `레이아웃 바꾸기` 버튼은 이 배치를 가로 한 줄 ↔ 세로 쌓기로 손으로 뒤집어 고정한다 — 아이패드 미니 같은 작은 보조 모니터에서 폭만으로는 원하는 배치가 안 나와서다. 고른 배치는 기기마다 달라 그 브라우저 `localStorage`(`argo:pane-layout`)에만 기억하고, 고른 적이 없으면 화면 폭을 따른다. 버튼은 다른 판 조작 버튼처럼 `lg` 부터만 보인다.
 - 카드 옮기기(HTML5 드래그 앤 드롭 — 마우스 전용이라 진열은 맥에서 한다): 칸의 할 일 카드는 그 할 일 하나만 움직인다 — 다른 칸에 놓으면 태그만 그 칸으로 옮기고(두 칸의 창과 다른 할 일은 그대로), `숨기기` 나 오늘 할 일 목록에 놓으면 태그를 떼어 목록으로 돌아간다(창은 칸에 남는다). 창만 놓인 카드끼리는 할 일 태그와 창을 통째로 맞바꾸고, 그 카드를 `숨기기` 에 놓으면 창이 숨긴 창이 된다 — 할 일이 붙은 칸의 창을 빼려면 할 일을 먼저 내린다. 오늘 할 일 목록의 카드(`DraggableTodo`)를 칸에 놓으면 태그가 붙어 판으로 올라가고, 그 칸에 있던 할 일도 그대로 남는다(한 칸에 여럿). 오늘 할 일 목록(`TodayDropZone`, `오늘 할 일` 제목까지 감싼다)은 판의 칸에서 온 카드에만 반응한다(출처 종류를 `application/x-argo-card-<kind>` 빈 형식으로 따로 실어 dragover 에서 가른다). 목록이 판 바깥 컴포넌트라 조작은 `argo:board-action` 이벤트로 현황판에 넘겨 현황판의 `act` 가 보낸다(막 고친 판을 옛 응답으로 되돌리지 않는 장치를 함께 타게). pane 을 줄이거나 window 를 지울 때도 사라지는 칸의 할 일은 태그를 뗀다. 끌고 가는 카드의 출처는 `lib/card-drag.ts` 가 전용 형식(`application/x-argo-card`)으로 dataTransfer 에 싣는다 — 목록과 판이 서로 다른 컴포넌트라서다.
 - 어느 칸에도 놓이지 않은 창은 모두 숨긴 창이다 — 창을 새로 열면 무슨 할 일인지 아직 모르니 숨긴 채 두고, `숨기기` 를 눌러 펼친 `숨긴 창` 칸에서 필요한 창을 칸으로 끌어낸다(그 칸의 원래 창은 숨긴 창이 되고 할 일은 그대로다).

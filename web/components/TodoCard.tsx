@@ -44,7 +44,7 @@ function TodoTitle({ todo, className, copyable = false }: { todo: Todo; classNam
         </span>
       )}
       <span className="flex-1">
-        {todo.postponed > 0 && <span className="mr-xs text-primary">+{todo.postponed}</span>}
+        {todo.postponed > 0 && <span className="mr-xs text-link">+{todo.postponed}</span>}
         {todo.title}
       </span>
       {copyable && <CopyTitleButton title={todo.title} className="text-label-300" />}

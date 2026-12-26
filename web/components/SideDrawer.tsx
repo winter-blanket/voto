@@ -82,7 +82,7 @@ export function SideDrawer({ title, label, onClose, children }: Props) {
   return (
     <div role="dialog" aria-modal="true" aria-label={label} className="fixed inset-0 z-60 bg-black/40" onClick={onClose}>
       <div
-        className="fixed inset-y-0 right-0 flex flex-col bg-surface shadow-float"
+        className="fixed inset-y-0 right-0 wb-surface wb-level-3 flex flex-col"
         style={{ width }}
         onClick={(e) => e.stopPropagation()}
       >
