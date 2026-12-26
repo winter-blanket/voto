@@ -56,6 +56,6 @@
 
 - 정본은 공용 디자인 시스템(Winter Blanket, 로컬 사본 `my-projects/utils/common/design-system/`). 이 폴더의 `design-system/` 은 복사본이라 직접 고치지 않는다. 값의 기준은 `design-system/winterblanket.css`, 코드가 읽을 값은 `design-system/tokens.json` 이다.
 - 화면 코드는 `Argo/DesignSystem.swift` 의 `WB`(색·간격·모서리·글자)만 쓴다. 색·글자 크기·모서리 값을 뷰에 직접 적지 않는다. `WB` 의 숫자는 tokens.json 에서 옮긴 것이라, 동기화 때 tokens.json 과 다시 맞춘다.
-- 앱은 항상 밝은 테마다. `ArgoApp.init` 이 `NSApp.appearance = .aqua` 로 고정해 기기가 어두운 모드여도 창·설정·메뉴바 메뉴가 밝게 나온다. `WB` 의 색은 밝은·어두운 값이 한 쌍으로 묶여 있어, 나중에 고정을 풀면 기기 설정을 따른다. Primary(노랑) 면 위의 글자는 반드시 `WB.onPrimary`.
+- 앱은 항상 밝은 테마다. 첫 창이 뜬 뒤(`onAppear`) `NSApp.appearance = .aqua` 로 고정해 기기가 어두운 모드여도 창·설정·메뉴바 메뉴가 밝게 나온다. `App.init` 에서는 `NSApp` 이 nil 이라 부르면 크래시한다. `WB` 의 색은 밝은·어두운 값이 한 쌍으로 묶여 있어, 나중에 고정을 풀면 기기 설정을 따른다. Primary(노랑) 면 위의 글자는 반드시 `WB.onPrimary`.
 - 글꼴은 Freesentation 4종(Regular·Medium·SemiBold·Bold)을 앱에 번들했다(`Argo/Fonts/`, woff2 를 TTF 로 변환). 앱 시작 때 `WB.registerFonts()` 가 등록한다. 제목 글꼴 Hahmlet 은 앱 안에 제목이 없어 넣지 않았다. 글꼴 저작권 안내는 `font-licenses.txt` 를 앱 리소스에 함께 넣었다.
 - 마지막 동기화: 2026-12-26 (정본 version 1798279739-d5bd).
