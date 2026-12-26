@@ -100,15 +100,8 @@ struct PaneColumnView: View {
 
     private var subTaskSection: some View {
         VStack(spacing: 2) {
-            Text("제안된 하위 작업")
-                .font(WB.captionStrong)
-                .foregroundStyle(WB.textSecondary)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.leading, WB.Space.s2)
-                .padding(.top, WB.Space.s2)
-                .padding(.bottom, WB.Space.s1 / 2)
             ForEach(subTasks.prefix(Self.subTaskLimit)) { task in
-                subTaskCard(task)
+                SubTaskCard(task: task) { onCompleteSubTask?(task) }
             }
             if subTasks.count > Self.subTaskLimit {
                 Text("+\(subTasks.count - Self.subTaskLimit)개 더")
@@ -117,9 +110,27 @@ struct PaneColumnView: View {
                     .padding(.vertical, WB.Space.s1)
             }
         }
+        .padding(.top, WB.Space.s1)
     }
 
-    private func subTaskCard(_ task: SubTask) -> some View {
+    private func decode(_ payload: String) -> PaneItem? {
+        let parts = payload.components(separatedBy: ":::")
+        guard parts.count == 2 else { return nil }
+        return PaneItem(
+            windowId: windowNumber, paneId: parts[0], title: parts[1],
+            parentName: nil, parentType: nil
+        )
+    }
+}
+
+/// 하위 작업 카드 하나: 내용, 이름 복사 버튼, 완료 버튼. 복사하면 잠깐 체크 아이콘으로 바뀐다.
+private struct SubTaskCard: View {
+    let task: SubTask
+    let onComplete: () -> Void
+
+    @State private var copied = false
+
+    var body: some View {
         HStack(spacing: 0) {
             Text(task.text)
                 .font(WB.caption)
@@ -130,9 +141,17 @@ struct PaneColumnView: View {
                 .padding(.leading, WB.Space.s2)
                 .padding(.vertical, WB.Space.s1)
 
-            Button {
-                onCompleteSubTask?(task)
-            } label: {
+            Button(action: copy) {
+                Image(systemName: copied ? "checkmark" : "doc.on.doc")
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundColor(WB.textSecondary)
+                    .frame(width: 22, height: 22)
+            }
+            .buttonStyle(.plain)
+            .help("내용 복사")
+            .padding(.leading, WB.Space.s1)
+
+            Button(action: onComplete) {
                 Text("완료")
                     .font(WB.captionStrong)
                     .foregroundColor(WB.onPrimary)
@@ -149,12 +168,10 @@ struct PaneColumnView: View {
         .clipShape(WB.shape(WB.Radius.controlSm))
     }
 
-    private func decode(_ payload: String) -> PaneItem? {
-        let parts = payload.components(separatedBy: ":::")
-        guard parts.count == 2 else { return nil }
-        return PaneItem(
-            windowId: windowNumber, paneId: parts[0], title: parts[1],
-            parentName: nil, parentType: nil
-        )
+    private func copy() {
+        NSPasteboard.general.clearContents()
+        NSPasteboard.general.setString(task.text, forType: .string)
+        copied = true
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { copied = false }
     }
 }
