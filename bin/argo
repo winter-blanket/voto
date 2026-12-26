@@ -8,6 +8,7 @@
 #   argo migrate [폴더] [--dry-run]  옛 구조(para/…, 소속 폴더)의 기록 폴더를 새 구조(todo.md·projects/·archive/)로 바꾼다
 #   argo subtask add <내용>...  지금 Claude Code 대화의 하위 작업(AI 가 제안한 후속 작업)을 기록한다. 맥 앱이 pane 에 카드로 보여 준다
 #   argo subtask list           이 대화의 하위 작업을 보여 준다
+#   argo subtask done <내용>    하위 작업을 했을 때 완료로 기록한다 (앱에서 완료 버튼을 누른 것과 같다)
 #
 # 설정 파일 위치는 환경변수 ARGO_CONFIG 로 바꿀 수 있다.
 
@@ -18,7 +19,7 @@ CONFIG="${ARGO_CONFIG:-$HOME/.config/argo/config.json}"
 CLAUDE_DIR="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
 
 usage() {
-  sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'
+  sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//'
 }
 
 cmd_init() {
@@ -268,10 +269,91 @@ def title(line):
         t = t[t.index(")") + 1:].lstrip()
     return t
 
+def logical_today():
+    import datetime
+    now = datetime.datetime.now()
+    return (now - datetime.timedelta(hours=5)).date()  # 하루 경계는 새벽 5시
+
+def todo_pattern(t):
+    import re
+    return re.compile(r"^- \[ \] (?:\(\+\d+\) )?(?:(?:\(#\d+ pane ?\d+\)|\(pane \d+\))+ )?" + re.escape(t) + "$")
+
+def pane_titles(note_lines):
+    """오늘 노트의 pane 태그 할 일 → [(줄 번호, 제목, [(window, pane)])]"""
+    import re
+    out = []
+    for i, line in enumerate(note_lines):
+        m = re.match(r"^- \[ \] (?:\(\+\d+\) )?((?:\(#\d+ pane ?\d+\)|\(pane \d+\))+)\s+(.+)$", line)
+        if not m:
+            continue
+        spots = [(int(a), int(b)) for a, b in re.findall(r"\(#(\d+) pane ?(\d+)\)", m.group(1))]
+        spots += [(1, int(b)) for b in re.findall(r"\(pane (\d+)\)", m.group(1))]
+        out.append((i, m.group(2).strip(), spots))
+    return out
+
+if sub == "done":
+    import datetime
+    if len(texts) != 1:
+        fail("사용법: argo subtask done <하위 작업 내용 그대로>")
+    want = " ".join(texts[0].split())
+    idx = next((i for i, l in enumerate(lines) if l.startswith("- [ ] ") and l[6:].strip() == want), None)
+    if idx is None:
+        open_items = [l[6:] for l in lines if l.startswith("- [ ] ")]
+        fail("이 대화에 그 내용의 남은 하위 작업이 없습니다. 남은 것: " + (" / ".join(open_items) or "(없음)"))
+    lines[idx] = "- [x] (%s) %s" % (datetime.datetime.now().strftime("%H:%M"), want)
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path))
+    with os.fdopen(fd, "w", encoding="utf-8") as fh:
+        fh.write("\n".join(lines) + "\n")
+    os.chmod(tmp, 0o644)
+    os.replace(tmp, path)
+
+    # 오늘 데일리 노트에서 이 대화가 붙은 할 일 밑에 하위 할 일로 남긴다 (앱의 completeSubTask 와 같은 규칙).
+    day = logical_today()
+    note = os.path.join(vault, "daily", day.strftime("%Y-%m"), day.strftime("%Y-%m-%d") + ".md")
+    target = None
+    if os.path.isfile(note):
+        nlines = open(note, encoding="utf-8").read().split("\n")
+        todos = pane_titles(nlines)
+        name = ""
+        for d in dirs:
+            for fname in (os.listdir(os.path.join(d, "sessions")) if os.path.isdir(os.path.join(d, "sessions")) else []):
+                try:
+                    f = json.load(open(os.path.join(d, "sessions", fname)))
+                except Exception:
+                    continue
+                if f.get("sessionId") == session_id:
+                    name = (f.get("name") or "").strip()
+        # 1) 대화 이름과 같은 할 일  2) 웹 배치가 이 대화를 놓은 칸의 첫 할 일
+        target = next((t for t in todos if t[1] == name), None)
+        if target is None and cfg.get("terminalLayout"):
+            try:
+                for w in json.load(open(home(cfg["terminalLayout"]))).get("windows", []):
+                    for n, slot in enumerate(w.get("slots", []), 1):
+                        if slot == session_id:
+                            target = target or next((t for t in todos if (w["number"], n) in t[2]), None)
+            except Exception:
+                pass
+        if target is not None:
+            child = "  - [x] " + want
+            at = target[0] + 1
+            dup = False
+            while at < len(nlines) and nlines[at].startswith(("  ", "\t")):
+                dup = dup or nlines[at].strip() == child.strip()
+                at += 1
+            if not dup:
+                nlines.insert(at, child)
+                fd, tmp = tempfile.mkstemp(dir=os.path.dirname(note))
+                with os.fdopen(fd, "w", encoding="utf-8") as fh:
+                    fh.write("\n".join(nlines))
+                os.chmod(tmp, 0o644)
+                os.replace(tmp, note)
+    print("완료로 기록: %s%s" % (want, " → 할 일 「%s」 밑에 남김" % target[1] if target else " (붙은 할 일을 못 찾아 노트에는 적지 않음)"))
+    sys.exit(0)
+
 if sub == "list":
     print("\n".join(lines) if lines else "(하위 작업 없음)"); sys.exit(0)
 if sub != "add" or not texts:
-    fail("사용법: argo subtask add <내용>... | argo subtask list")
+    fail("사용법: argo subtask add <내용>... | list | done <내용>")
 
 known = {title(l) for l in lines}
 added = 0

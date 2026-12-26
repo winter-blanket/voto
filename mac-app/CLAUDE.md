@@ -36,6 +36,7 @@
 - 연결: `claudeConfigDirs` 의 `sessions/*.json` 중 살아 있는 대화가 ① 웹 배치 파일(`terminalLayout`, 칸 → sessionId)이 그 window·pane 에 놓은 대화이거나 ② `name` 이 pane 할 일 제목과 같으면(웹 `autoPair` 와 같은 이름 약속) 그 대화의 `- [ ]` 줄을 그 pane 에 보인다. 완료는 대화 이름과 같은 할 일 밑에, 없으면 pane 의 첫 할 일 밑에 남긴다.
 - 카드 모양은 디자인 시스템의 Compact Card(`is-compact`: 안쪽 여백 4·모서리 12) 안에 Compact Button(높이 32·모서리 8, 복사 Icon + 완료 Tertiary). `WB.compactControl`·`WB.Radius.compact`·`compactControl` 이 tokens.json 의 값이다.
 - `VaultService` 가 2초마다 다시 읽을 때 함께 읽는다(`subtasks/` 폴더가 있을 때만). 완료하면(`completeSubTask`) 하위 작업 파일 줄을 `[x] (HH:mm)` 으로 바꾸고 오늘 데일리 노트의 그 할 일 바로 밑에 `  - [x] 내용` 을 단다.
+- 사용자가 하위 작업 이름을 그대로 짚어 Claude 에게 시켜 끝낸 경우는 Claude 가 `argo subtask done` 으로 바로 완료 처리한다(앱의 `완료` 와 같은 기록). 앱은 파일이 바뀌면 다음 갱신에 카드를 치운다.
 - 한 pane 에 8개까지 그리고 넘치면 `+N개 더` 로 접는다.
 
 ## 알림
