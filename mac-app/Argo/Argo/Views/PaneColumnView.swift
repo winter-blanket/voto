@@ -50,7 +50,7 @@ struct PaneColumnView: View {
             Spacer()
 
             Text(item.title)
-                .font(WB.captionStrong)
+                .font(WB.label)
                 .foregroundColor(WB.textPrimary)
                 .lineLimit(1)
 
@@ -76,7 +76,7 @@ struct PaneColumnView: View {
                 Image(systemName: "xmark")
                     .font(.system(size: 9, weight: .bold))
                     .foregroundColor(WB.textPrimary)
-                    .frame(width: 20, height: 20)
+                    .frame(width: 22, height: 22)
                     .background(WB.fillSubtle)
                     .clipShape(Circle())
             }
@@ -84,7 +84,7 @@ struct PaneColumnView: View {
             .padding(.trailing, WB.Space.s2)
         }
         .frame(maxWidth: .infinity)
-        .frame(height: 30)
+        .frame(height: 36)
         .background(WB.surface)
         .clipShape(WB.shape(WB.Radius.controlSm))
     }
