@@ -4,6 +4,9 @@ struct PaneColumnView: View {
     let windowNumber: Int
     let paneNumber: Int
     let items: [PaneItem]
+    /// 이 pane 의 할 일과 같은 이름의 대화가 제안한 후속 작업. 할 일 카드 밑에 카드로 나열한다.
+    var subTasks: [SubTask] = []
+    var onCompleteSubTask: ((SubTask) -> Void)?
     var onComplete: ((PaneItem) -> Void)?
     var onRemovePane: ((PaneItem) -> Void)?
     var onDrop: ((PaneItem, Int) -> Void)?
@@ -24,6 +27,9 @@ struct PaneColumnView: View {
                     cardView(for: item)
                         .draggable(item.paneId + ":::" + item.title)
                 }
+            }
+            if !subTasks.isEmpty {
+                subTaskSection
             }
         }
         .padding(.horizontal, WB.Space.s1)
@@ -85,6 +91,60 @@ struct PaneColumnView: View {
         }
         .frame(maxWidth: .infinity)
         .frame(height: 36)
+        .background(WB.surface)
+        .clipShape(WB.shape(WB.Radius.controlSm))
+    }
+
+    /// 한 pane 에 한꺼번에 그리는 하위 작업 수. 넘치면 "+N개 더" 로 접는다(창이 끝없이 커지지 않게).
+    private static let subTaskLimit = 8
+
+    private var subTaskSection: some View {
+        VStack(spacing: 2) {
+            Text("제안된 하위 작업")
+                .font(WB.captionStrong)
+                .foregroundStyle(WB.textSecondary)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.leading, WB.Space.s2)
+                .padding(.top, WB.Space.s2)
+                .padding(.bottom, WB.Space.s1 / 2)
+            ForEach(subTasks.prefix(Self.subTaskLimit)) { task in
+                subTaskCard(task)
+            }
+            if subTasks.count > Self.subTaskLimit {
+                Text("+\(subTasks.count - Self.subTaskLimit)개 더")
+                    .font(WB.caption)
+                    .foregroundStyle(WB.textSecondary)
+                    .padding(.vertical, WB.Space.s1)
+            }
+        }
+    }
+
+    private func subTaskCard(_ task: SubTask) -> some View {
+        HStack(spacing: 0) {
+            Text(task.text)
+                .font(WB.caption)
+                .foregroundColor(WB.textPrimary)
+                .lineLimit(2)
+                .multilineTextAlignment(.leading)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.leading, WB.Space.s2)
+                .padding(.vertical, WB.Space.s1)
+
+            Button {
+                onCompleteSubTask?(task)
+            } label: {
+                Text("완료")
+                    .font(WB.captionStrong)
+                    .foregroundColor(WB.onPrimary)
+                    .padding(.horizontal, WB.Space.s2)
+                    .padding(.vertical, WB.Space.s1 / 2)
+                    .background(WB.primary)
+                    .clipShape(WB.shape(WB.Radius.badge))
+            }
+            .buttonStyle(.plain)
+            .padding(.horizontal, WB.Space.s2)
+        }
+        .frame(maxWidth: .infinity, minHeight: 36)
         .background(WB.surface)
         .clipShape(WB.shape(WB.Radius.controlSm))
     }

@@ -33,6 +33,7 @@
 		A1000032 /* Freesentation-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A2000032 /* Freesentation-SemiBold.ttf */; };
 		A1000033 /* Freesentation-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A2000033 /* Freesentation-Bold.ttf */; };
 		A1000034 /* font-licenses.txt in Resources */ = {isa = PBXBuildFile; fileRef = A2000034 /* font-licenses.txt */; };
+		A1000037 /* SubTaskStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000037 /* SubTaskStore.swift */; };
 		A1000036 /* DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000036 /* DesignSystem.swift */; };
 /* End PBXBuildFile section */
 
@@ -64,6 +65,7 @@
 		A2000032 /* Freesentation-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Freesentation-SemiBold.ttf; sourceTree = "<group>"; };
 		A2000033 /* Freesentation-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Freesentation-Bold.ttf; sourceTree = "<group>"; };
 		A2000034 /* font-licenses.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = font-licenses.txt; sourceTree = "<group>"; };
+		A2000037 /* SubTaskStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubTaskStore.swift; sourceTree = "<group>"; };
 		A2000036 /* DesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -137,6 +139,7 @@
 				A2000004 /* TodoParser.swift */,
 				A2000005 /* VaultService.swift */,
 				A2000007 /* CompletionService.swift */,
+				A2000037 /* SubTaskStore.swift */,
 				A2000011 /* PaneTagRewriter.swift */,
 				A2000014 /* DiaryParser.swift */,
 				A2000018 /* LogicalDay.swift */,
@@ -223,6 +226,7 @@
 				A1000021 /* NotificationRouter.swift in Sources */,
 				A1000023 /* ArgoConfig.swift in Sources */,
 				A1000036 /* DesignSystem.swift in Sources */,
+				A1000037 /* SubTaskStore.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

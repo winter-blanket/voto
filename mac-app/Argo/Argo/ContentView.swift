@@ -25,6 +25,10 @@ struct ContentView: View {
                                 windowNumber: session.windowNumber,
                                 paneNumber: pane,
                                 items: vault.items(forWindow: session.windowNumber, pane: pane),
+                                subTasks: vault.subTasks(forWindow: session.windowNumber, pane: pane),
+                                onCompleteSubTask: { task in
+                                    vault.completeSubTask(task)
+                                },
                                 onComplete: { item in
                                     vault.completeItem(item)
                                 },

@@ -18,7 +18,7 @@
 기록 폴더(vault)는 코드에 박지 않고 기기별 설정 파일에서 읽는다. 웹 앱·Claude 스킬과 같은 파일을 공유한다.
 
 - 설정 파일: 환경 변수 `ARGO_CONFIG` 가 있으면 그 경로, 없으면 `~/.config/argo/config.json`.
-- 앱이 쓰는 키는 `vault`(절대 경로 또는 `~/` 로 시작) 하나뿐이다. `dailyRecurring`·`web`·`claudeConfigDirs` 등 다른 키는 읽지 않고, 쓸 때 그대로 남긴다.
+- 앱이 읽는 키는 `vault`(절대 경로 또는 `~/` 로 시작)와 `claudeConfigDirs`(하위 작업 연결용, 없으면 `~/.claude`)이고, 쓰는 키는 `vault` 하나뿐이다. `dailyRecurring`·`web` 등 다른 키는 읽지 않고, 쓸 때 그대로 남긴다.
 - 기록 폴더 안 구조: `daily/YYYY-MM/YYYY-MM-DD.md`, `todo.md`, `projects/<프로젝트>.md`, `archive/archived-todo.md`.
 
 읽고 쓰기는 `Services/ArgoConfig.swift` 한 곳에 모았다(`~` 펼침, `vault` 만 바꿔 쓰기, 파일·폴더 없으면 생성). `VaultService` 가 2초마다 오늘 데일리 노트를 다시 읽을 때 설정도 함께 다시 읽어 `config`·`vaultPath`·`needsVaultSetup` 을 내놓는다. `CompletionService`·`PomodoroService` 는 경로를 따로 들지 않고 `VaultService.vaultPath` 를 그때그때 본다 — 그래서 폴더를 바꾸면 재실행 없이 다음 갱신부터 따라간다.
@@ -27,6 +27,15 @@
 - 설정 화면(⌘,)의 `기록 폴더` 행에서 `변경…` 으로 바꾼다. 둘 다 `Views/SettingsView.swift` 의 `VaultFolderPicker`(NSOpenPanel, 폴더만)를 쓴다.
 
 번들 ID 는 `me.winterblanket.argo`, `DEVELOPMENT_TEAM` 은 비워 둔다 — 개발자 계정 없이 ad-hoc 서명으로 빌드된다. 개인 Xcode 상태(`xcuserdata/`)는 커밋하지 않는다.
+
+## 하위 작업
+
+터미널 Claude Code 대화가 제안한 후속 작업을 pane 의 할 일 카드 밑에 카드로 보여 주고 `완료` 를 받는다. 규격은 `argo-notes` SKILL.md §6, 순수 로직은 `Services/SubTaskStore.swift`(하네스 `harness/subtask`).
+
+- 기록은 Claude 가 `argo subtask add` 로 `<기록 폴더>/subtasks/<sessionId>.md` 에 쌓는다. 앱은 쓰지 않고 읽기와 완료 표시만 한다.
+- 연결: `claudeConfigDirs` 의 `sessions/*.json` 중 살아 있는 대화의 `name` 이 pane 할 일 제목과 같으면 그 대화의 `- [ ]` 줄을 그 pane 에 보인다(웹 `autoPair` 와 같은 이름 약속). 웹 현황판에서 끌어 짝지은 배치(`.terminal-layout.json`)는 아직 읽지 않는다.
+- `VaultService` 가 2초마다 다시 읽을 때 함께 읽는다(`subtasks/` 폴더가 있을 때만). 완료하면(`completeSubTask`) 하위 작업 파일 줄을 `[x] (HH:mm)` 으로 바꾸고 오늘 데일리 노트의 그 할 일 바로 밑에 `  - [x] 내용` 을 단다.
+- 한 pane 에 8개까지 그리고 넘치면 `+N개 더` 로 접는다.
 
 ## 알림
 

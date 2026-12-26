@@ -6,6 +6,8 @@
 #   argo update        저장소를 받아 오고(git pull) install 을 다시 돈다
 #   argo config        설정 파일 위치와 내용을 보여 준다
 #   argo migrate [폴더] [--dry-run]  옛 구조(para/…, 소속 폴더)의 기록 폴더를 새 구조(todo.md·projects/·archive/)로 바꾼다
+#   argo subtask add <내용>...  지금 Claude Code 대화의 하위 작업(AI 가 제안한 후속 작업)을 기록한다. 맥 앱이 pane 에 카드로 보여 준다
+#   argo subtask list           이 대화의 하위 작업을 보여 준다
 #
 # 설정 파일 위치는 환경변수 ARGO_CONFIG 로 바꿀 수 있다.
 
@@ -16,7 +18,7 @@ CONFIG="${ARGO_CONFIG:-$HOME/.config/argo/config.json}"
 CLAUDE_DIR="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
 
 usage() {
-  sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//'
+  sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'
 }
 
 cmd_init() {
@@ -210,7 +212,86 @@ print("  설정 파일의 workspaces 키는 이제 쓰지 않으니 지워도 �
 PY
 }
 
+# 하위 작업 — 규격은 claude-plugin/skills/argo-notes/SKILL.md §6.
+# Claude Code 가 Bash 로 부르면 부모 프로세스를 거슬러 올라가 `<설정 폴더>/sessions/<pid>.json` 을 가진
+# claude 프로세스를 찾고, 그 sessionId 로 `<기록 폴더>/subtasks/<sessionId>.md` 에 적는다.
+cmd_subtask() {
+  python3 - "$CONFIG" "$@" <<'PY'
+import json, os, subprocess, sys, tempfile
+
+config_path, sub, *texts = sys.argv[1:] or ["", ""]
+home = os.path.expanduser
+
+def fail(msg):
+    print(msg, file=sys.stderr); sys.exit(1)
+
+try:
+    cfg = json.load(open(config_path))
+except Exception:
+    fail("설정 파일을 읽을 수 없습니다: %s" % config_path)
+vault = home(cfg.get("vault") or "")
+if not os.path.isdir(vault):
+    fail("기록 폴더가 없습니다: %s" % vault)
+
+dirs = [home(d) for d in cfg.get("claudeConfigDirs") or ["~/.claude"]]
+if os.environ.get("CLAUDE_CONFIG_DIR"):
+    dirs.insert(0, home(os.environ["CLAUDE_CONFIG_DIR"]))
+
+def ppid(pid):
+    out = subprocess.run(["ps", "-o", "ppid=", "-p", str(pid)], capture_output=True, text=True).stdout.strip()
+    return int(out) if out.isdigit() else 0
+
+session_id = None
+pid = os.getpid()
+for _ in range(12):
+    for d in dirs:
+        f = os.path.join(d, "sessions", "%d.json" % pid)
+        if os.path.isfile(f):
+            try:
+                session_id = json.load(open(f)).get("sessionId")
+            except Exception:
+                pass
+            if session_id:
+                break
+    if session_id or pid <= 1:
+        break
+    pid = ppid(pid)
+if not session_id:
+    fail("Claude Code 대화 안에서만 쓸 수 있습니다 (부모 프로세스에서 세션을 찾지 못했습니다).")
+
+path = os.path.join(vault, "subtasks", session_id + ".md")
+lines = open(path, encoding="utf-8").read().splitlines() if os.path.isfile(path) else []
+
+def title(line):
+    t = line[6:] if line.startswith(("- [ ] ", "- [x] ")) else line
+    if t.startswith("(") and ")" in t[:8]:
+        t = t[t.index(")") + 1:].lstrip()
+    return t
+
+if sub == "list":
+    print("\n".join(lines) if lines else "(하위 작업 없음)"); sys.exit(0)
+if sub != "add" or not texts:
+    fail("사용법: argo subtask add <내용>... | argo subtask list")
+
+known = {title(l) for l in lines}
+added = 0
+for t in texts:
+    t = " ".join(t.split())
+    if not t or t in known:
+        continue
+    lines.append("- [ ] " + t); known.add(t); added += 1
+os.makedirs(os.path.dirname(path), exist_ok=True)
+fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path))
+with os.fdopen(fd, "w", encoding="utf-8") as fh:
+    fh.write("\n".join(lines) + "\n")
+os.chmod(tmp, 0o644)
+os.replace(tmp, path)
+print("하위 작업 %d개 추가 (이미 있는 것은 건너뜀)" % added)
+PY
+}
+
 case "${1:-}" in
+  subtask) shift; cmd_subtask "$@" ;;
   migrate) shift; cmd_migrate "$@" ;;
   init) shift; cmd_init "$@" ;;
   install) cmd_install ;;
