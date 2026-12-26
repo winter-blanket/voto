@@ -15,8 +15,8 @@ struct PaneColumnView: View {
         VStack(spacing: 2) {
             if items.isEmpty {
                 Text("pane \(paneNumber)")
-                    .font(.system(size: 9, weight: .medium))
-                    .foregroundStyle(.quaternary)
+                    .font(WB.caption)
+                    .foregroundStyle(WB.textSecondary.opacity(0.6))
                     .frame(maxWidth: .infinity, alignment: .center)
                     .padding(.vertical, 3)
             } else {
@@ -26,9 +26,11 @@ struct PaneColumnView: View {
                 }
             }
         }
+        .padding(.horizontal, WB.Space.s1)
+        .padding(.vertical, WB.Space.s1 / 2)
         .frame(maxWidth: .infinity)
-        .background(isTargeted ? Color.white.opacity(0.08) : Color.clear)
-        .clipShape(RoundedRectangle(cornerRadius: 8))
+        .background(isTargeted ? WB.primary.opacity(0.28) : Color.clear)
+        .clipShape(WB.shape(WB.Radius.controlSm))
         .dropDestination(for: String.self) { droppedItems, _ in
             guard let payload = droppedItems.first,
                   let item = decode(payload) else { return false }
@@ -48,8 +50,8 @@ struct PaneColumnView: View {
             Spacer()
 
             Text(item.title)
-                .font(.system(size: 12, weight: .semibold))
-                .foregroundColor(Color(nsColor: NSColor(white: 0.15, alpha: 1.0)))
+                .font(WB.captionStrong)
+                .foregroundColor(WB.textPrimary)
                 .lineLimit(1)
 
             Spacer()
@@ -58,33 +60,33 @@ struct PaneColumnView: View {
                 onComplete?(item)
             } label: {
                 Text("완료")
-                    .font(.system(size: 9, weight: .semibold))
-                    .foregroundColor(.white)
-                    .padding(.horizontal, 5)
-                    .padding(.vertical, 2)
-                    .background(Color(nsColor: NSColor(white: 0.15, alpha: 1.0)))
-                    .clipShape(RoundedRectangle(cornerRadius: 3))
+                    .font(WB.captionStrong)
+                    .foregroundColor(WB.onPrimary)
+                    .padding(.horizontal, WB.Space.s2)
+                    .padding(.vertical, WB.Space.s1 / 2)
+                    .background(WB.primary)
+                    .clipShape(WB.shape(WB.Radius.badge))
             }
             .buttonStyle(.plain)
-            .padding(.trailing, 3)
+            .padding(.trailing, WB.Space.s1)
 
             Button {
                 onRemovePane?(item)
             } label: {
                 Image(systemName: "xmark")
-                    .font(.system(size: 8, weight: .bold))
-                    .foregroundColor(.white)
-                    .frame(width: 16, height: 16)
-                    .background(Color(nsColor: NSColor(white: 0.15, alpha: 1.0)))
+                    .font(.system(size: 9, weight: .bold))
+                    .foregroundColor(WB.textPrimary)
+                    .frame(width: 20, height: 20)
+                    .background(WB.fillSubtle)
                     .clipShape(Circle())
             }
             .buttonStyle(.plain)
-            .padding(.trailing, 4)
+            .padding(.trailing, WB.Space.s2)
         }
         .frame(maxWidth: .infinity)
-        .frame(height: 26)
-        .background(Color(nsColor: NSColor(red: 1.0, green: 0.99, blue: 0.94, alpha: 1.0)))
-        .clipShape(RoundedRectangle(cornerRadius: 4))
+        .frame(height: 30)
+        .background(WB.surface)
+        .clipShape(WB.shape(WB.Radius.controlSm))
     }
 
     private func decode(_ payload: String) -> PaneItem? {

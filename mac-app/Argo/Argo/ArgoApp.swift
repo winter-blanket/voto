@@ -6,6 +6,7 @@ struct ArgoApp: App {
     @StateObject private var pomodoro: PomodoroService
 
     init() {
+        WB.registerFonts()
         // 뽀모도로가 집중 중 pane 에 올라온 할 일을 모아야 해서 같은 vault 를 본다.
         let vault = VaultService()
         _vault = StateObject(wrappedValue: vault)

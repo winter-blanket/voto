@@ -51,3 +51,11 @@
 ## 새 소스 파일 추가
 
 `project.pbxproj` 는 파일시스템 동기화 그룹이 아니라 사람이 읽는 순차 UUID를 쓴다 (`A1000001`+ buildFile, `A2000001`+ fileRef, `A3xxxxxx` 그룹, `A5000001` Sources phase). 새 파일은 네 곳(PBXBuildFile / PBXFileReference / 해당 그룹 children / Sources build phase)에 모두 등록해야 `xcodebuild` 가 인식한다. `A2000010` 은 `Argo.app` 이라 fileRef 번호에서 건너뛴다.
+
+## 디자인 시스템
+
+- 정본은 공용 디자인 시스템(Winter Blanket, 로컬 사본 `my-projects/utils/common/design-system/`). 이 폴더의 `design-system/` 은 복사본이라 직접 고치지 않는다. 값의 기준은 `design-system/winterblanket.css`, 코드가 읽을 값은 `design-system/tokens.json` 이다.
+- 화면 코드는 `Argo/DesignSystem.swift` 의 `WB`(색·간격·모서리·글자)만 쓴다. 색·글자 크기·모서리 값을 뷰에 직접 적지 않는다. `WB` 의 숫자는 tokens.json 에서 옮긴 것이라, 동기화 때 tokens.json 과 다시 맞춘다.
+- 밝은·어두운 모드는 기기 설정을 따른다(`WB` 의 색이 한 쌍으로 묶여 있다). Primary(노랑) 면 위의 글자는 반드시 `WB.onPrimary`.
+- 글꼴은 Freesentation 4종(Regular·Medium·SemiBold·Bold)을 앱에 번들했다(`Argo/Fonts/`, woff2 를 TTF 로 변환). 앱 시작 때 `WB.registerFonts()` 가 등록한다. 제목 글꼴 Hahmlet 은 앱 안에 제목이 없어 넣지 않았다. 글꼴 저작권 안내는 `font-licenses.txt` 를 앱 리소스에 함께 넣었다.
+- 마지막 동기화: 2026-12-26 (정본 version 1798279739-d5bd).

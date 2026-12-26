@@ -40,6 +40,7 @@ struct SettingsView: View {
             }
         }
         .formStyle(.grouped)
+        .font(WB.caption)
         .frame(width: 420)
     }
 

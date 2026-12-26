@@ -10,7 +10,7 @@ struct ContentView: View {
     var body: some View {
         ZStack(alignment: .top) {
             // 배경을 창 전체(타이틀바 밑)까지 깔아, 위 신호등 줄과 콘텐츠가 같은 면이 되게 한다.
-            Color(nsColor: NSColor(white: 0.15, alpha: 1.0))
+            WB.background
 
             // 신호등 줄 높이만큼 비워 내리고 그 아래에 pane들을 배치.
             VStack(spacing: 0) {
@@ -62,8 +62,8 @@ struct ContentView: View {
                 }
             } label: {
                 Text("Window #\(session.windowNumber)")
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(.white.opacity(0.6))
+                    .font(WB.captionStrong)
+                    .foregroundStyle(WB.textSecondary)
             }
             // 기본 메뉴 버튼의 배경·화살표를 지워, 열기 전에는 그냥 텍스트로 보이게 한다.
             .menuStyle(.borderlessButton)
@@ -95,8 +95,8 @@ private struct VaultSetupPrompt: View {
             Text(vault.config.vault == nil
                  ? "할 일을 읽어 올 기록 폴더를 골라 주세요."
                  : "기록 폴더를 찾을 수 없어요. 다시 골라 주세요.")
-                .font(.system(size: 12, weight: .medium))
-                .foregroundStyle(.white.opacity(0.8))
+                .font(WB.caption)
+                .foregroundStyle(WB.textPrimary)
             Button("폴더 선택…") {
                 VaultFolderPicker.choose(for: vault)
             }

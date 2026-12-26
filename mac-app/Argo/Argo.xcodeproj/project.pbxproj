@@ -28,6 +28,12 @@
 		A1000022 /* StatusBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000024 /* StatusBarController.swift */; };
 		A1000021 /* NotificationRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000023 /* NotificationRouter.swift */; };
 		A1000023 /* ArgoConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000025 /* ArgoConfig.swift */; };
+		A1000030 /* Freesentation-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A2000030 /* Freesentation-Regular.ttf */; };
+		A1000031 /* Freesentation-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A2000031 /* Freesentation-Medium.ttf */; };
+		A1000032 /* Freesentation-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A2000032 /* Freesentation-SemiBold.ttf */; };
+		A1000033 /* Freesentation-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A2000033 /* Freesentation-Bold.ttf */; };
+		A1000034 /* font-licenses.txt in Resources */ = {isa = PBXBuildFile; fileRef = A2000034 /* font-licenses.txt */; };
+		A1000036 /* DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000036 /* DesignSystem.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -53,6 +59,12 @@
 		A2000025 /* ArgoConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArgoConfig.swift; sourceTree = "<group>"; };
 		A2000017 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A2000010 /* Argo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Argo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A2000030 /* Freesentation-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Freesentation-Regular.ttf; sourceTree = "<group>"; };
+		A2000031 /* Freesentation-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Freesentation-Medium.ttf; sourceTree = "<group>"; };
+		A2000032 /* Freesentation-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Freesentation-SemiBold.ttf; sourceTree = "<group>"; };
+		A2000033 /* Freesentation-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Freesentation-Bold.ttf; sourceTree = "<group>"; };
+		A2000034 /* font-licenses.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = font-licenses.txt; sourceTree = "<group>"; };
+		A2000036 /* DesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -72,11 +84,25 @@
 				A2000012 /* WindowRegistry.swift */,
 				A2000013 /* WindowAccessor.swift */,
 				A2000017 /* Assets.xcassets */,
+				A2000036 /* DesignSystem.swift */,
+				A3000007 /* Fonts */,
 				A3000004 /* Models */,
 				A3000005 /* Views */,
 				A3000006 /* Services */,
 			);
 			path = Argo;
+			sourceTree = "<group>";
+		};
+		A3000007 /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				A2000030 /* Freesentation-Regular.ttf */,
+				A2000031 /* Freesentation-Medium.ttf */,
+				A2000032 /* Freesentation-SemiBold.ttf */,
+				A2000033 /* Freesentation-Bold.ttf */,
+				A2000034 /* font-licenses.txt */,
+			);
+			path = Fonts;
 			sourceTree = "<group>";
 		};
 		A3000003 /* Products */ = {
@@ -196,6 +222,7 @@
 				A1000022 /* StatusBarController.swift in Sources */,
 				A1000021 /* NotificationRouter.swift in Sources */,
 				A1000023 /* ArgoConfig.swift in Sources */,
+				A1000036 /* DesignSystem.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -207,6 +234,11 @@
 			buildActionMask = 2147483647;
 			files = (
 				A1000015 /* Assets.xcassets in Resources */,
+				A1000030 /* Freesentation-Regular.ttf in Resources */,
+				A1000031 /* Freesentation-Medium.ttf in Resources */,
+				A1000032 /* Freesentation-SemiBold.ttf in Resources */,
+				A1000033 /* Freesentation-Bold.ttf in Resources */,
+				A1000034 /* font-licenses.txt in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
