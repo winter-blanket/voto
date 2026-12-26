@@ -8,7 +8,7 @@ Voto 의 웹 화면. 공개 저장소 `voto`(루트는 이 폴더의 한 단계 
 
 ## 기록 폴더와 설정 파일
 
-기록(마크다운·사진·토큰 기록)은 저장소 밖 기록 폴더에 있고, 위치는 컴퓨터마다 다르다. 그래서 경로를 코드에 박지 않고 기기별 설정 파일에서 읽는다 — 맥 앱·Claude 스킬·voto-guard 와 같은 파일이다.
+기록(마크다운·사진·토큰 기록)은 저장소 밖 기록 폴더에 있고, 위치는 컴퓨터마다 다르다. 그래서 경로를 코드에 박지 않고 기기별 설정 파일에서 읽는다 — 맥 앱·Claude 스킬과 같은 파일이다.
 
 - 설정 파일: 환경변수 `VOTO_CONFIG`, 없으면 `~/.config/voto/config.json`
 - 키: `vault`(기록 폴더, 절대 경로 또는 `~/...`), `dailyRecurring`(웹은 안 씀), `web.port`(기본 5001), `web.ngrokDomain`(기본 null), `claudeConfigDirs`(기본 `["~/.claude"]`)
@@ -33,15 +33,13 @@ Next.js 16(App Router) + TypeScript + Tailwind v4 + Pretendard. Supabase·인증
 | 명령 | 용도 |
 | --- | --- |
 | `npm run dev` | 개발 서버 — 설정의 `web.port`(기본 5001). `scripts/dev.mjs` 가 띄우고, predev 로 `sync:design` 자동 실행 |
-| `npm run dev -- -p 3107` | 다른 포트로 띄우기 — 뒤에 붙인 포트가 설정보다 앞선다(voto-guard 가 이 형태를 기대한다) |
+| `npm run dev -- -p 3107` | 다른 포트로 띄우기 — 뒤에 붙인 포트가 설정보다 앞선다 |
 | `npm run dev:lan` | 같은 Wi-Fi 의 핸드폰에서 보려고 `0.0.0.0` 으로 띄우기 |
 | `npm run tunnel` | 설정의 `web.ngrokDomain` 으로 `web.port` 를 연다(`scripts/tunnel.mjs`). 도메인이 없으면 안내만 하고 끝낸다 |
 | `npm run build` / `npm start` | 빌드 · 빌드한 앱을 `web.port` 로 띄우기(`scripts/start.mjs`) |
 | `npm run lint` | 린트 |
 | `npm run sync:design` | design.md → 코드 토큰 재생성 |
 | `npm test` | Node 내장 테스트 러너(`node --test`)로 `lib/*.test.ts` 실행. `TZ=Asia/Seoul` 로 고정해 돌린다 |
-
-`package.json` 의 이름 `voto-web` 과 `scripts/dev.mjs`·`scripts/start.mjs` 경로는 voto-guard 가 Voto 웹을 알아보는 표시라 바꾸지 않는다.
 
 기본 포트를 5001 로 둔 것은 5000 을 macOS AirPlay 리시버(ControlCenter)가 이미 잡고 있어서다. 폰 즐겨찾기와 ngrok 고정 도메인이 그 포트에 걸리므로 한번 정한 포트는 되도록 바꾸지 않는다.
 

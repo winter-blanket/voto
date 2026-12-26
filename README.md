@@ -7,7 +7,6 @@
 - **Claude Code 플러그인** (`claude-plugin/`):
   - `voto-notes`: 기록 규격. "이거 완료해줘" 같은 요청을 이 규격대로 처리한다
   - `/voto:start-today`: 하루 시작 루틴 (노트 생성, 미완 할 일 이월, 반복 할 일, 토큰 집계, 웹 띄우기)
-  - `voto-guard`: Voto 웹 개발 서버를 다른 작업이 실수로 끄지 못하게 막는다
 
 ## 구조
 
