@@ -4,8 +4,6 @@ struct PaneColumnView: View {
     let windowNumber: Int
     let paneNumber: Int
     let items: [PaneItem]
-    /// 설정 `workspaces` 의 소속 순서. 소속 꼬리표 색을 고른다.
-    var workspaceOrder: [String] = []
     var onComplete: ((PaneItem) -> Void)?
     var onRemovePane: ((PaneItem) -> Void)?
     var onDrop: ((PaneItem, Int) -> Void)?
@@ -47,15 +45,6 @@ struct PaneColumnView: View {
 
     private func cardView(for item: PaneItem) -> some View {
         HStack(spacing: 0) {
-            if let workspace = item.workspace {
-                Text(workspace)
-                    .font(.system(size: 10, weight: .bold))
-                    .foregroundColor(Color(nsColor: NSColor(white: 0.15, alpha: 1.0)))
-                    .padding(.horizontal, 5)
-                    .frame(height: 26)
-                    .background(Self.tagColor(for: workspace, order: workspaceOrder))
-            }
-
             Spacer()
 
             Text(item.title)
@@ -103,26 +92,7 @@ struct PaneColumnView: View {
         guard parts.count == 2 else { return nil }
         return PaneItem(
             windowId: windowNumber, paneId: parts[0], title: parts[1],
-            parentName: nil, parentType: nil, workspace: nil
+            parentName: nil, parentType: nil
         )
-    }
-
-    /// 소속 색은 설정 `workspaces` 에 적힌 순서대로 이 팔레트에서 하나씩 받는다.
-    /// 팔레트보다 소속이 많으면 처음부터 다시 돈다. 설정에 없는 소속은 무채색이다.
-    private static let palette: [Color] = [
-        Color(red: 0.96, green: 0.82, blue: 0.35),   // 노랑
-        Color(red: 0.47, green: 0.66, blue: 0.93),   // 하늘
-        Color(red: 0.55, green: 0.75, blue: 0.45),   // 연두
-        Color(red: 0.92, green: 0.72, blue: 0.38),   // 살구
-        Color(red: 0.78, green: 0.60, blue: 0.86),   // 라벤더
-        Color(red: 0.45, green: 0.78, blue: 0.76),   // 청록
-        Color(red: 0.90, green: 0.60, blue: 0.60),   // 연분홍
-    ]
-
-    private static let neutral = Color(white: 0.75)
-
-    static func tagColor(for workspace: String, order: [String]) -> Color {
-        guard let index = order.firstIndex(of: workspace) else { return neutral }
-        return palette[index % palette.count]
     }
 }

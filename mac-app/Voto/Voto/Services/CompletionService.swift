@@ -1,16 +1,8 @@
 import Foundation
 
 struct CompletionService {
-    /// 기록 폴더 루트(`VotoConfig.vault`). 아래에 `daily/`·`para/` 가 있다.
+    /// 기록 폴더 루트(`VotoConfig.vault`). 아래에 `daily/`·`todo.md`·`projects/`·`archive/` 가 있다.
     let vaultPath: String
-    /// 상위 항목의 소속을 못 짚을 때 아카이브 줄에 적을 소속. 보통 설정 `workspaces` 의 첫 값이다.
-    var fallbackWorkspace: String = CompletionService.defaultWorkspace
-
-    /// 설정에 소속이 하나도 없을 때 쓰는 기본 소속.
-    static let defaultWorkspace = "개인"
-
-    /// PARA 문서 루트.
-    private var paraPath: String { "\(vaultPath)/para" }
 
     /// 오늘(논리적 날짜) 데일리 노트 경로.
     private var todayDailyNotePath: String {
@@ -58,7 +50,7 @@ struct CompletionService {
     // MARK: - todo.md
 
     private func removeFromTodoMd(title: String) {
-        let path = "\(paraPath)/todo.md"
+        let path = "\(vaultPath)/todo.md"
         guard let content = try? String(contentsOfFile: path, encoding: .utf8) else { return }
 
         let escaped = NSRegularExpression.escapedPattern(for: title)
@@ -88,15 +80,10 @@ struct CompletionService {
         try? newContent.write(toFile: docPath, atomically: true, encoding: .utf8)
     }
 
-    private var locator: ParentDocLocator { ParentDocLocator(paraPath: paraPath) }
+    private var locator: ParentDocLocator { ParentDocLocator(projectsPath: "\(vaultPath)/projects") }
 
     private func findParentDocPath(parentName: String) -> String? {
         locator.docPath(for: parentName)
-    }
-
-    /// 워크스페이스를 못 짚으면 `fallbackWorkspace` 로 둔다 — 아카이브 줄에 빈 칸을 남기지 않으려는 기본값이다.
-    private func workspace(forParent parentName: String) -> String {
-        locator.workspace(for: parentName) ?? fallbackWorkspace
     }
 
     // MARK: - 데일리 노트
@@ -138,12 +125,10 @@ struct CompletionService {
     // MARK: - 아카이브
 
     private func appendToArchive(item: PaneItem, date: String) {
-        let path = "\(paraPath)/archive/archived-todo.md"
+        let path = "\(vaultPath)/archive/archived-todo.md"
         var content = (try? String(contentsOfFile: path, encoding: .utf8)) ?? ""
 
-        let typeCode = item.typeCode ?? "?"
         let parentName = item.parentName ?? "미분류"
-        let ws = item.parentName.map { workspace(forParent: $0) } ?? fallbackWorkspace
 
         // 이미 아카이브된 항목이면 중복 추가하지 않음 (단계 독립화에 따른 멱등 보장)
         let alreadyArchived = content.components(separatedBy: "\n").contains { line in
@@ -152,7 +137,7 @@ struct CompletionService {
         guard !alreadyArchived else { return }
 
         let todayHeader = "# \(todayFull)"
-        let entry = "- (\(date))(\(typeCode))(\(parentName))(\(ws)) \(item.title)"
+        let entry = "- (\(date))(\(parentName)) \(item.title)"
 
         if content.contains(todayHeader) {
             content = content.replacingOccurrences(

@@ -3,7 +3,7 @@
 마크다운으로 적은 할 일·데일리 노트를 브라우저에서 보는 Voto 의 웹 화면입니다. 같은 기록 폴더를 맥 앱·Claude Code 플러그인과 함께 씁니다.
 
 - 오늘 남은 할 일, 그 달의 달력(완료 수·사진·집중 시간·Claude Code 토큰), 오늘 완료한 할 일
-- 넓은 화면에서는 `para/todo.md` 의 전체 할 일을 소속별 탭으로
+- 넓은 화면에서는 `todo.md` 의 전체 할 일을 프로젝트별 카드로
 - 맨 위에 Claude Code 창의 진행 상태를 window·pane 판으로 보여 주는 터미널 현황판
 - 달력 날짜에 사진 올리기(macOS 의 `sips` 로 변환하므로 macOS 전용)
 
@@ -16,7 +16,6 @@
 ```json
 {
   "vault": "~/Documents/voto-data",
-  "workspaces": ["개인", "회사"],
   "web": { "port": 5001, "ngrokDomain": null },
   "claudeConfigDirs": ["~/.claude"]
 }
@@ -25,7 +24,6 @@
 | 키 | 뜻 | 기본값 |
 | --- | --- | --- |
 | `vault` | 기록 폴더 (필수). `~/` 로 시작할 수 있습니다 | — |
-| `workspaces` | 전체 할 일의 소속 탭 순서. 여기 없는 소속은 뒤에 가나다순 | `[]` |
 | `web.port` | `npm run dev`·`npm start` 포트 | `5001` |
 | `web.ngrokDomain` | `npm run tunnel` 이 쓰는 ngrok 고정 도메인 | `null` |
 | `claudeConfigDirs` | 터미널 현황판·토큰 집계가 읽는 Claude Code 설정 폴더들 | `["~/.claude"]` |
@@ -35,9 +33,9 @@
 ```
 <vault>/
   daily/YYYY-MM/YYYY-MM-DD.md
-  para/todo.md
-  para/project/<소속>/*.md
-  para/archive/
+  todo.md
+  projects/*.md
+  archive/
   photos/YYYY-MM/
   token-usage.json
 ```

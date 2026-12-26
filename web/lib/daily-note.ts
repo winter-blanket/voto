@@ -120,7 +120,7 @@ function todoSection(markdown: string): { lines: string[]; offset: number } {
 /**
  * `  - [ ] (+2) (#1 pane2) 제목` 한 줄을 할 일로 읽는다. 할 일 줄이 아니면 null.
  * 들여쓰기 칸 수를 함께 돌려주므로 쓰는 쪽이 하위 할 일 여부를 판단한다.
- * 데일리 노트와 `para/todo.md`(todo-file.ts)가 같은 줄 규격을 쓰므로 여기서 한 번만 해석한다.
+ * 데일리 노트와 `todo.md`(todo-file.ts)가 같은 줄 규격을 쓰므로 여기서 한 번만 해석한다.
  */
 export function parseTodoItem(line: string): { indent: number; todo: Todo } | null {
   const item = line.match(/^(\s*)- \[([ x\-])\]\s*(.*)$/);

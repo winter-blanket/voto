@@ -1,6 +1,5 @@
 {
   "vault": "~/voto-data",
-  "workspaces": ["회사", "개인"],
   "dailyRecurring": [],
   "web": {
     "port": 5001,

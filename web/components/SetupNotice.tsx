@@ -6,8 +6,7 @@ import type { VotoConfigState } from "@/lib/voto-config";
  * 무엇을 어디에 만들면 되는지만 짧게 밝힌다 — 설정을 고치면 새로고침만으로 화면이 돌아온다.
  */
 const EXAMPLE = `{
-  "vault": "~/Documents/voto-data",
-  "workspaces": ["개인", "회사"]
+  "vault": "~/Documents/voto-data"
 }`;
 
 const REASONS: Record<Exclude<VotoConfigState, { ok: true }>["reason"], string> = {
@@ -34,7 +33,7 @@ export function SetupNotice({ state }: { state: Exclude<VotoConfigState, { ok: t
         <p className="text-body-md-bold text-foreground break-all">{state.path}</p>
         <pre className="overflow-x-auto rounded-lg bg-surface p-md text-label text-foreground">{EXAMPLE}</pre>
         <p className="text-label text-muted">
-          기록 폴더 안에는 <code>daily/</code>·<code>para/todo.md</code>·<code>photos/</code> 가 놓여요. 비어 있어도
+          기록 폴더 안에는 <code>daily/</code>·<code>todo.md</code>·<code>photos/</code> 가 놓여요. 비어 있어도
           괜찮아요. 저장하고 새로고침하면 바로 반영돼요.
         </p>
       </section>

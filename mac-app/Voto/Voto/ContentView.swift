@@ -25,7 +25,6 @@ struct ContentView: View {
                                 windowNumber: session.windowNumber,
                                 paneNumber: pane,
                                 items: vault.items(forWindow: session.windowNumber, pane: pane),
-                                workspaceOrder: vault.config.workspaces,
                                 onComplete: { item in
                                     vault.completeItem(item)
                                 },

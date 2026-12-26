@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 
 /*
- * 화면이 읽는 마크다운(오늘 데일리 노트, para/todo.md)이 바뀌면 화면을 알아서 새로고침한다.
+ * 화면이 읽는 마크다운(오늘 데일리 노트, todo.md)이 바뀌면 화면을 알아서 새로고침한다.
  * 둘 다 웹 밖(설정의 기록 폴더)에 있어 Next 의 HMR 이 감시하지 않으므로,
  * /api/daily-note/version 을 주기적으로 물어보고 값(날짜·두 파일의 수정 시각)이 달라지면
  * router.refresh() 한다.

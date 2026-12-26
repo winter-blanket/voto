@@ -9,9 +9,8 @@ import { isAbsolute, join, resolve } from "node:path";
  * 설정 파일은 맥 앱·Claude 스킬과 함께 쓰는 약속이다. 경로는 환경변수 `VOTO_CONFIG` 가 있으면 그것,
  * 없으면 `~/.config/voto/config.json`. 키:
  *   vault             기록 폴더(절대 경로 또는 `~/...`). 아래 구조를 가진다.
- *                       daily/YYYY-MM/YYYY-MM-DD.md · para/todo.md · para/project/<소속>/*.md
- *                       para/archive/ · photos/YYYY-MM/ · token-usage.json
- *   workspaces        소속을 늘어놓는 순서 (string[])
+ *                       daily/YYYY-MM/YYYY-MM-DD.md · todo.md · projects/*.md
+ *                       archive/ · photos/YYYY-MM/ · token-usage.json
  *   dailyRecurring    매일 넣는 할 일 — 웹은 쓰지 않는다
  *   web               { port: 5001, ngrokDomain: null } — scripts/voto-config.mjs 가 읽는다
  *   claudeConfigDirs  Claude Code 설정 폴더들 (기본 ["~/.claude"])
@@ -25,7 +24,6 @@ import { isAbsolute, join, resolve } from "node:path";
 export type VotoConfig = {
   /** 펼친 절대 경로. */
   vault: string;
-  workspaces: string[];
   web: { port: number; ngrokDomain: string | null };
   /** 펼친 절대 경로들. */
   claudeConfigDirs: string[];
@@ -66,7 +64,6 @@ export function normalizeConfig(raw: unknown): VotoConfig | null {
   const dirs = strings(obj.claudeConfigDirs);
   return {
     vault: expandHome(obj.vault.trim()),
-    workspaces: strings(obj.workspaces).map((w) => w.trim()),
     web: { port, ngrokDomain },
     claudeConfigDirs: [...new Set((dirs.length > 0 ? dirs : DEFAULT_CLAUDE_DIRS).map(expandHome))],
   };
@@ -136,17 +133,12 @@ export const vaultPaths = () => {
   return {
     vault,
     dailyDir: join(vault, "daily"),
-    todoFile: join(vault, "para", "todo.md"),
-    projectDir: join(vault, "para", "project"),
+    todoFile: join(vault, "todo.md"),
+    projectDir: join(vault, "projects"),
     photosDir: join(vault, "photos"),
     tokenUsageFile: join(vault, "token-usage.json"),
   };
 };
-
-/** 소속 순서. 설정이 없으면 빈 목록(가나다순만 남는다). */
-export function workspaceOrder(): string[] {
-  return readVotoConfig()?.workspaces ?? [];
-}
 
 /**
  * Claude Code 설정 폴더들 — 환경변수 CLAUDE_CONFIG_DIR 을 먼저, 그다음 설정의 claudeConfigDirs.

@@ -16,9 +16,9 @@
 ```
 ~/.config/voto/config.json   ← 이 컴퓨터의 설정 (기록 폴더 위치 등)
 <기록 폴더>/
-├── para/todo.md              전체 할 일
-├── para/project/<소속>/       상위 항목(프로젝트) 문서
-├── para/archive/             완료·취소한 할 일
+├── todo.md                   전체 할 일
+├── projects/                 상위 항목(프로젝트) 문서
+├── archive/                  완료·취소한 할 일
 ├── daily/YYYY-MM/YYYY-MM-DD.md   데일리 노트
 ├── photos/                   웹에서 올린 사진
 └── token-usage.json          날짜별 Claude Code 토큰·비용
@@ -44,7 +44,6 @@ bin/voto install             # 플러그인 연결, 웹 의존성 설치, 맥 �
 ```json
 {
   "vault": "~/voto-data",
-  "workspaces": ["회사", "개인"],
   "dailyRecurring": [{ "title": "주간 보고 쓰기", "project": "팀 운영" }],
   "web": { "port": 5001, "ngrokDomain": null },
   "claudeConfigDirs": ["~/.claude"],
@@ -58,7 +57,6 @@ bin/voto install             # 플러그인 연결, 웹 의존성 설치, 맥 �
 | 키 | 뜻 |
 | -- | -- |
 | `vault` | 기록 폴더. 맥 앱 설정 화면에서도 고를 수 있다 |
-| `workspaces` | 소속 정렬 순서. 없는 소속은 뒤에 가나다순. 첫 값은 할 일·프로젝트를 추가할 때의 기본 소속 |
 | `dailyRecurring` | `/voto:start-today` 가 매일 넣는 반복 할 일 |
 | `web.port` | 웹 dev 서버 포트 |
 | `web.ngrokDomain` | 폰에서 볼 ngrok 고정 도메인. 없으면 `null` |

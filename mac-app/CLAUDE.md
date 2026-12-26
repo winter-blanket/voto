@@ -18,15 +18,13 @@
 기록 폴더(vault)는 코드에 박지 않고 기기별 설정 파일에서 읽는다. 웹 앱·Claude 스킬과 같은 파일을 공유한다.
 
 - 설정 파일: 환경 변수 `VOTO_CONFIG` 가 있으면 그 경로, 없으면 `~/.config/voto/config.json`.
-- 앱이 쓰는 키는 `vault`(절대 경로 또는 `~/` 로 시작)와 `workspaces`(소속 순서 배열) 둘뿐이다. `dailyRecurring`·`web`·`claudeConfigDirs` 등 다른 키는 읽지 않고, 쓸 때 그대로 남긴다.
-- 기록 폴더 안 구조: `daily/YYYY-MM/YYYY-MM-DD.md`, `para/todo.md`, `para/project/<소속>/<프로젝트>.md`, `para/archive/archived-todo.md`.
+- 앱이 쓰는 키는 `vault`(절대 경로 또는 `~/` 로 시작) 하나뿐이다. `dailyRecurring`·`web`·`claudeConfigDirs` 등 다른 키는 읽지 않고, 쓸 때 그대로 남긴다.
+- 기록 폴더 안 구조: `daily/YYYY-MM/YYYY-MM-DD.md`, `todo.md`, `projects/<프로젝트>.md`, `archive/archived-todo.md`.
 
 읽고 쓰기는 `Services/VotoConfig.swift` 한 곳에 모았다(`~` 펼침, `vault` 만 바꿔 쓰기, 파일·폴더 없으면 생성). `VaultService` 가 2초마다 오늘 데일리 노트를 다시 읽을 때 설정도 함께 다시 읽어 `config`·`vaultPath`·`needsVaultSetup` 을 내놓는다. `CompletionService`·`PomodoroService` 는 경로를 따로 들지 않고 `VaultService.vaultPath` 를 그때그때 본다 — 그래서 폴더를 바꾸면 재실행 없이 다음 갱신부터 따라간다.
 
 - 기록 폴더가 정해지지 않았거나 사라졌으면(`needsVaultSetup`) 창의 pane 자리에 폴더 고르기 안내가 뜬다.
 - 설정 화면(⌘,)의 `기록 폴더` 행에서 `변경…` 으로 바꾼다. 둘 다 `Views/SettingsView.swift` 의 `VaultFolderPicker`(NSOpenPanel, 폴더만)를 쓴다.
-- 소속 꼬리표 색은 `workspaces` 순서대로 고정 팔레트에서 받고(`PaneColumnView.tagColor`), 목록에 없는 소속은 무채색이다. 소속을 늘어놓을 일이 생기면 `VotoConfig.sortedWorkspaces`(설정 순서 먼저, 나머지 가나다순)를 쓴다.
-- 소속을 못 짚은 완료 항목은 아카이브 줄에 `workspaces` 첫 값(없으면 `개인`)으로 적는다.
 
 번들 ID 는 `me.winterblanket.voto`, `DEVELOPMENT_TEAM` 은 비워 둔다 — 개발자 계정 없이 ad-hoc 서명으로 빌드된다. 개인 Xcode 상태(`xcuserdata/`)는 커밋하지 않는다.
 

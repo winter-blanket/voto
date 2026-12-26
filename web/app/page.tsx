@@ -22,7 +22,7 @@ import { votoConfigState } from "@/lib/voto-config";
  * 오늘 손댈 일이 맨 위, 지나간 기록이 가운데, 오늘 끝낸 일이 맨 아래 — 시선 순서가 곧 시간 순서다.
  *
  * lg(1024px) 부터는 두 칸으로 갈라진다. 왼쪽은 폰에서 보던 그 기둥 그대로(오늘 할 일·달력·완료),
- * 오른쪽은 `para/todo.md` 의 전체 할 일이다. 넓은 화면에서는 오늘 집는 일 옆에 전체 목록을 같이
+ * 오른쪽은 `todo.md` 의 전체 할 일이다. 넓은 화면에서는 오늘 집는 일 옆에 전체 목록을 같이
  * 두는 편이 낫다. 두 칸 폭은 똑같다(grid-cols-2) — 오늘 할 일 쪽이 좁으면 할 일 이름이 두 줄로
  * 꺾여 읽기 힘들고, 두 목록이 같은 규격이면 어느 쪽을 보든 눈이 같은 자리를 짚는다.
  * 폰·태블릿에서는 오른쪽 칸을 아예 그리지 않아 보이던 화면이 그대로다.
@@ -83,7 +83,7 @@ export default async function Home({
   const month = /^\d{4}-\d{2}$/.test(requested ?? "") ? requested! : formatDate(today).slice(0, 7);
   const view: CalendarView = requestedView === "tokens" ? "tokens" : "todos";
 
-  const [{ groups, finished }, days, photos, owners, board, tokens] = await Promise.all([
+  const [{ groups, finished }, days, photos, backlog, board, tokens] = await Promise.all([
     readDailyTodos(today),
     readMonthlyRecord(month),
     readMonthlyPhotos(month),
@@ -208,7 +208,7 @@ export default async function Home({
         {/* 오른쪽 칸 — 넓은 화면 전용. 폰에서는 왼쪽 기둥만 보이던 그대로다. */}
         <aside className="hidden lg:flex lg:flex-col lg:gap-md">
           <h2 className="text-h2 text-foreground">전체 할 일</h2>
-          <TodoBacklog owners={owners} />
+          <TodoBacklog projects={backlog} />
         </aside>
       </div>
     </main>

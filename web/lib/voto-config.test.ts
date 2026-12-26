@@ -16,7 +16,6 @@ test("normalizeConfig: 기본값을 채운다", () => {
   const config = normalizeConfig({ vault: "~/data" });
   assert.deepEqual(config, {
     vault: join(homedir(), "data"),
-    workspaces: [],
     web: { port: 5001, ngrokDomain: null },
     claudeConfigDirs: [join(homedir(), ".claude")],
   });
@@ -25,11 +24,9 @@ test("normalizeConfig: 기본값을 채운다", () => {
 test("normalizeConfig: 값을 읽고 잘못된 값은 기본값으로 둔다", () => {
   const config = normalizeConfig({
     vault: "/Users/me/data",
-    workspaces: ["개인", "회사", 3],
     web: { port: "80", ngrokDomain: "example.ngrok-free.app" },
     claudeConfigDirs: ["~/.claude-work", "~/.claude-work"],
   });
-  assert.deepEqual(config?.workspaces, ["개인", "회사"]);
   assert.deepEqual(config?.web, { port: 5001, ngrokDomain: "example.ngrok-free.app" });
   assert.deepEqual(config?.claudeConfigDirs, [join(homedir(), ".claude-work")]);
 });

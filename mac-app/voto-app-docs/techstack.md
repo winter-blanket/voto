@@ -17,8 +17,8 @@
 
 기록 폴더 기준 상대 경로.
 
-- `para/todo.md` — 전체 할 일 목록
-- `para/project/`, `para/area/`, `para/resource/` — 상위 항목별 문서 (TODO 섹션 포함)
+- `todo.md` — 전체 할 일 목록
+- `projects/` — 상위 항목별 문서 (TODO 섹션 포함)
 - `daily/` — 데일리 노트
 
 ## 주요 기능

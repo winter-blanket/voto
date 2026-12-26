@@ -7,7 +7,7 @@ import Combine
 /// 설정 화면에서 폴더를 바꾸거나 설정 파일을 손으로 고쳐도 앱을 다시 켜지 않고 다음 갱신에 반영된다.
 class VaultService: ObservableObject {
     @Published var paneItems: [PaneItem] = []
-    /// 마지막으로 읽은 설정. 소속 순서(`workspaces`)도 여기서 본다.
+    /// 마지막으로 읽은 설정.
     @Published private(set) var config: VotoConfig = .empty
     /// 설정에 기록 폴더가 없거나 그 폴더가 없을 때 true. 화면이 폴더 고르기를 띄운다.
     @Published private(set) var needsVaultSetup = false
@@ -50,12 +50,7 @@ class VaultService: ObservableObject {
             if !paneItems.isEmpty { paneItems = [] }
             return
         }
-        let workspaces = ParentDocLocator(paraPath: "\(vaultPath)/para").workspaceMap()
-        paneItems = TodoParser.parsePaneItems(from: content).map { item in
-            var item = item
-            item.workspace = item.parentName.flatMap { workspaces[$0] }
-            return item
-        }
+        paneItems = TodoParser.parsePaneItems(from: content)
     }
 
     private func todayDailyNotePath() -> String? {
@@ -79,10 +74,7 @@ class VaultService: ObservableObject {
 
     func completeItem(_ item: PaneItem) {
         guard let vaultPath else { return }
-        let service = CompletionService(
-            vaultPath: vaultPath,
-            fallbackWorkspace: config.workspaces.first ?? CompletionService.defaultWorkspace
-        )
+        let service = CompletionService(vaultPath: vaultPath)
         service.complete(item)
         loadItems()
     }

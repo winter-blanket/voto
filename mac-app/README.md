@@ -26,12 +26,10 @@ Xcode 에서 직접 열려면 `Voto/Voto.xcodeproj` 를 연다 (스킴 `Voto`).
 
 ```json
 {
-  "vault": "~/notes/voto",
-  "workspaces": ["회사", "개인"]
+  "vault": "~/notes/voto"
 }
 ```
 
-- `vault` — 기록 폴더. 안에 `daily/YYYY-MM/YYYY-MM-DD.md`, `para/todo.md`, `para/project/<소속>/<프로젝트>.md`, `para/archive/archived-todo.md` 를 둔다.
-- `workspaces` — 소속 순서. 할 일 카드의 소속 꼬리표 색이 이 순서를 따른다.
+- `vault` — 기록 폴더. 안에 `daily/YYYY-MM/YYYY-MM-DD.md`, `todo.md`, `projects/<프로젝트>.md`, `archive/archived-todo.md` 를 둔다.
 
 설정 파일이 없거나 폴더를 찾을 수 없으면 앱 창에 폴더 고르기 안내가 뜬다. 나중에 바꾸려면 **Voto → 설정…(⌘,) → 기록 폴더 → 변경…** 을 누른다. 고른 폴더는 설정 파일의 `vault` 에 저장되고(다른 키는 그대로 둔다), 앱을 다시 켜지 않아도 바로 반영된다.

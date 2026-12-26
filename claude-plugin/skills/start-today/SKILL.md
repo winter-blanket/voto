@@ -34,7 +34,6 @@ import json, os
 p = os.environ.get("VOTO_CONFIG") or os.path.expanduser("~/.config/voto/config.json")
 c = json.load(open(p))
 print("vault", os.path.expanduser(c["vault"]))
-print("workspaces", c.get("workspaces", []))
 print("dailyRecurring", json.dumps(c.get("dailyRecurring", []), ensure_ascii=False))
 print("port", (c.get("web") or {}).get("port", 5001))
 print("ngrokDomain", (c.get("web") or {}).get("ngrokDomain"))
@@ -129,7 +128,7 @@ Step 0~2 는 루틴의 뼈대라 건너뛸 수 없다. 모르는 값은 무시�
 
 그 노트의 `# 오늘 할 일`에서 `- [ ]` 인 항목을 모두 오늘 노트로 옮긴다. `- [x]`(완료)와 `- [-]`(취소)는 옮기지 않는다.
 
-- 상위 항목별 `### [[상위 항목]]` 그룹에 배치한다. 정렬은 `voto-notes` §5.1 (설정 `workspaces` 순서 → Favorite → 제목 가나다순).
+- 상위 항목별 `### [[상위 항목]]` 그룹에 배치한다. 정렬은 `voto-notes` §5.1 (Favorite → 제목 가나다순).
 - `(#W paneP)` 태그는 그대로 가져온다. 어제까지 손대던 일을 그 자리에서 이어 잡는 편이 낫다.
 - 하위 할 일이 있으면 상위 할 일과 함께 옮긴다.
 - 상위 항목 문서의 해당 할 일 아래에 `[[YYYY-MM-DD]]` 로그를 남긴다.
@@ -138,7 +137,7 @@ Step 0~2 는 루틴의 뼈대라 건너뛸 수 없다. 모르는 값은 무시�
 
 ### Step 2-1: `(+N)` 미룸 카운트 재계산
 
-`<vault>/para/todo.md`의 모든 미완료 할 일(`- [ ]`)에 대해, 오늘 이전 데일리 노트에서 unchecked로 등장한 횟수 N을 세어 이름 앞에 `(+N)`으로 적는다.
+`<vault>/todo.md`의 모든 미완료 할 일(`- [ ]`)에 대해, 오늘 이전 데일리 노트에서 unchecked로 등장한 횟수 N을 세어 이름 앞에 `(+N)`으로 적는다.
 
 1. 기존 `(+N)` 접두사를 떼어 순수 이름을 얻는다.
 2. `<vault>/daily/` 아래 오늘 이전 노트를 전부 훑는다. 비교할 때 과거 노트 쪽 이름에서도 `(+N)`과 pane 태그를 뗀다.
@@ -154,8 +153,8 @@ Step 0~2 는 루틴의 뼈대라 건너뛸 수 없다. 모르는 값은 무시�
 
 설정의 `dailyRecurring` 목록(`[{ "title", "project" }]`)을 오늘 할 일로 바로 추가한다. 사용자의 "오늘 할 일에 추가" 지시가 없어도 이 루틴이 그 지시를 대신한다. 목록이 비어 있으면 건너뛴다.
 
-- `para/todo.md`·상위 항목 문서·오늘 데일리 노트 세 곳에 넣고, 상위 항목 문서의 그 할 일 아래에 `[[YYYY-MM-DD]]` 로그를 남긴다 (`voto-notes` §2.1·§2.2).
-- `project` 는 상위 항목 문서의 제목이다. `para/project/*/` 에서 그 제목의 문서를 찾는다. 없으면 그 반복 할 일은 넣지 말고 사용자에게 알린다.
+- `todo.md`·상위 항목 문서·오늘 데일리 노트 세 곳에 넣고, 상위 항목 문서의 그 할 일 아래에 `[[YYYY-MM-DD]]` 로그를 남긴다 (`voto-notes` §2.1·§2.2).
+- `project` 는 상위 항목 문서의 제목이다. `projects/` 에서 그 제목의 문서를 찾는다. 없으면 그 반복 할 일은 넣지 말고 사용자에게 알린다.
 - 데일리 노트에서는 해당 `### [[상위 항목]]` 그룹에 넣는다. 그룹이 없으면 Step 2 정렬 규칙대로 새로 만든다.
 - Step 2에서 이미 올라온 같은 이름의 할 일이 있으면 새로 추가하지 않는다. 같은 일이 두 줄 생기지 않게 한다 — 이때 `(+N)`은 Step 2-1이 매긴 대로 둔다.
 

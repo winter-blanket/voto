@@ -5,6 +5,7 @@
 #   voto install       Claude Code 플러그인 연결 + 웹 의존성 설치 + 맥 앱 빌드·설치
 #   voto update        저장소를 받아 오고(git pull) install 을 다시 돈다
 #   voto config        설정 파일 위치와 내용을 보여 준다
+#   voto migrate [폴더] [--dry-run]  옛 구조(para/…, 소속 폴더)의 기록 폴더를 새 구조(todo.md·projects/·archive/)로 바꾼다
 #
 # 설정 파일 위치는 환경변수 VOTO_CONFIG 로 바꿀 수 있다.
 
@@ -15,7 +16,7 @@ CONFIG="${VOTO_CONFIG:-$HOME/.config/voto/config.json}"
 CLAUDE_DIR="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
 
 usage() {
-  sed -n '2,9p' "$0" | sed 's/^# \{0,1\}//'
+  sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//'
 }
 
 cmd_init() {
@@ -24,11 +25,11 @@ cmd_init() {
   mkdir -p "$target"
   target="$(cd "$target" && pwd)"
 
-  if [ -e "$target/para/todo.md" ] || [ -d "$target/daily" ]; then
+  if [ -e "$target/todo.md" ] || [ -e "$target/para/todo.md" ] || [ -d "$target/daily" ]; then
     echo "이미 기록 폴더로 보입니다: $target (덮어쓰지 않고 설정만 연결합니다)"
   else
     rsync -a --exclude .gitkeep "$VOTO_ROOT/templates/vault/" "$target/"
-    mkdir -p "$target/daily" "$target/para/project" "$target/photos"
+    mkdir -p "$target/daily" "$target/projects" "$target/archive" "$target/photos"
     echo "✓ 기록 폴더를 만들었습니다: $target"
   fi
 
@@ -46,13 +47,12 @@ else:
     with open(example) as f:
         config = json.load(f)
     config["vault"] = vault
-    config["workspaces"] = []
     print(f"✓ 설정 파일을 만들었습니다: {config_path}")
 with open(config_path, "w") as f:
     json.dump(config, f, ensure_ascii=False, indent=2)
     f.write("\n")
 PY
-  echo "  소속 순서·매일 반복 할 일·ngrok 도메인은 $CONFIG 에서 고칩니다."
+  echo "  매일 반복 할 일·ngrok 도메인은 $CONFIG 에서 고칩니다."
 }
 
 cmd_install() {
@@ -94,7 +94,124 @@ cmd_config() {
   fi
 }
 
+cmd_migrate() {
+  local vault="" dry=0
+  for a in "$@"; do
+    case "$a" in
+      --dry-run) dry=1 ;;
+      *) vault="$a" ;;
+    esac
+  done
+  if [ -z "$vault" ]; then
+    vault="$(python3 -c 'import json,os,sys;print(os.path.expanduser(json.load(open(sys.argv[1]))["vault"]))' "$CONFIG")"
+  fi
+  python3 - "$vault" "$dry" <<'PY'
+import os, re, shutil, sys
+
+vault, dry = sys.argv[1], sys.argv[2] == "1"
+para = os.path.join(vault, "para")
+if not os.path.isdir(para):
+    print(f"옮길 것이 없습니다 (para/ 없음): {vault}")
+    sys.exit(0)
+
+moves = []  # (원본, 대상)
+
+def plan_dir(src_dir, dst_dir):
+    for name in sorted(os.listdir(src_dir)):
+        src = os.path.join(src_dir, name)
+        dst = os.path.join(dst_dir, name)
+        if os.path.isdir(src) and os.path.isdir(dst):
+            plan_dir(src, dst)
+        else:
+            moves.append((src, dst))
+
+# 상위 항목 문서: para/project|area|resource/<소속>/*.md → projects/*.md (소속 폴더를 걷어낸다)
+for root in ("project", "area", "resource"):
+    base = os.path.join(para, root)
+    if not os.path.isdir(base):
+        continue
+    for entry in sorted(os.listdir(base)):
+        path = os.path.join(base, entry)
+        if entry.startswith("."):
+            continue
+        if os.path.isdir(path):
+            for name in sorted(os.listdir(path)):
+                if not name.startswith("."):
+                    moves.append((os.path.join(path, name), os.path.join(vault, "projects", name)))
+        else:
+            moves.append((path, os.path.join(vault, "projects", entry)))
+
+# 아카이브
+arch = os.path.join(para, "archive")
+if os.path.isdir(arch):
+    plan_dir(arch, os.path.join(vault, "archive"))
+
+# 충돌 확인: 같은 대상으로 가는 것이 둘이거나 이미 있으면 멈춘다
+seen = {}
+for src, dst in moves:
+    if dst in seen or os.path.exists(dst):
+        print(f"✗ 대상이 겹칩니다: {dst}\n  (원본 {src})\n  아무것도 옮기지 않았습니다.", file=sys.stderr)
+        sys.exit(1)
+    seen[dst] = src
+
+# todo.md: `# 소속` 제목을 걷어낸다 (프로젝트 `###` 묶음과 할 일은 그대로)
+todo_src = os.path.join(para, "todo.md")
+todo_dst = os.path.join(vault, "todo.md")
+todo_text = None
+if os.path.exists(todo_src):
+    if os.path.exists(todo_dst):
+        print(f"✗ todo.md 가 이미 있습니다: {todo_dst}", file=sys.stderr); sys.exit(1)
+    lines = open(todo_src, encoding="utf-8").read().split("\n")
+    # `# 소속` 바로 아래(프로젝트 `###` 제목 앞)의 할 일은 프로젝트 없이 적힌 것이다.
+    # 제목만 걷어내면 앞 프로젝트에 붙어 버리므로 맨 위의 이름 없는 구간으로 올린다.
+    out, loose, in_loose = [], [], False
+    for l in lines:
+        if re.match(r"^#\s+", l):
+            in_loose = True
+        elif l.startswith("###"):
+            in_loose = False
+            out.append(l)
+        elif in_loose:
+            if l.strip():
+                loose.append(l)
+        else:
+            out.append(l)
+    out = loose + ([""] if loose else []) + out
+    todo_text = re.sub(r"\n{3,}", "\n\n", "\n".join(out)).lstrip("\n")
+
+print(f"기록 폴더: {vault}")
+removed_headings = sum(1 for l in lines if re.match(r"^#\s+", l)) if todo_text is not None else 0
+print(f"  todo.md: 소속 제목 {removed_headings}개를 걷어내고 위로 올림")
+print(f"  파일·폴더 {len(moves)}개를 projects/·archive/ 로 옮김")
+if dry:
+    for src, dst in moves:
+        print(f"    {os.path.relpath(src, vault)} → {os.path.relpath(dst, vault)}")
+    print("(--dry-run: 아무것도 바꾸지 않았습니다)")
+    sys.exit(0)
+
+for src, dst in moves:
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    shutil.move(src, dst)
+if todo_text is not None:
+    with open(todo_dst, "w", encoding="utf-8") as f:
+        f.write(todo_text)
+    os.remove(todo_src)
+
+# 비게 된 para/ 정리 (.gitkeep·.DS_Store 만 남은 폴더는 지운다)
+for dp, dn, fn in os.walk(para, topdown=False):
+    rest = os.listdir(dp)
+    if all(f in (".gitkeep", ".DS_Store") for f in rest):
+        for f in rest:
+            os.remove(os.path.join(dp, f))
+        os.rmdir(dp)
+left = os.path.isdir(para)
+print("✓ 옮겼습니다." + (f" para/ 에 남은 것이 있어 확인하세요: {para}" if left else ""))
+print("  설정 파일의 workspaces 키는 이제 쓰지 않으니 지워도 됩니다.")
+PY
+}
+
 case "${1:-}" in
+  migrate) shift; cmd_migrate "$@" ;;
   init) shift; cmd_init "$@" ;;
   install) cmd_install ;;
   update) cmd_update ;;
