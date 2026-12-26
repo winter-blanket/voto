@@ -46,6 +46,7 @@ bin/argo install             # 플러그인 연결, 웹 의존성 설치, 맥 �
   "dailyRecurring": [{ "title": "주간 보고 쓰기", "project": "팀 운영" }],
   "web": { "port": 5001, "ngrokDomain": null },
   "claudeConfigDirs": ["~/.claude"],
+  "terminalLayout": null,
   "calendarSync": null,
   "devServers": [],
   "modes": null,
@@ -60,6 +61,7 @@ bin/argo install             # 플러그인 연결, 웹 의존성 설치, 맥 �
 | `web.port` | 웹 dev 서버 포트 |
 | `web.ngrokDomain` | 폰에서 볼 ngrok 고정 도메인. 없으면 `null` |
 | `claudeConfigDirs` | 터미널 현황판·토큰 집계가 읽는 Claude Code 설정 폴더 |
+| `terminalLayout` | 웹 현황판 배치 파일(`web/.terminal-layout.json`)의 절대 경로. 맥 앱이 이 파일로 pane 에 붙은 대화를 알아 하위 작업을 보여 준다. 없으면 `null` (이름이 할 일과 같은 대화만 연결) |
 | `calendarSync` | `/argo:start-today` 가 업무 캘린더의 이번 주 일정을 구글 캘린더에 맞춰 둘 때 쓰는 원본 커넥터·캘린더·대상 구글 캘린더. 없으면 `null` (형식은 `start-today` 스킬 Step 5) |
 | `devServers` | `/argo:start-today` 가 Argo 웹과 함께 띄우는 다른 개발 서버 `[{ "name", "dir", "command", "port" }]` |
 | `modes`, `defaultMode` | `/argo:start-today <모드>` 의 모드별로 건너뛸 단계(예: `{ "개인": { "skip": ["calendar", "devServers"] } }`)와 인자 없이 부를 때의 모드. 없으면 모든 단계를 한다 |

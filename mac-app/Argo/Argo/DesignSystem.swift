@@ -57,7 +57,13 @@ enum WB {
         static let card: CGFloat = 18
         /// 배지: 6 × radius-smooth
         static let badge: CGFloat = 6
+        /// Compact Card: 안쪽 여백 4(`Space.s1`), 그 안의 Compact Button 은 12 − 4 = 8.
+        static let compact: CGFloat = 12
+        static let compactControl: CGFloat = 8
     }
+
+    /// Compact 밀도(`is-compact`): 마우스·트랙패드가 있는 데스크탑 도구에서만 쓰는 촘촘한 크기. Button 높이, Icon Button 너비.
+    static let compactControl: CGFloat = 32
 
     /// 정본의 Corner Smoothing 에 가장 가까운 SwiftUI 모서리(.continuous)로 깎은 모양.
     static func shape(_ radius: CGFloat) -> RoundedRectangle {

@@ -2,7 +2,7 @@ import Foundation
 
 /// 기기마다 하나씩 두는 argo 설정 파일(`~/.config/argo/config.json`)을 읽고 쓴다.
 ///
-/// 웹 앱·Claude 스킬과 같은 파일을 함께 본다. 앱이 읽는 키는 `vault`(기록 폴더)와 `claudeConfigDirs`(하위 작업 연결), 쓰는 키는 `vault` 뿐이고,
+/// 웹 앱·Claude 스킬과 같은 파일을 함께 본다. 앱이 읽는 키는 `vault`(기록 폴더)와 `claudeConfigDirs`·`terminalLayout`(하위 작업 연결), 쓰는 키는 `vault` 뿐이고,
 /// 쓸 때는 앱이 모르는 키(`dailyRecurring`·`web` 등)를 그대로 둔다.
 /// 환경 변수 `ARGO_CONFIG` 가 있으면 그 경로를 먼저 본다.
 ///
@@ -14,6 +14,8 @@ struct ArgoConfig: Equatable {
     var vault: String?
     /// `~` 를 펼친 Claude Code 설정 폴더들. 열린 대화(하위 작업 연결)를 찾는 데 쓴다. 키가 없으면 `~/.claude`.
     var claudeConfigDirs: [String] = []
+    /// 웹 현황판 배치 파일(`.terminal-layout.json`)의 `~` 를 펼친 경로. 없으면 nil — 이름이 같은 대화만 연결한다.
+    var terminalLayout: String?
 
     static let empty = ArgoConfig(vault: nil)
 
@@ -38,7 +40,9 @@ struct ArgoConfig: Equatable {
         let vault = rawVault.flatMap { $0.isEmpty ? nil : expandTilde($0) }
         let rawDirs = (object["claudeConfigDirs"] as? [String]) ?? ["~/.claude"]
         let dirs = rawDirs.map { expandTilde($0) }
-        return ArgoConfig(vault: vault, claudeConfigDirs: dirs)
+        let rawLayout = (object["terminalLayout"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines)
+        let layout = rawLayout.flatMap { $0.isEmpty ? nil : expandTilde($0) }
+        return ArgoConfig(vault: vault, claudeConfigDirs: dirs, terminalLayout: layout)
     }
 
     /// `vault` 만 바꿔 쓴다. 나머지 키는 그대로 두고, 파일·폴더가 없으면 만든다.

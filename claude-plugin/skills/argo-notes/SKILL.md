@@ -28,6 +28,7 @@ python3 -c 'import json,os;p=os.environ.get("ARGO_CONFIG") or os.path.expanduser
 | `dailyRecurring` | `start-today` 가 매일 오늘 할 일에 넣는 반복 할 일 `[{ "title", "project" }]` |
 | `web.port`, `web.ngrokDomain` | 웹 dev 서버 포트(기본 5001), ngrok 고정 도메인(없으면 `null`) |
 | `claudeConfigDirs` | 터미널 현황판·토큰 집계가 읽는 Claude Code 설정 폴더들 (기본 `["~/.claude"]`) |
+| `terminalLayout` | 웹 현황판 배치 파일 `web/.terminal-layout.json` 의 경로. 맥 앱이 하위 작업(§6)을 pane 에 연결할 때 읽는다. 없으면 `null` |
 | `calendarSync` | `start-today` 가 업무 캘린더의 이번 주 일정을 구글 캘린더에 맞춰 둘 때의 설정. 없으면 `null` (`start-today` Step 5) |
 | `devServers` | `start-today` 가 Argo 웹과 함께 띄우는 다른 개발 서버 `[{ "name", "dir", "command", "port" }]` (`start-today` Step 7) |
 | `modes`, `defaultMode` | `start-today` 모드별로 건너뛸 단계와 기본 모드 (`start-today` Step 0-1) |
@@ -201,14 +202,19 @@ Argo 맥 앱의 뽀모도로(메뉴바 시계 아이콘)가 집중·휴식 구�
 
 ### 6.3 앱의 연결 규칙
 
-맥 앱은 `claudeConfigDirs` 의 `sessions/*.json` 에서 열린 대화를 읽고, **대화 이름(`name`)이 pane 에 올린 할 일 제목과 같은** 대화의 하위 작업을 그 pane 에 보여 준다 (웹 현황판의 `autoPair` 와 같은 약속 — `/rename` 으로 대화 이름을 할 일 제목과 똑같이 지어 둔다). 같은 pane 에 할 일이 여럿이면 그 할 일 중 이름이 맞는 대화의 것만 보인다.
+맥 앱은 `claudeConfigDirs` 의 `sessions/*.json` 에서 열린 대화를 읽고, pane 에 붙은 대화의 하위 작업을 그 pane 에 보여 준다. pane 에 붙은 대화는 두 가지다.
+
+1. **웹 현황판 배치**: 설정 `terminalLayout` 의 배치 파일이 그 window·pane 칸에 놓은 대화.
+2. **이름이 같은 대화**: 대화 이름(`name`)이 pane 에 올린 할 일 제목과 같은 대화 (웹 현황판의 `autoPair` 와 같은 약속 — `/rename` 으로 대화 이름을 할 일 제목과 똑같이 지어 둔다).
+
+두 길이 같은 대화를 가리키면 한 번만 보인다. 닫힌 대화는 보이지 않는다.
 
 ### 6.4 완료 기록
 
 앱에서 하위 작업을 완료하면 두 곳에 남긴다.
 
 1. `subtasks/<sessionId>.md` 의 줄을 `- [x] (HH:mm) 내용` 으로 바꾼다.
-2. 그 pane 의 할 일 줄 **바로 아래**에 들여쓴 하위 할 일 줄 `  - [x] 내용` 으로 적는다 (오늘 데일리 노트, §5.2). 같은 줄이 이미 있으면 다시 적지 않는다.
+2. 그 pane 의 할 일 줄(대화 이름과 같은 할 일, 없으면 그 pane 의 첫 할 일) **바로 아래**에 들여쓴 하위 할 일 줄 `  - [x] 내용` 으로 적는다 (오늘 데일리 노트, §5.2). 같은 줄이 이미 있으면 다시 적지 않는다.
 
 할 일 자체를 완료하는 것(§2.3)과는 별개다. 하위 작업을 다 하지 않아도 할 일을 완료할 수 있고, 반대도 마찬가지다.
 

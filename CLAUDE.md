@@ -27,7 +27,7 @@ Argo 도구 저장소(`github.com/winter-blanket/argo`, public). 마크다운 �
 맥 앱·웹·스킬이 같은 파일을 읽는다. 키를 바꾸면 세 곳과 `README.md`·`templates/config.example.json`·`argo-notes` §0 을 함께 고친다.
 
 - 위치: 환경변수 `ARGO_CONFIG`, 없으면 `~/.config/argo/config.json`
-- 키: `vault`, `dailyRecurring`, `web.port`, `web.ngrokDomain`, `claudeConfigDirs`, `calendarSync`·`devServers`·`modes`·`defaultMode`(스킬만 읽는다)
+- 키: `vault`, `dailyRecurring`, `web.port`, `web.ngrokDomain`, `claudeConfigDirs`, `terminalLayout`(맥 앱만 읽는다), `calendarSync`·`devServers`·`modes`·`defaultMode`(스킬만 읽는다)
 - 경로 값은 `~/` 로 시작할 수 있다 — 읽는 쪽에서 홈 폴더로 펼친다.
 
 ## 규격을 바꿀 때

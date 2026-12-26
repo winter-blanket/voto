@@ -68,7 +68,10 @@ class VaultService: ObservableObject {
             return
         }
         let sessions = SubTaskStore.readSessions(configDirs: config.claudeConfigDirs)
-        let latest = SubTaskStore.subTasks(for: paneItems, sessions: sessions) { sessionId in
+        let layout = config.terminalLayout
+            .flatMap { FileManager.default.contents(atPath: $0) }
+            .map(SubTaskStore.parseLayout) ?? [:]
+        let latest = SubTaskStore.subTasks(for: paneItems, sessions: sessions, layout: layout) { sessionId in
             try? String(contentsOfFile: self.subTaskFile(sessionId, vaultPath: vaultPath), encoding: .utf8)
         }
         if latest != subTasks { subTasks = latest }

@@ -6,6 +6,7 @@
     "ngrokDomain": null
   },
   "claudeConfigDirs": ["~/.claude"],
+  "terminalLayout": null,
   "calendarSync": null,
   "devServers": [],
   "modes": null,

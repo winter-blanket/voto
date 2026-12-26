@@ -58,5 +58,30 @@ expect(SubTaskStore.subTasks(for: [item("기능 추가", 1, "2")], sessions: [],
 let twice = SubTaskStore.subTasks(for: [item("기능 추가", 1, "2"), item("기능 추가", 2, "1")], sessions: sessions, readTasks: { files[$0] })
 expect(twice.count, 4, "다른 window·pane 에 같은 할 일이면 각각 보임")
 
+// 웹 배치 파일
+let layoutJSON = #"{"windows":[{"number":1,"panes":2,"slots":["s2",null]},{"number":2,"panes":1,"slots":["s1"]}]}"#
+let layout = SubTaskStore.parseLayout(Data(layoutJSON.utf8))
+expect(layout, ["1:1": "s2", "2:1": "s1"], "배치 파일 파싱")
+expect(SubTaskStore.parseLayout(Data("[]".utf8)), [:], "깨진 배치는 빈 값")
+
+// 배치로 연결: 이름이 달라도 그 칸에 놓인 대화의 것이 보인다. 할 일은 pane 의 첫 할 일.
+let byLayout = SubTaskStore.subTasks(
+    for: [item("다른 일", 1, "1")], sessions: sessions, layout: layout, readTasks: { files[$0] }
+)
+expect(byLayout.map(\.text), ["남의 것"], "배치로 붙은 대화")
+expect(byLayout.first?.todoTitle, "다른 일", "배치로 붙으면 pane 의 첫 할 일 밑에 기록")
+// 배치와 이름이 같은 대화를 가리키면 한 번만
+let both = SubTaskStore.subTasks(
+    for: [item("기능 추가", 2, "1")], sessions: sessions, layout: layout, readTasks: { files[$0] }
+)
+expect(both.map(\.text), ["A", "C"], "배치와 이름이 같은 대화는 중복 없이")
+// 배치의 대화가 이미 닫혔으면(없으면) 무시
+expect(SubTaskStore.subTasks(for: [item("x", 1, "1")], sessions: [], layout: layout, readTasks: { files[$0] }).count, 0, "닫힌 대화는 무시")
+// 한 pane 에 할 일이 여럿이면 이름이 맞는 할 일에 기록
+let multi = SubTaskStore.subTasks(
+    for: [item("첫째", 1, "2"), item("기능 추가", 1, "2")], sessions: sessions, readTasks: { files[$0] }
+)
+expect(multi.first?.todoTitle, "기능 추가", "이름이 맞는 할 일에 기록")
+
 print(failures == 0 ? "✓ \(checks)개 통과" : "✗ \(failures)/\(checks) 실패")
 exit(failures == 0 ? 0 : 1)

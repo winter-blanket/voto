@@ -18,7 +18,7 @@
 기록 폴더(vault)는 코드에 박지 않고 기기별 설정 파일에서 읽는다. 웹 앱·Claude 스킬과 같은 파일을 공유한다.
 
 - 설정 파일: 환경 변수 `ARGO_CONFIG` 가 있으면 그 경로, 없으면 `~/.config/argo/config.json`.
-- 앱이 읽는 키는 `vault`(절대 경로 또는 `~/` 로 시작)와 `claudeConfigDirs`(하위 작업 연결용, 없으면 `~/.claude`)이고, 쓰는 키는 `vault` 하나뿐이다. `dailyRecurring`·`web` 등 다른 키는 읽지 않고, 쓸 때 그대로 남긴다.
+- 앱이 읽는 키는 `vault`(절대 경로 또는 `~/` 로 시작)와 `claudeConfigDirs`(하위 작업 연결용, 없으면 `~/.claude`)·`terminalLayout`(웹 배치 파일 경로, 없으면 이름 연결만)이고, 쓰는 키는 `vault` 하나뿐이다. `dailyRecurring`·`web` 등 다른 키는 읽지 않고, 쓸 때 그대로 남긴다.
 - 기록 폴더 안 구조: `daily/YYYY-MM/YYYY-MM-DD.md`, `todo.md`, `projects/<프로젝트>.md`, `archive/archived-todo.md`.
 
 읽고 쓰기는 `Services/ArgoConfig.swift` 한 곳에 모았다(`~` 펼침, `vault` 만 바꿔 쓰기, 파일·폴더 없으면 생성). `VaultService` 가 2초마다 오늘 데일리 노트를 다시 읽을 때 설정도 함께 다시 읽어 `config`·`vaultPath`·`needsVaultSetup` 을 내놓는다. `CompletionService`·`PomodoroService` 는 경로를 따로 들지 않고 `VaultService.vaultPath` 를 그때그때 본다 — 그래서 폴더를 바꾸면 재실행 없이 다음 갱신부터 따라간다.
@@ -33,7 +33,8 @@
 터미널 Claude Code 대화가 제안한 후속 작업을 pane 의 할 일 카드 밑에 카드로 보여 주고 `완료` 를 받는다. 규격은 `argo-notes` SKILL.md §6, 순수 로직은 `Services/SubTaskStore.swift`(하네스 `harness/subtask`).
 
 - 기록은 Claude 가 `argo subtask add` 로 `<기록 폴더>/subtasks/<sessionId>.md` 에 쌓는다. 앱은 쓰지 않고 읽기와 완료 표시만 한다.
-- 연결: `claudeConfigDirs` 의 `sessions/*.json` 중 살아 있는 대화의 `name` 이 pane 할 일 제목과 같으면 그 대화의 `- [ ]` 줄을 그 pane 에 보인다(웹 `autoPair` 와 같은 이름 약속). 웹 현황판에서 끌어 짝지은 배치(`.terminal-layout.json`)는 아직 읽지 않는다.
+- 연결: `claudeConfigDirs` 의 `sessions/*.json` 중 살아 있는 대화가 ① 웹 배치 파일(`terminalLayout`, 칸 → sessionId)이 그 window·pane 에 놓은 대화이거나 ② `name` 이 pane 할 일 제목과 같으면(웹 `autoPair` 와 같은 이름 약속) 그 대화의 `- [ ]` 줄을 그 pane 에 보인다. 완료는 대화 이름과 같은 할 일 밑에, 없으면 pane 의 첫 할 일 밑에 남긴다.
+- 카드 모양은 디자인 시스템의 Compact Card(`is-compact`: 안쪽 여백 4·모서리 12) 안에 Compact Button(높이 32·모서리 8, 복사 Icon + 완료 Tertiary). `WB.compactControl`·`WB.Radius.compact`·`compactControl` 이 tokens.json 의 값이다.
 - `VaultService` 가 2초마다 다시 읽을 때 함께 읽는다(`subtasks/` 폴더가 있을 때만). 완료하면(`completeSubTask`) 하위 작업 파일 줄을 `[x] (HH:mm)` 으로 바꾸고 오늘 데일리 노트의 그 할 일 바로 밑에 `  - [x] 내용` 을 단다.
 - 한 pane 에 8개까지 그리고 넘치면 `+N개 더` 로 접는다.
 
@@ -67,4 +68,4 @@
 - 화면 코드는 `Argo/DesignSystem.swift` 의 `WB`(색·간격·모서리·글자)만 쓴다. 색·글자 크기·모서리 값을 뷰에 직접 적지 않는다. `WB` 의 숫자는 tokens.json 에서 옮긴 것이라, 동기화 때 tokens.json 과 다시 맞춘다.
 - 앱은 항상 밝은 테마다. 세 겹으로 고정한다: `ArgoApp.init` 의 `NSApplication.shared.appearance = .aqua`(첫 창이 그려지기 전), 창·설정의 `.preferredColorScheme(.light)`(SwiftUI 색). `NSApp` 은 `App.init` 에서 nil 이라 부르면 크래시하므로 `NSApplication.shared` 를 쓴다. 첫 창이 뜬 뒤에 고정하면 어두운 모드로 한 번 그려졌다 바뀌어 깜빡인다. `WB` 의 색은 밝은·어두운 값이 한 쌍이라, 나중에 고정을 풀면 기기 설정을 따른다.
 - 글꼴은 Freesentation 4종(Regular·Medium·SemiBold·Bold)을 앱에 번들했다(`Argo/Fonts/`, woff2 를 TTF 로 변환). 앱 시작 때 `WB.registerFonts()` 가 등록한다. 제목 글꼴 Hahmlet 은 앱 안에 제목이 없어 넣지 않았다. 글꼴 저작권 안내는 `font-licenses.txt` 를 앱 리소스에 함께 넣었다.
-- 마지막 동기화: 2026-12-26 (정본 version 1798279739-d5bd).
+- 마지막 동기화: 2026-12-26 (정본 version 1798282223-0c01).

@@ -123,7 +123,9 @@ struct PaneColumnView: View {
     }
 }
 
-/// 하위 작업 카드 하나: 내용, 이름 복사 버튼, 완료 버튼. 복사하면 잠깐 체크 아이콘으로 바뀐다.
+/// 하위 작업 카드 하나: 디자인 시스템의 Compact Card(안쪽 여백 4, 모서리 12) 안에
+/// 내용과 Compact Button(높이 32, 모서리 8) 둘 — 이름 복사(Icon)·완료(Tertiary). 줄마다 반복되는 버튼이라 Primary 를 쓰지 않는다.
+/// 복사하면 잠깐 체크 아이콘으로 바뀐다.
 private struct SubTaskCard: View {
     let task: SubTask
     let onComplete: () -> Void
@@ -131,41 +133,43 @@ private struct SubTaskCard: View {
     @State private var copied = false
 
     var body: some View {
-        HStack(spacing: 0) {
+        HStack(spacing: WB.Space.s2) {
             Text(task.text)
-                .font(WB.caption)
+                .font(WB.label)
                 .foregroundColor(WB.textPrimary)
                 .lineLimit(2)
                 .multilineTextAlignment(.leading)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.leading, WB.Space.s2)
-                .padding(.vertical, WB.Space.s1)
 
-            Button(action: copy) {
-                Image(systemName: copied ? "checkmark" : "doc.on.doc")
-                    .font(.system(size: 11, weight: .semibold))
-                    .foregroundColor(WB.textSecondary)
-                    .frame(width: 22, height: 22)
-            }
-            .buttonStyle(.plain)
-            .help("내용 복사")
-            .padding(.leading, WB.Space.s1)
+            HStack(spacing: WB.Space.s1) {
+                Button(action: copy) {
+                    Image(systemName: copied ? "checkmark" : "doc.on.doc")
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundColor(WB.textPrimary)
+                        .frame(width: WB.compactControl, height: WB.compactControl)
+                        .background(WB.fillSubtle)
+                        .clipShape(WB.shape(WB.Radius.compactControl))
+                }
+                .buttonStyle(.plain)
+                .help("내용 복사")
 
-            Button(action: onComplete) {
-                Text("완료")
-                    .font(WB.captionStrong)
-                    .foregroundColor(WB.onPrimary)
-                    .padding(.horizontal, WB.Space.s2)
-                    .padding(.vertical, WB.Space.s1 / 2)
-                    .background(WB.primary)
-                    .clipShape(WB.shape(WB.Radius.badge))
+                Button(action: onComplete) {
+                    Text("완료")
+                        .font(WB.label)
+                        .foregroundColor(WB.textPrimary)
+                        .padding(.horizontal, WB.Space.s3)
+                        .frame(height: WB.compactControl)
+                        .background(WB.fillSubtle)
+                        .clipShape(WB.shape(WB.Radius.compactControl))
+                }
+                .buttonStyle(.plain)
             }
-            .buttonStyle(.plain)
-            .padding(.horizontal, WB.Space.s2)
         }
-        .frame(maxWidth: .infinity, minHeight: 36)
+        .padding(WB.Space.s1)
+        .frame(maxWidth: .infinity, minHeight: WB.compactControl + WB.Space.s1 * 2)
         .background(WB.surface)
-        .clipShape(WB.shape(WB.Radius.controlSm))
+        .clipShape(WB.shape(WB.Radius.compact))
     }
 
     private func copy() {
